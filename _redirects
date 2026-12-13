@@ -1,0 +1,15 @@
+# Cloudflare Pages redirects
+# https://developers.cloudflare.com/pages/configuration/redirects/
+# Pages already serves /index.html as / and drops .html extensions.
+# These rules send the old Wix page paths to the matching sections.
+
+/home              /            301
+/home-1            /#about      301
+/research-leader   /#leader     301
+/research-team     /#people     301
+/team              /#people     301
+/publications      /#work       301
+/memories          /#memories   301
+/blog              /#news       301
+/news              /#news       301
+/contact           /#contact    301
