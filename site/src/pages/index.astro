@@ -4,6 +4,7 @@ import Nav from '../components/sections/Nav.astro';
 import Hero from '../components/sections/Hero.astro';
 import About from '../components/sections/About.astro';
 import Platform from '../components/sections/Platform.astro';
+import ModelStrip from '../components/sections/ModelStrip.astro';
 import Findings from '../components/sections/Findings.astro';
 import Funding from '../components/sections/Funding.astro';
 import Leader from '../components/sections/Leader.astro';
@@ -21,6 +22,7 @@ import CommandPalette from '../components/CommandPalette';
     <Hero />
     <About />
     <Platform />
+    <ModelStrip />
     <Findings />
     <Funding />
     <Leader />
@@ -30,11 +32,19 @@ import CommandPalette from '../components/CommandPalette';
   </main>
   <Footer />
 
-  <MolstarDrawer client:idle />
+  <MolstarDrawer client:only="react" />
   <CommandPalette client:idle />
 
   <script>
     import Lenis from 'lenis';
+    import { openInspector } from '../lib/events';
+
+    // Single delegated Mol* trigger across Hero, ModelStrip, and Findings.
+    document.addEventListener('click', (e) => {
+      const btn = (e.target as Element | null)?.closest<HTMLElement>('[data-inspect]');
+      if (btn) openInspector(btn.dataset.inspect);
+    });
+
     // Smooth scrolling, off for anyone who asks for reduced motion.
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true, autoRaf: true });
@@ -54,35 +64,27 @@ import CommandPalette from '../components/CommandPalette';
         const max = Math.max(root.scrollHeight - innerHeight, 1);
         progress.style.setProperty('--sp', String(Math.min(scrollY / max, 1)));
         const out = Math.min(Math.max(scrollY / innerHeight, 0), 1);
-        if (out !== last) hero.style.setProperty('--hero-out', String(last = out));
+        if (out !== last) hero.style.setProperty('--hero-out', String((last = out)));
         ticking = false;
       });
     };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Scroll reveals for the server-rendered parts of the page. Nothing is hidden without JavaScript,
-    // and nothing moves for anyone who asks for reduced motion.
+    // Scroll reveals for the server-rendered parts of the page. Nothing stays hidden
+    // on hash jumps or fast scrolls, and nothing moves for reduced motion.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
       root.classList.add('js-reveal');
 
-      // Headings rise word by word.
-      document.querySelectorAll<HTMLElement>('.section .h2').forEach((h) => {
-        if (h.children.length) return;
-        const words = (h.textContent ?? '').trim().split(/\s+/);
-        h.setAttribute('aria-label', h.textContent?.trim() ?? '');
-        h.innerHTML = words
-          .map((w, i) => `<span class="w" aria-hidden="true"><span style="--wi:${i}">${w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!)}</span></span>`)
-          .join(' ');
-        h.dataset.words = '';
-        h.dataset.reveal = 'words';
-      });
-
       const groups: [string, string?][] = [
-        ['.section-head > .kicker, .about-head > .kicker'],
-        ['.section-head > .lead'],
+        ['.section .h2'],
+        ['.section-head > .kicker, .section-head > div > .kicker, .about-head > .kicker'],
+        ['.section-head > .lead, .models-summary, .findings-sub'],
         ['.about-methods > li'],
         ['.areas > .area'],
+        ['.specimen-row'],
+        ['.finding'],
+        ['.leader-photo', 'clip'],
         ['.leader-body > *'],
         ['.people-grid > .person'],
         ['.former li'],
@@ -98,6 +100,8 @@ import CommandPalette from '../components/CommandPalette';
           el.style.setProperty('--i', String(i % 8));
         });
       }
+
+      const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
@@ -107,9 +111,24 @@ import CommandPalette from '../components/CommandPalette';
             }
           }
         },
-        { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+        { rootMargin: '0px 0px -4% 0px', threshold: 0.01 },
       );
-      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      const sweep = () => {
+        const limit = window.innerHeight * 0.98;
+        for (const el of targets) {
+          if (el.classList.contains('is-in')) continue;
+          if (el.getBoundingClientRect().top <= limit) {
+            el.classList.add('is-in');
+            io.unobserve(el);
+          }
+        }
+      };
+
+      for (const el of targets) io.observe(el);
+      sweep();
+      addEventListener('scroll', sweep, { passive: true });
+      addEventListener('hashchange', sweep);
     }
   </script>
 </Base>

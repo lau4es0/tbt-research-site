@@ -17,7 +17,7 @@ export const methods: Method[] = [
     stages: [
       'A dying cell can expose a lipid that usually faces inward. A fluorescent marker makes that change visible.',
       'Cells pass through a laser beam one by one. A second signal tells us whether the membrane still keeps a dye out.',
-      'Each dot represents one cell. Counting the dots with each combination of signals helps us distinguish early signs of cell death from membrane damage.',
+      'We count cells by their signals. A marker on the surface can indicate early cell death. Dye inside the cell points to membrane damage.',
     ],
     usedIn: ['glioma', 'topo'],
     art: 'cytometry',

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { funderFilters, grants, type Funder } from '../data/grants';
 import { tracks } from '../data/platform';
-import { readyForTranslation, announce, selectTrack, scrollToHash } from '../lib/events';
+import { readyForTranslation, announce, scrollToHash } from '../lib/events';
 
 export default function FundingLedger() {
   const [filter, setFilter] = useState<'all' | Funder>('all');
@@ -76,8 +76,7 @@ export default function FundingLedger() {
                         type="button"
                         className="ledger-track"
                         onClick={() => {
-                          selectTrack(t);
-                          scrollToHash('#platform');
+                          scrollToHash('#chapter-'+tracks.find(x=>x.id===t)!.chapter);
                         }}
                       >
                         {tracks.find((x) => x.id === t)?.label}

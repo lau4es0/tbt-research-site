@@ -2,13 +2,12 @@
 import HeroScene from '../HeroScene';
 import { site } from '../../data/site';
 
-// The preview build can point at a different model file; Cloudflare uses the default.
 const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-stage">
-    <img class="hero-poster" src="/models/hero.webp" width="1250" height="1250" fetchpriority="high" alt="KEAP1–NRF2, PDB 3WN7" />
+    <img class="hero-poster" src="/models/3wn7-0.webp" width="1050" height="1050" fetchpriority="high" alt="KEAP1–NRF2, PDB 3WN7" />
     <HeroScene client:only="react" modelUrl={modelUrl} />
     <ul class="protein-key" role="list">
       <li>KEAP1 β-propeller</li>
@@ -37,10 +36,3 @@ const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
     </p>
   </div>
 </section>
-
-<script>
-  import { openInspector } from '../../lib/events';
-  document.querySelectorAll<HTMLButtonElement>('[data-inspect]').forEach((b) =>
-    b.addEventListener('click', () => openInspector(b.dataset.inspect)),
-  );
-</script>

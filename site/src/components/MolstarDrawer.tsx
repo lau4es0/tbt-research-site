@@ -29,7 +29,7 @@ async function loadMolstar() {
 }
 type Molstar = Awaited<ReturnType<typeof loadMolstar>>;
 
-const PALETTE = [0x1f6e6a, 0xa64b2c, 0x575550, 0xd5cec2];
+const PALETTE = [0x575550, 0x9a4a2e, 0x111110, 0xece9e1];
 
 export default function MolstarDrawer() {
   const [open, setOpen] = useState(false);
@@ -97,7 +97,7 @@ export default function MolstarDrawer() {
       document.removeEventListener('keydown', onKey);
       root.style.overflow = prevOverflow;
       lenis?.start();
-      returnFocus.current?.focus?.();
+      returnFocus.current?.focus?.({ preventScroll: true });
     };
   }, [open, close]);
 
@@ -124,8 +124,8 @@ export default function MolstarDrawer() {
             backgroundColor: m.Color(0xf5f3ee),
             ambientIntensity: .34,
             light: [
-              { inclination: 145, azimuth: 320, color: m.Color(0xffffff), intensity: .72 },
-              { inclination: 65, azimuth: 120, color: m.Color(0xfff6ec), intensity: .48 },
+              { inclination: 145, azimuth: 320, color: m.Color(0xfaf9f6), intensity: .72 },
+              { inclination: 65, azimuth: 120, color: m.Color(0xf5f3ee), intensity: .48 },
             ],
           },
           transparentBackground: false,
@@ -164,11 +164,11 @@ export default function MolstarDrawer() {
     const provider = next === 'surface' ? m.Presets['molecular-surface'] : m.Presets['polymer-and-ligand'];
     await p.managers.structure.component.applyPreset(current, provider);
 
-    // Match the chain colours to the hero and scale views.
+    // Match the chain colours to the hero and platform views.
     const components = p.managers.structure.hierarchy.current.structures.flatMap((s) => s.components);
     await p.managers.structure.component.updateRepresentationsTheme(components, (_c, r) => {
       const type = r.cell.transform.params?.type?.name;
-      if (type === 'ball-and-stick') return { color: 'element-symbol' };
+      if (type === 'ball-and-stick') return { color: 'uniform', colorParams: { value: m.Color(0x9a4a2e) } };
       return {
         color: 'chain-id',
         colorParams: {

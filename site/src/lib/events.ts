@@ -3,11 +3,9 @@
 
 export const INSPECT_EVENT = 'tbt:inspect';
 export const PALETTE_EVENT = 'tbt:palette';
-export const TRACK_EVENT = 'tbt:track';
 export const ANNOUNCE_EVENT = 'tbt:announce';
 
 export type InspectDetail = { id: string };
-export type TrackDetail = { id: string };
 
 export function openInspector(id = '3WN7') {
   window.dispatchEvent(new CustomEvent<InspectDetail>(INSPECT_EVENT, { detail: { id } }));
@@ -15,10 +13,6 @@ export function openInspector(id = '3WN7') {
 
 export function openPalette() {
   window.dispatchEvent(new CustomEvent(PALETTE_EVENT));
-}
-
-export function selectTrack(id: string) {
-  window.dispatchEvent(new CustomEvent<TrackDetail>(TRACK_EVENT, { detail: { id } }));
 }
 
 export function announce(message: string) {

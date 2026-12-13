@@ -17,22 +17,7 @@
   --color-ink: #111110;
   --color-ink-muted: #575550;
   --color-copper: #9a4a2e;
-  --color-copper-deep: #7c3a23;
-  --color-rule: rgba(17, 17, 16, 0.09);
-
-  /* Accents: one per research track, muted pigments rather than screen colours. */
-  --color-teal: #1f6e6a;
-  --color-teal-soft: #e4eeeb;
-  --color-ochre: #a8701c;
-  --color-ochre-soft: #f3e8d4;
-  --color-plum: #6b4c8a;
-  --color-plum-soft: #ece6f1;
-  --color-sage: #56743a;
-  --color-sage-soft: #e7ede0;
-  --color-clay: #a64b2c;
-  --color-clay-soft: #f3e3db;
-  --color-sand: #efe7da;
-  --color-rule-strong: rgba(17, 17, 16, 0.32);
+  --color-rule: rgba(17, 17, 16, 0.13);
 
   --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Albert Sans Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -55,17 +40,7 @@
   --ink-muted: var(--color-ink-muted);
   --copper: var(--color-copper);
   --rule: var(--color-rule);
-  --rule-strong: var(--color-rule-strong);
-  --teal: var(--color-teal);
-  --ochre: var(--color-ochre);
-  --plum: var(--color-plum);
-  --sage: var(--color-sage);
-  --clay: var(--color-clay);
-  --teal-soft: var(--color-teal-soft);
-  --ochre-soft: var(--color-ochre-soft);
-  --plum-soft: var(--color-plum-soft);
-  --sage-soft: var(--color-sage-soft);
-  --clay-soft: var(--color-clay-soft);
+  --rule-strong:var(--ink-muted);
 
   --wrap: 1440px;
   --margin: clamp(20px, 4vw, 56px);
@@ -179,6 +154,7 @@ main,
 .section {
   padding-block: var(--section);
   border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--nav-h);
 }
 .visually-hidden {
   position: absolute !important;
@@ -302,15 +278,10 @@ main,
 }
 
 .text-link {
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 100% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  padding-bottom: 1px;
-  transition:
-    color 200ms var(--ease-out-quart),
-    background-size 300ms var(--ease-out-quart);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+  transition:color 200ms var(--ease-out-quart);
 }
 .text-link:hover {
   color: var(--copper);
@@ -353,3 +324,4 @@ main,
     min-height: 44px;
   }
 }
+

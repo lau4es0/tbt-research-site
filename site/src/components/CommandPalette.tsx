@@ -309,7 +309,7 @@ export default function CommandPalette() {
             <p className="palette-foot mono">
               <span>↑↓ move</span>
               <span>↵ select</span>
-              <span>{typeof navigator !== 'undefined' && /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'}↵ open DOI</span>
+              <span>{typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl'}↵ open DOI</span>
             </p>
           </motion.div>
         </motion.div>

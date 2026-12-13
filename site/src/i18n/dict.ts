@@ -563,6 +563,100 @@ export const TR: Record<string, string> = {
   'Human PIN1 peptidyl-prolyl cis-trans isomerase': 'İnsan PIN1 peptidil-prolil cis-trans izomerazı',
   'Human NLRP3 NACHT domain with an inhibitor': 'İnhibitörlü insan NLRP3 NACHT alanı',
   'Human PARP1 catalytic domain with talazoparib': 'Talazoparib ile insan PARP1 katalitik alanı',
+
+  // Platform Scrollytelling & 3D
+  'Inspect in Mol*': 'Mol* ile incele',
+  'KEAP1 β-propeller and NRF2 peptide, PDB 3WN7': 'KEAP1 β-pervanesi ve NRF2 peptidi, PDB 3WN7',
+  '3D tumour spheroid': '3B tümör sferoidi',
+  Overview: 'Genel görünüm',
+  'Cross-section': 'Kesit',
+  'Peptide isolation': 'NRF2 peptidi',
+  'Target & PPI Architecture': 'Hedefler ve protein etkileşimleri',
+  'Where do two proteins meet? We map the non-covalent contacts between KEAP1 and NRF2, and between PIN1 and NRF2. Atomic structures also show us where small molecules bind to NLRP3 and PARP-1.':
+    'İki protein nerede temas eder? KEAP1 ile NRF2 ve PIN1 ile NRF2 arasındaki kovalent olmayan temasları haritalıyoruz. Atom düzeyindeki yapılar, küçük moleküllerin NLRP3 ve PARP-1 üzerinde nereye bağlandığını da gösteriyor.',
+  'Rational Lead Design & In Silico Screening': 'İlaç adayı tasarımı ve bilgisayar destekli tarama',
+  'Which molecules fit the pocket and stay there? We use docking and molecular dynamics to compare natural products, synthetic compounds and existing drugs. ADMET predictions help us decide which candidates to study further.':
+    'Hangi moleküller bağlanma cebine yerleşir ve orada kalır? Doğal ürünleri, sentetik bileşikleri ve mevcut ilaçları moleküler kenetlenme ve dinamik simülasyonlarıyla karşılaştırıyoruz. ADMET tahminleriyle hangi adayları daha ayrıntılı inceleyeceğimize karar veriyoruz.',
+  'Interface Dissection & Mechanism': 'Bağlanma yüzeyi ve etki mekanizması',
+  'A cross-section reveals buried pockets that can change shape as proteins move. We ask how these interactions affect the GPX4/GSH defence against ferroptosis, ageing in blood vessels and NLRP3 activation in microglia.':
+    'Kesit, protein hareket ettikçe şekil değiştirebilen iç cepleri görünür kılıyor. Bu etkileşimlerin ferroptoza karşı GPX4/GSH savunmasını, damarlardaki yaşlanmayı ve mikrogliada NLRP3 aktivasyonunu nasıl etkilediğini araştırıyoruz.',
+  '3D Tumor Spheroids & Translational Validation': '3B tümör sferoidlerinde doğrulama',
+  'Does a molecular effect persist in a three-dimensional tumour? We study triple-negative breast cancer and castration-resistant prostate cancer in spheroids. Immune co-cultures, anti-PD-1 assays, flow cytometry and preclinical models help us assess the response.':
+    'Bir molekülün etkisi üç boyutlu bir tümörde de sürer mi? Üçlü negatif meme kanserini ve kastrasyona dirençli prostat kanserini sferoidlerde inceliyoruz. Yanıtı değerlendirmek için bağışıklık hücreleriyle ortak kültürlerden, anti-PD-1 deneylerinden, akış sitometrisinden ve klinik öncesi modellerden yararlanıyoruz.',
+
+  // Swiss Specimen Index (ModelStrip)
+  'Experimental systems': 'Deneysel sistemler',
+  '06 specimens': '06 model sistem',
+  'Cellular, 3D spheroid and in vivo systems used across the group’s programmes.':
+    'Grubun araştırma programlarında kullanılan hücresel, 3B sferoid ve in vivo sistemler.',
+  'No.': 'No.',
+  'Specimen & scale': 'Sistem ve ölçek',
+  'Question & focal readouts': 'Araştırma sorusu ve odak göstergeleri',
+  'Linked work': 'İlişkili çalışma',
+  '3D spheroid co-culture': '3B sferoid ortak kültürü',
+  '3D spheroid model': '3B sferoid modeli',
+  'Immune co-culture': 'Bağışıklık ortak kültürü',
+  'Neuroinflammation model': 'Nöroenflamasyon modeli',
+  'Vascular senescence model': 'Damar yaşlanması modeli',
+  'In vivo preclinical': 'In vivo preklinik',
+  'Immune rim': 'Bağışıklık sınırı',
+  'Proliferating outer layer': 'Çoğalan dış katman',
+  'Hypoxic core': 'Hipoksik çekirdek',
+  'Outer proliferative shell': 'Dış çoğalma kabuğu',
+  'Quiescent inner layer': 'Sessiz iç katman',
+  'Core penetration': 'Çekirdeğe geçiş',
+  'T-cell activation': 'T hücresi aktivasyonu',
+  'Exhaustion markers': 'Tükenme belirteçleri',
+  'Tumour–T-cell contact': 'Tümör–T hücresi teması',
+  'IL-1β secretion': 'IL-1β salımı',
+  'Nitrosative stress': 'Nitrozatif stres',
+  'Senescent morphology': 'Yaşlanan hücre morfolojisi',
+  'PIN1–NRF2–KEAP1 axis': 'PIN1–NRF2–KEAP1 ekseni',
+  'Antioxidant response': 'Antioksidan yanıt',
+  'Tumour volume kinetics': 'Tümör hacmi kinetiği',
+  'Systemic tolerability': 'Sistemik tolere edilebilirlik',
+  'In vivo validation': 'In vivo doğrulama',
+  'NLRP3 finding': 'NLRP3 bulgusu',
+  'Translational validation': 'Translasyonel doğrulama',
+
+  // Findings Monograph Plates & FindingSteps
+  'Select a step to trace each published mechanism. All figures and measurements come directly from the peer-reviewed studies.':
+    'Yayımlanmış her mekanizmayı adım adım izlemek için bir aşama seçin. Tüm değerler ve ölçümler doğrudan hakemli çalışmalardan alınmıştır.',
+  'Mechanism steps': 'Mekanizma adımları',
+  'Records and abstracts via PubMed. Each plate links the paper itself.':
+    'Kayıtlar ve özetler PubMed üzerinden. Her plaka doğrudan yayına bağlanır.',
+  'Topoisomerases I & II ↓': 'Topoizomeraz I ve II ↓',
+  'Apoptosis —': 'Apoptoz —',
+  'Lipid peroxidation ↑': 'Lipit peroksidasyonu ↑',
+  'Glutathione ↓': 'Glutatyon ↓',
+  'G1 cell-cycle arrest': 'G1 hücre döngüsü durması',
+  'Bax, caspase-3 ↑': 'Bax, kaspaz-3 ↑',
+  'Bcl-2 ↓': 'Bcl-2 ↓',
+  '01 Willow leaf': '01 Söğüt yaprağı',
+  '02 Salicylates': '02 Salisilatlar',
+  '03 COX-2': '03 COX-2',
+  '04 Dual-acting': '04 İkili etkili',
+  'H₂S release': 'H₂S salımı',
+  'The researchers studied how compounds release hydrogen sulfide.':
+    'Araştırmacılar bileşiklerin nasıl hidrojen sülfür saldığını inceledi.',
+  'The new series released H₂S slowly and in greater amounts than ADT-OH.':
+    'Yeni seri H₂S’yi yavaşça ve ADT-OH’den daha fazla miktarda saldı.',
+  'The methionine derivative was the most active in MCF-7 cells.':
+    'MCF-7 hücrelerinde en etkili bileşik metiyonin türeviydi.',
+  Enzymes: 'Enzimler',
+  'COX-1 and COX-2 are two forms of the same enzyme.': 'COX-1 ve COX-2 aynı enzimin iki farklı biçimidir.',
+  Inhibition: 'Baskılama',
+  'The compounds inhibited COX-2 more strongly than COX-1.':
+    'Bileşikler COX-2’yi COX-1’den daha güçlü baskıladı.',
+  Selectivity: 'Seçicilik',
+
+  // Methods Protocol Folio
+  'Laboratory & computational protocols': 'Laboratuvar ve hesaplamalı protokoller',
+  'Signal observables': 'Ölçülen sinyaller',
+  'Descriptive methodology notes across experimental and in silico assays.':
+    'Deneysel ve in siliko yöntemlere ilişkin açıklayıcı metodoloji notları.',
+  'We count cells by their signals. A marker on the surface can indicate early cell death. Dye inside the cell points to membrane damage.':
+    'Hücreleri sinyallerine göre sayıyoruz. Yüzeydeki işaret, hücre ölümünün erken bir belirtisi olabilir. Hücreye giren boya ise zar hasarına işaret eder.',
 };
 
 /** The Turkish for `s`, or undefined when the string has no translation yet. */
@@ -570,3 +664,4 @@ export function trOf(s: string): string | undefined {
   const t = TR[s];
   return t && t !== s ? t : undefined;
 }
+

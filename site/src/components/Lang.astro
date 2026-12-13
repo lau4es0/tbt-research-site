@@ -22,11 +22,6 @@ const payload = JSON.stringify(TR);
       [/^(.+), (.+), back to top$/, '$1, $2, başa dön'],
       [/^3D view of PDB (.+)\. Drag to rotate, scroll to zoom\.$/,
         'PDB $1 yapısının 3B görünümü. Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.'],
-      [/^(.+), schematic: (.+) against (.+), shape only, no measured values\.$/,
-        function (_m, t, y, x) {
-          return (dict[t] || t) + ', şematik: ' + (dict[x] || x) + ' karşısında ' +
-            (dict[y] || y) + ', yalnızca biçim, ölçülmüş değer yok.';
-        }],
       [/^Rotatable 3D model of the mouse Keap1 Kelch domain bound to the Nrf2 DLGex peptide, PDB 3WN7\. Drag, or use the arrow keys, to turn it\.$/,
         'Nrf2 DLGex peptidine bağlı fare Keap1 Kelch alanının döndürülebilir 3B modeli, PDB 3WN7. Döndürmek için sürükleyin ya da ok tuşlarını kullanın.'],
       [/^(\d+) papers?(?:, (\d+) grants?)?( · structure .+)?$/, function (_m, a, c, e) {
@@ -38,6 +33,8 @@ const payload = JSON.stringify(TR);
       [/^BibTeX for (.+) copied$/, '$1 için BibTeX kopyalandı'],
       [/^Search the site$/, 'Sitede ara'],
       [/^Structure$/, 'Yapı'],
+      [/^FIG\. (\d+)$/, 'ŞEK. $1'],
+      [/^METHOD (\d+)$/, 'YÖNTEM $1'],
     ];
 
     function look(s) {
