@@ -1,0 +1,227 @@
+---
+import '../styles/global.css';
+import '../styles/sections.css';
+import { site } from '../data/site';
+import { members } from '../data/people';
+import { publications } from '../data/publications';
+import Lang from '../components/Lang.astro';
+// The Latin subset of the display serif, so the h1 (the LCP element) paints in its own face.
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+
+const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = 'TBT Research Group · Drug Discovery & Molecular Biology | ÇOMÜ',
+  description = 'TBT Research Group at ÇOMÜ, led by Prof. Dr. Tuğba Boyuneğmez Tümer: small molecules, KEAP1–NRF2 and 3D tumor spheroids in cancer and chronic inflammation.',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/img/og-card.jpg', site.url).href;
+
+// One id per thing, so every node in the graph points at the same entity.
+const idWebsite = `${site.url}/#website`;
+const idOrg = `${site.url}/#organization`;
+const idLeader = `${site.url}/#leader`;
+const idUniversity = `${site.url}/#university`;
+
+const leaderName = 'Tuğba Boyuneğmez Tümer';
+const profile = (label: string) => site.profiles.find((p) => p.label === label)?.href;
+const leaderProfiles = ['ORCID', 'Google Scholar', 'AVESİS', 'ResearchGate']
+  .map(profile)
+  .filter(Boolean) as string[];
+
+const university = {
+  '@type': 'CollegeOrUniversity',
+  '@id': idUniversity,
+  name: site.university,
+  alternateName: [site.universityShort, 'Çanakkale Onsekiz Mart Üniversitesi'],
+};
+
+const leader = {
+  '@type': 'Person',
+  '@id': idLeader,
+  name: leaderName,
+  alternateName: ['Tugba Boyunegmez Tumer', 'Tuğba Boyüneğmez Tümer', 'Tugba Tumer'],
+  honorificPrefix: 'Prof. Dr.',
+  jobTitle: 'Professor of Biochemistry',
+  email: site.email,
+  affiliation: { '@id': idUniversity },
+  worksFor: { '@id': idOrg },
+  sameAs: leaderProfiles,
+};
+
+const organization = {
+  '@type': 'ResearchOrganization',
+  '@id': idOrg,
+  name: site.name,
+  alternateName: ['TBT Lab', `TBT Research Group ${site.universityShort}`, `${leaderName} Lab`],
+  url: `${site.url}/`,
+  logo: `${site.url}/favicon.svg`,
+  image: ogImage,
+  description:
+    'A research group studying small molecules, natural products and 3D cell models against cancer and chronic inflammation.',
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.building}, ${site.address.floor}, ${site.address.campus}`,
+    addressLocality: site.address.city,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  parentOrganization: {
+    '@type': 'Organization',
+    name: site.department,
+    parentOrganization: { '@id': idUniversity },
+  },
+  founder: { '@id': idLeader },
+  member: members.map((m) =>
+    m.name === leaderName ? { '@id': idLeader } : { '@type': 'Person', name: m.name, jobTitle: m.title },
+  ),
+  funder: [
+    {
+      '@type': 'Organization',
+      name: 'TÜBİTAK',
+      alternateName: 'The Scientific and Technological Research Council of Türkiye',
+    },
+    { '@type': 'Organization', name: 'TÜSEB', alternateName: 'Health Institutes of Türkiye' },
+    { '@type': 'Organization', name: 'COST', alternateName: 'European Cooperation in Science and Technology' },
+  ],
+  knowsAbout: [
+    'Small molecule drug discovery',
+    'Natural products',
+    'Chronic inflammation',
+    'Prostate cancer',
+    'KEAP1–NRF2 protein–protein interaction',
+    'PIN1–NRF2 protein–protein interaction',
+    'NLRP3 inflammasome',
+    'Ferroptosis',
+    '3D tumor spheroid models',
+    'In silico modelling and ADMET',
+  ],
+  sameAs: [site.instagram, profile('AVESİS')].filter(Boolean),
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': idWebsite,
+  url: `${site.url}/`,
+  name: site.name,
+  alternateName: 'TBT Lab',
+  description,
+  inLanguage: ['en', 'tr'],
+  publisher: { '@id': idOrg },
+  about: { '@id': idOrg },
+};
+
+// One node per published paper, each tied to its DOI and back to the group.
+const articles = publications.map((p) => {
+  const doiUrl = `https://doi.org/${p.doi}`;
+  return {
+    '@type': 'ScholarlyArticle',
+    '@id': doiUrl,
+    headline: p.title,
+    name: p.title,
+    datePublished: String(p.year),
+    inLanguage: 'en',
+    isPartOf: { '@type': 'Periodical', name: p.journal },
+    ...(p.volume ? { volumeNumber: p.volume } : {}),
+    ...(p.pages ? { pagination: p.pages } : {}),
+    identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi },
+    sameAs: doiUrl,
+    url: doiUrl,
+    ...(p.authors.length
+      ? {
+          author: p.authors.map((a) =>
+            a.family === 'Boyunegmez Tumer' ? { '@id': idLeader } : { '@type': 'Person', name: `${a.given} ${a.family}` },
+          ),
+        }
+      : { author: { '@id': idLeader } }),
+    sourceOrganization: { '@id': idOrg },
+  };
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': noindex ? [website, organization, university, leader] : [website, organization, university, leader, ...articles],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F5F3EE" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Members of the TBT Research Group after an M.Sc. thesis defense" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Members of the TBT Research Group after an M.Sc. thesis defense" />
+
+    <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {Astro.url.pathname === '/' && <link rel="preload" href={modelUrl} as="fetch" crossorigin="anonymous" />}
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Pick the language before the body is parsed, so nothing is read twice.
+      (function () {
+        var l;
+        try { l = localStorage.getItem('tbt-lang'); } catch (e) {}
+        if (l !== 'tr' && l !== 'en') {
+          l = /^tr\b/i.test(navigator.language || '') ? 'tr' : 'en';
+        }
+        var r = document.documentElement;
+        r.setAttribute('data-lang', l);
+        r.setAttribute('lang', l);
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <div class="grain" aria-hidden="true"></div>
+    <Lang />
+    <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <script>
+      import { ANNOUNCE_EVENT } from '../lib/events';
+      const el = document.getElementById('announcer');
+      window.addEventListener(ANNOUNCE_EVENT, (e) => {
+        if (!el) return;
+        el.textContent = '';
+        requestAnimationFrame(() => {
+          el.textContent = (e as CustomEvent<string>).detail;
+        });
+      });
+    </script>
+  </body>
+</html>

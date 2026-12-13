@@ -1,0 +1,283 @@
+---
+import { findings } from '../../data/findings';
+import FindingPlayer from './FindingPlayer.astro';
+
+/** The key under each diagram: what each mark in it stands for. */
+const keys: Record<string, { c: string; k: string; t: string }[]> = {
+  pin1: [
+    { c: 'var(--teal)', k: 'blob', t: 'PIN1 WW domain' },
+    { c: 'var(--plum)', k: 'dot', t: 'NRF2 phospho-peptide' },
+    { c: 'var(--copper)', k: 'ring', t: 'KPT-6566' },
+  ],
+  topo: [
+    { c: 'var(--sage)', k: 'ring', t: 'SelB-1' },
+    { c: 'var(--clay)', k: 'bar', t: 'topoisomerases I and II inhibited' },
+    { c: 'var(--ink-muted)', k: 'cross', t: 'no apoptosis' },
+    { c: 'var(--copper)', k: 'up', t: 'autophagic genes' },
+    { c: 'var(--plum)', k: 'up', t: 'lipid peroxides' },
+    { c: 'var(--teal)', k: 'down', t: 'glutathione' },
+  ],
+  nlrp3: [
+    { c: 'var(--plum)', k: 'ring', t: 'NLRP3 inflammasome' },
+    { c: 'var(--ochre)', k: 'dot', t: 'IL-1β released' },
+    { c: 'var(--sage)', k: 'bar', t: 'strigolactone analogue' },
+  ],
+  h2s: [
+    { c: 'var(--copper)', k: 'line', t: 'this series' },
+    { c: 'var(--ink-muted)', k: 'dash', t: 'ADT-OH standard' },
+  ],
+  cox: [{ c: 'var(--copper)', k: 'dot', t: 'COX-2 over COX-1, selectivity index' }],
+  glioma: [
+    { c: 'var(--clay)', k: 'bar', t: 'arrest before S phase' },
+    { c: 'var(--copper)', k: 'up', t: 'Bax, caspase-3' },
+    { c: 'var(--teal)', k: 'down', t: 'Bcl-2' },
+  ],
+  nsaid: [],
+};
+---
+
+<section class="section findings" id="findings" aria-labelledby="findings-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Key findings</p>
+      <h2 id="findings-title" class="h2">What the work has shown so far</h2>
+      <p class="findings-sub">
+        Play a diagram or select a step. The drawings are schematic. The numbers come from the published studies.
+      </p>
+    </div>
+
+    <ul class="findings-grid">
+      {
+        findings.map((f) => (
+          <li class={`finding finding-${f.id}`} id={`finding-${f.id}`}>
+            <FindingPlayer id={f.id} />
+            <ul class="fig-key" role="list">
+              {f.id === 'glioma' && <li><span class="sw sw-dot" style="--c:var(--teal)" />G1 / S / G2 / M</li>}
+              {f.id === 'nsaid' && ['willow leaf','salicylates','COX-2 only','dual-acting'].map((s,i) => (
+                <li><span class="mono">{i+1}</span>{s}</li>
+              ))}
+              {keys[f.id].map((k) => (
+                <li>
+                  <span class={`sw sw-${k.k}`} style={`--c:${k.c}`} aria-hidden="true" />
+                  {k.t}
+                </li>
+              ))}
+            </ul>
+
+            <h3 class="finding-label" id={`heading-${f.id}`}>{f.label}</h3>
+            <div class="finding-body">
+            {f.values && (
+              <dl class="finding-values">
+                {f.values.map((v) => (
+                  <div>
+                    <dt>{v.v}</dt>
+                    <dd>{v.of}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <p class="finding-text">{f.text}</p>
+            </div>
+            <a class="finding-src text-link" href={`https://doi.org/${f.doi}`} target="_blank" rel="noopener">
+              <span>{f.journal}, {f.year}</span>
+              <span>doi:{f.doi}</span>
+            </a>
+          </li>
+        ))
+      }
+      <li class="findings-note muted">Records and abstracts via PubMed. Each card links the paper itself.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .findings-sub {
+    max-width: 52ch;
+    margin-top: 12px;
+    font-size: var(--t-base);
+    color: var(--ink-muted);
+  }
+  /* Every card is the same width, so one diagram unit renders the same size in
+     all seven and the stroke weights and label type match across the plate. */
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px var(--gutter);
+    margin-top: 48px;
+    list-style: none;
+    padding: 0;
+  }
+  .finding {
+    display: grid;
+    align-content: start;
+    outline: none;
+    scroll-margin-top: 96px;
+  }
+  /* The key, in HTML rather than inside the drawing: the page's own type
+     applies, and a longer word in another language wraps instead of clipping. */
+  .fig-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    color: var(--ink-muted);
+  }
+  .fig-key li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .sw {
+    flex: none;
+    display: block;
+    width: 11px;
+    height: 11px;
+    position: relative;
+  }
+  .sw-dot::before,
+  .sw-ring::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 50%;
+  }
+  .sw-dot::before {
+    background: var(--c);
+  }
+  .sw-ring::before {
+    border: 1.5px solid var(--c);
+  }
+  .sw-blob::before {
+    content: '';
+    position: absolute;
+    inset: 0.5px;
+    border-radius: 4px 5px 4px 5px;
+    border: 1.5px solid var(--c);
+    background: color-mix(in srgb, var(--c) 20%, transparent);
+  }
+  .sw-bar::before,
+  .sw-line::before,
+  .sw-dash::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .sw-bar::before {
+    height: 3.5px;
+    border-radius: 2px;
+    background: var(--c);
+  }
+  .sw-line::before {
+    height: 2px;
+    background: var(--c);
+  }
+  .sw-dash::before {
+    height: 2px;
+    background: repeating-linear-gradient(to right, var(--c) 0 3px, transparent 3px 5.5px);
+  }
+  .sw-up::before,
+  .sw-down::before {
+    content: '';
+    position: absolute;
+    left: 1px;
+    top: 1.5px;
+    border-left: 4.5px solid transparent;
+    border-right: 4.5px solid transparent;
+  }
+  .sw-up::before {
+    border-bottom: 8px solid var(--c);
+  }
+  .sw-down::before {
+    border-top: 8px solid var(--c);
+  }
+  .sw-cross::before,
+  .sw-cross::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.6px;
+    background: var(--c);
+  }
+  .sw-cross::before {
+    transform: rotate(45deg);
+  }
+  .sw-cross::after {
+    transform: rotate(-45deg);
+  }
+
+  .finding-label {
+    text-wrap:balance;
+    margin-top: 16px;
+    font-family: var(--font-serif);
+    font-size: var(--t-lg);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .finding-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .finding-values div {
+    display: grid;
+    gap: 2px;
+  }
+  .finding-values dt {
+    font-family: var(--font-mono);
+    font-size: var(--t-base);
+    color: var(--copper);
+  }
+  .finding-values dd {
+    margin: 0;
+    max-width: 24ch;
+    font-size: var(--t-xs);
+    color: var(--ink-muted);
+  }
+  .finding-text {
+    margin-top: 12px;
+    font-size: var(--t-sm);
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .finding-src {
+    margin-top: 12px;
+    justify-self: start;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+  }
+  /* The closing note sits in the plate's last cell rather than under it. */
+  .findings-note {
+    align-self: end;
+    max-width: 30ch;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+    font-size: var(--t-xs);
+    line-height: 1.5;
+  }
+
+
+  .finding-src {display:grid;gap:3px;max-width:100%;overflow-wrap:anywhere;align-self:end;border:0;background:none}
+  .finding-src span:last-child {text-decoration:underline;text-underline-offset:3px}
+  .finding-body {align-self:start}
+  .fig-key {align-self:start;align-items:baseline;gap:4px 12px}
+  .finding {min-width:0}
+  @supports(grid-template-rows:subgrid) {
+    .findings-grid {row-gap:0}
+    .finding {grid-row:span 5;grid-template-rows:subgrid;margin-bottom:48px}
+    .findings-note {grid-row:span 5;margin-bottom:48px}
+  }
+  @media(max-width:1100px) {.findings-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:670px) {.findings-grid {grid-template-columns:minmax(0,1fr)}}
+</style>

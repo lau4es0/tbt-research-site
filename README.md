@@ -1,7 +1,8 @@
 # TBT Research Group — site
 
-Bu depo, sitenin **derlenmiş hâlini** tutar. Derleme adımı yoktur; Cloudflare
-`public/` klasöründeki dosyaları olduğu gibi yayınlar.
+Bu depo iki şey tutar: sitenin **kaynağını** `site/` klasöründe ve
+**derlenmiş hâlini** `public/` klasöründe. Cloudflare'in kendi derleme adımı
+yoktur; `public/` içindeki dosyaları olduğu gibi yayınlar.
 
 ## Cloudflare ayarları
 
@@ -34,6 +35,9 @@ Depodaki `wrangler.jsonc` bu akış için duruyor, başka ayar gerekmez.
 
 ## Ne nerede
 
+- `site/` — sitenin kaynağı (Astro + React + React Three Fiber). `site/public/`
+  Astro'nun kopyaladığı duruş dosyalarıdır, depo kökündeki `public/` ise
+  yayınlanan çıktıdır. İkisi aynı şey değil.
 - `wrangler.jsonc` — Cloudflare'e yayınlanacak klasörü ve 404 davranışını söyler
 - `public/index.html` — tek sayfalık site
 - `public/methods/` — metot sayfası
@@ -50,10 +54,23 @@ güncellenmeli.
 
 ## Siteyi güncelleme
 
-Kaynak proje ayrı duruyor (Astro + React + React Three Fiber). Orada
-`npm run build` çalıştırıldığında oluşan `dist/` klasörünün içeriği, bu deponun
-`public/` klasörüne kopyalanıp işlenir (commit). Cloudflare, `main` dalına
-gelen her itmeden sonra yeni sürümü kendiliğinden yayınlar.
+Değişiklik `site/` içinde yapılır, sonra çıktı `public/` klasörüne taşınır:
+
+```
+cd site
+npm install          # ilk seferde
+npm run build        # site/dist/ oluşur, 0 hata vermeli
+cd ..
+rm -rf public && mkdir public && cp -r site/dist/. public/
+git add -A && git commit -m "..." && git push
+```
+
+Cloudflare, `main` dalına gelen her itmeden sonra yeni sürümü kendiliğinden
+yayınlar; iki üç dakika sürer.
+
+Çıktıyı `public/` içine elle düzenlemeyin. `site/` içinde derlenen hangi sürüm
+olursa olsun, bir sonraki kopyalama o düzenlemeyi siler. Sitede eski bir şey
+görünüyorsa sebebi genellikle budur.
 
 Tasarım çizgisi (renk, tipografi, ışık, malzeme ve yapılmayacaklar listesi)
-kaynak projedeki `DESIGN.md` dosyasındadır.
+`site/DESIGN.md` dosyasındadır.

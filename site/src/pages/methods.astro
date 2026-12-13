@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/sections/Nav.astro';
+import Methods from '../components/sections/Methods.astro';
+import CommandPalette from '../components/CommandPalette';
+import MolstarDrawer from '../components/MolstarDrawer';
+---
+<Base title="Methods | TBT Research Group">
+  <Nav />
+  <main id="main"><Methods /></main>
+  <CommandPalette client:idle />
+  <MolstarDrawer client:idle />
+</Base>

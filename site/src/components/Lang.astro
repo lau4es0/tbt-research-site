@@ -1,0 +1,200 @@
+---
+// Client-side TR/EN switch. The dictionary is baked into an inline script so the
+// first paint is already in the reader's language: no flash of the wrong one.
+import { TR } from '../i18n/dict';
+
+const payload = JSON.stringify(TR);
+---
+
+<script define:vars={{ TR: payload }}>
+  (function () {
+    var dict = JSON.parse(TR);
+    var ATTRS = ['aria-label', 'alt', 'placeholder', 'title'];
+
+    // Strings built at runtime from a number or a name.
+    var RULES = [
+      [/^(\d+) (?:person|people) shown$/, '$1 kişi gösteriliyor'],
+      [/^(\d+) (?:paper|papers) shown$/, '$1 yayın gösteriliyor'],
+      [/^(\d+) (?:grant|grants) shown$/, '$1 proje gösteriliyor'],
+      [/^(.+)↵ open DOI$/, '$1↵ DOI aç'],
+      [/^Full record since (\d{4}):$/, '$1’den bu yana tüm kayıtlar:'],
+      [/^Portrait of (.+)$/, '$1 portresi'],
+      [/^(.+), (.+), back to top$/, '$1, $2, başa dön'],
+      [/^3D view of PDB (.+)\. Drag to rotate, scroll to zoom\.$/,
+        'PDB $1 yapısının 3B görünümü. Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.'],
+      [/^(.+), schematic: (.+) against (.+), shape only, no measured values\.$/,
+        function (_m, t, y, x) {
+          return (dict[t] || t) + ', şematik: ' + (dict[x] || x) + ' karşısında ' +
+            (dict[y] || y) + ', yalnızca biçim, ölçülmüş değer yok.';
+        }],
+      [/^Rotatable 3D model of the mouse Keap1 Kelch domain bound to the Nrf2 DLGex peptide, PDB 3WN7\. Drag, or use the arrow keys, to turn it\.$/,
+        'Nrf2 DLGex peptidine bağlı fare Keap1 Kelch alanının döndürülebilir 3B modeli, PDB 3WN7. Döndürmek için sürükleyin ya da ok tuşlarını kullanın.'],
+      [/^(\d+) papers?(?:, (\d+) grants?)?( · structure .+)?$/, function (_m, a, c, e) {
+        return a + ' yayın' + (c ? ', ' + c + ' proje' : '') + (e ? e.replace(' · structure ', ' · yapı ') : '');
+      }],
+      [/^(\d+) grants?( · structure .+)?$/, function (_m, a, e) {
+        return a + ' proje' + (e ? e.replace(' · structure ', ' · yapı ') : '');
+      }],
+      [/^BibTeX for (.+) copied$/, '$1 için BibTeX kopyalandı'],
+      [/^Search the site$/, 'Sitede ara'],
+      [/^Structure$/, 'Yapı'],
+    ];
+
+    function look(s) {
+      var k = s.trim();
+      if (!k) return null;
+      var hit = dict[k];
+      if (hit) return s.replace(k, hit);
+      // A sentence that wraps over several source lines arrives with the line
+      // breaks and indentation still in it. Look it up as one line.
+      var flat = k.replace(/\s+/g, ' ');
+      if (flat !== k && dict[flat]) return s.replace(k, dict[flat]);
+      for (var i = 0; i < RULES.length; i++) {
+        if (RULES[i][0].test(k)) return s.replace(k, k.replace(RULES[i][0], RULES[i][1]));
+      }
+      return null;
+    }
+
+    var EN = new WeakMap(); // node -> { text, attrs }
+    var lang = 'en';
+    var writing = false;
+
+    function enOf(node) {
+      var rec = EN.get(node);
+      if (!rec) { rec = {}; EN.set(node, rec); }
+      return rec;
+    }
+
+    // rec.src is the English last seen, rec.out what we left in place. When React
+    // rewrites a node in English, the two stop matching and we translate again.
+    function doText(node) {
+      var rec = enOf(node);
+      if (lang === 'tr') {
+        if (rec.src !== undefined && node.nodeValue === rec.out) return;
+        var en = node.nodeValue;
+        var t = look(en);
+        rec.src = en;
+        rec.out = t === null ? en : t;
+        if (t !== null) node.nodeValue = t;
+      } else if (rec.src !== undefined) {
+        if (node.nodeValue === rec.out) node.nodeValue = rec.src;
+        rec.src = undefined;
+        rec.out = undefined;
+      }
+    }
+
+    function doAttrs(el) {
+      var rec = enOf(el);
+      for (var i = 0; i < ATTRS.length; i++) {
+        var a = ATTRS[i];
+        if (!el.hasAttribute(a)) continue;
+        var sk = 's:' + a, ok = 'o:' + a;
+        var cur = el.getAttribute(a);
+        if (lang === 'tr') {
+          if (rec[sk] !== undefined && cur === rec[ok]) continue;
+          var t = look(cur);
+          rec[sk] = cur;
+          rec[ok] = t === null ? cur : t;
+          if (t !== null) el.setAttribute(a, t);
+        } else if (rec[sk] !== undefined) {
+          if (cur === rec[ok]) el.setAttribute(a, rec[sk]);
+          rec[sk] = undefined;
+          rec[ok] = undefined;
+        }
+      }
+    }
+
+    var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, CANVAS: 1, CODE: 1, KBD: 1 };
+
+    function walk(root) {
+      if (root.nodeType === 1 && !SKIP[root.nodeName]) doAttrs(root);
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+        acceptNode: function (n) {
+          if (n.nodeType === 1) return (SKIP[n.nodeName] || n.hasAttribute('data-wait-tr')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+          return n.nodeValue && n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        },
+      });
+      var n;
+      while ((n = w.nextNode())) {
+        if (n.nodeType === 1) doAttrs(n);
+        else doText(n);
+      }
+    }
+
+    var TITLE = {
+      en: document.title,
+      tr: location.pathname.startsWith('/methods') ? 'Yöntemler | TBT Araştırma Grubu' : 'TBT Araştırma Grubu · Moleküler Biyoloji ve Genetik, ÇOMÜ',
+    };
+
+    function paint() {
+      writing = true;
+      walk(document.body);
+      document.title = lang === 'tr' ? TITLE.tr : TITLE.en;
+      writing = false;
+    }
+
+    function setLang(next, animate) {
+      if (next === lang) return;
+      lang = next;
+      var root = document.documentElement;
+      root.setAttribute('lang', lang === 'tr' ? 'tr' : 'en');
+      root.setAttribute('data-lang', lang);
+      try { localStorage.setItem('tbt-lang', lang); } catch (e) {}
+      var slow = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (animate && !slow) {
+        root.classList.add('lang-x');
+        setTimeout(function () {
+          paint();
+          requestAnimationFrame(function () { root.classList.remove('lang-x'); });
+        }, 110);
+      } else {
+        paint();
+      }
+      document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang));
+      });
+      window.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+    }
+
+    // Update just the changed text or subtree. A tooltip should not cause
+    // a scan of every paper, diagram and navigation link.
+    var changes = new Set();
+    var queued = false;
+    new MutationObserver(function (records) {
+      if (writing || lang !== 'tr') return;
+      records.forEach(function (r) {
+        if (r.type === 'childList') r.addedNodes.forEach(function (n) { changes.add(n); });
+        else changes.add(r.target);
+      });
+      if (queued || !changes.size) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        writing = true;
+        changes.forEach(function (n) {
+          var el = n.nodeType === 1 ? n : n.parentElement;
+          if (!el || !el.isConnected || el.closest('script,style,noscript,canvas,code,kbd,[data-wait-tr]')) return;
+          if (n.nodeType === 3) doText(n);
+          else if (n.nodeType === 1) walk(n);
+        });
+        changes.clear();
+        writing = false;
+      });
+    }).observe(document.body, {
+      childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat('data-wait-tr'),
+    });
+
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-lang-btn]') : null;
+      if (b) { e.preventDefault(); setLang(b.dataset.langBtn, true); }
+    });
+
+    var want = document.documentElement.getAttribute('data-lang') || 'en';
+    if (want === 'tr') { lang = 'en'; setLang('tr', false); }
+    else {
+      document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.langBtn === 'en'));
+      });
+    }
+  })();
+</script>

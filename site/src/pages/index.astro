@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/sections/Nav.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Platform from '../components/sections/Platform.astro';
+import Findings from '../components/sections/Findings.astro';
+import Funding from '../components/sections/Funding.astro';
+import Leader from '../components/sections/Leader.astro';
+import People from '../components/sections/People.astro';
+import Work from '../components/sections/Work.astro';
+import News from '../components/sections/News.astro';
+import Footer from '../components/sections/Footer.astro';
+import MolstarDrawer from '../components/MolstarDrawer';
+import CommandPalette from '../components/CommandPalette';
+---
+
+<Base>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <About />
+    <Platform />
+    <Findings />
+    <Funding />
+    <Leader />
+    <People />
+    <Work />
+    <News />
+  </main>
+  <Footer />
+
+  <MolstarDrawer client:idle />
+  <CommandPalette client:idle />
+
+  <script>
+    import Lenis from 'lenis';
+    // Smooth scrolling, off for anyone who asks for reduced motion.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true, autoRaf: true });
+      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    }
+
+    // Scroll progress in the nav, and how far the hero has scrolled away (0..1).
+    const root = document.documentElement;
+    const progress = document.querySelector<HTMLElement>('.scroll-progress')!;
+    const hero = document.querySelector<HTMLElement>('.hero')!;
+    let last = -1;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const max = Math.max(root.scrollHeight - innerHeight, 1);
+        progress.style.setProperty('--sp', String(Math.min(scrollY / max, 1)));
+        const out = Math.min(Math.max(scrollY / innerHeight, 0), 1);
+        if (out !== last) hero.style.setProperty('--hero-out', String(last = out));
+        ticking = false;
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Scroll reveals for the server-rendered parts of the page. Nothing is hidden without JavaScript,
+    // and nothing moves for anyone who asks for reduced motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      root.classList.add('js-reveal');
+
+      // Headings rise word by word.
+      document.querySelectorAll<HTMLElement>('.section .h2').forEach((h) => {
+        if (h.children.length) return;
+        const words = (h.textContent ?? '').trim().split(/\s+/);
+        h.setAttribute('aria-label', h.textContent?.trim() ?? '');
+        h.innerHTML = words
+          .map((w, i) => `<span class="w" aria-hidden="true"><span style="--wi:${i}">${w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!)}</span></span>`)
+          .join(' ');
+        h.dataset.words = '';
+        h.dataset.reveal = 'words';
+      });
+
+      const groups: [string, string?][] = [
+        ['.section-head > .kicker, .about-head > .kicker'],
+        ['.section-head > .lead'],
+        ['.about-methods > li'],
+        ['.areas > .area'],
+        ['.leader-body > *'],
+        ['.people-grid > .person'],
+        ['.former li'],
+        ['.journal-grid li'],
+        ['.features > .feature'],
+        ['.news-list > .news-item'],
+        ['.footer-grid > *'],
+      ];
+      for (const [sel, kind] of groups) {
+        const els = document.querySelectorAll<HTMLElement>(sel);
+        els.forEach((el, i) => {
+          el.dataset.reveal = kind ?? '';
+          el.style.setProperty('--i', String(i % 8));
+        });
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    }
+  </script>
+</Base>

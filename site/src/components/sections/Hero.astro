@@ -1,0 +1,46 @@
+---
+import HeroScene from '../HeroScene';
+import { site } from '../../data/site';
+
+// The preview build can point at a different model file; Cloudflare uses the default.
+const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-stage">
+    <img class="hero-poster" src="/models/hero.webp" width="1250" height="1250" fetchpriority="high" alt="KEAP1–NRF2, PDB 3WN7" />
+    <HeroScene client:only="react" modelUrl={modelUrl} />
+    <ul class="protein-key" role="list">
+      <li>KEAP1 β-propeller</li>
+      <li>NRF2 DLGex motif</li>
+    </ul>
+  </div>
+
+  <div class="wrap hero-copy">
+    <p class="kicker hero-kicker">{site.department}, {site.university}</p>
+    <h1 id="hero-title" class="hero-title">{site.heroTitle}</h1>
+    <p class="hero-lead">{site.lead}</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#platform" data-scroll>See how we work</a>
+      <button type="button" class="btn" data-inspect="3WN7">Inspect 3D (Mol*)</button>
+    </div>
+  </div>
+
+  <div class="wrap hero-foot" aria-hidden="false">
+    <p class="hero-caption">
+      <span class="mono">PDB 3WN7</span>
+      <span class="mono">1.57 Å</span>
+      <span>Mouse Keap1 Kelch domain with the Nrf2 DLGex peptide. Drag to turn.</span>
+    </p>
+    <p class="hero-caption hero-caption-right">
+      <span class="mono">{site.motto}</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  import { openInspector } from '../../lib/events';
+  document.querySelectorAll<HTMLButtonElement>('[data-inspect]').forEach((b) =>
+    b.addEventListener('click', () => openInspector(b.dataset.inspect)),
+  );
+</script>

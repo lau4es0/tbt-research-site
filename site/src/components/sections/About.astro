@@ -1,0 +1,43 @@
+---
+import { mission, researchAreas } from '../../data/site';
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap grid-12">
+    <div class="about-head">
+      <p class="kicker">What we do</p>
+      <h2 id="about-title" class="h2">{mission.statement}</h2>
+    </div>
+    <ul class="about-methods">
+      {
+        mission.methods.map((m) => (
+          <li>
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="wrap">
+    <ol class="areas" id="research">
+      {
+        researchAreas.map((a) => (
+          <li class="area">
+            <h3 class="area-title">{a.title}</h3>
+            <p class="area-text">{a.text}</p>
+            {a.paper ? (
+              <a class="area-paper" href={`https://doi.org/${a.paper.doi}`} target="_blank" rel="noopener">
+                <span>{a.paper.label}</span>
+                <span class="doi">doi:{a.paper.doi}</span>
+              </a>
+            ) : (
+              <span class="area-paper area-paper-empty" />
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

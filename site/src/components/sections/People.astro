@@ -1,0 +1,74 @@
+---
+import { formerMembers, members, roleFilters } from '../../data/people';
+---
+
+<section class="section people" id="people" aria-labelledby="people-title">
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <div>
+        <p class="kicker">People</p>
+        <h2 id="people-title" class="h2">The team</h2>
+      </div>
+      <div class="seg" role="group" aria-label="Filter by role" data-people-filter>
+        {
+          roleFilters.map((f, i) => (
+            <button type="button" data-role={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <ul class="people-grid" data-people-grid>
+      {
+        members.map((m) => (
+          <li class="person" data-role={m.role}>
+            <div class="person-photo">
+              <img src={m.photo} width={m.width} height={m.height} alt={`Portrait of ${m.name}`} loading="lazy" decoding="async" />
+            </div>
+            <p class="person-name">{m.name}</p>
+            <p class="person-title">{m.title}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="visually-hidden" aria-live="polite" data-people-count></p>
+
+    <div class="former">
+      <p class="kicker">Former members</p>
+      <ul>
+        {
+          formerMembers.map((f) => (
+            <li>
+              <span>{f.name}</span>
+              {f.note && <span class="former-note">{f.note}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-people-filter]');
+  const grid = document.querySelector<HTMLElement>('[data-people-grid]');
+  const count = document.querySelector<HTMLElement>('[data-people-count]');
+  if (bar && grid) {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.person'));
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-role]');
+      if (!btn) return;
+      const role = btn.dataset.role;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let n = 0;
+      cards.forEach((c) => {
+        const show = role === 'all' || c.dataset.role === role;
+        c.hidden = !show;
+        if (show) n++;
+      });
+      if (count) count.textContent = `${n} ${n === 1 ? 'person' : 'people'} shown`;
+    });
+  }
+</script>

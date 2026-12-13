@@ -1,0 +1,234 @@
+---
+import { models } from '../../data/models';
+import ModelArt from './ModelArt.astro';
+---
+
+<div id="models" class="models" data-models aria-labelledby="models-title">
+  <div class="models-head">
+    <h3 id="models-title" class="models-title">Model systems</h3>
+    <p class="muted">Drag the circle or choose a detail to magnify it.</p>
+  </div>
+
+  <div class="models-body">
+    <div class="model-index" role="tablist" aria-label="Model systems" aria-orientation="vertical">
+      {
+        models.map((m, i) => (
+          <button
+            type="button"
+            class="mi"
+            role="tab"
+            id={`tab-${m.id}`}
+            aria-controls={`plate-${m.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            style={`--accent:${m.accent}`}
+          >
+            <span class="mi-dot" aria-hidden="true" />
+            <span class="mi-name">{m.name}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="stage">
+      {
+        models.map((m, i) => (
+          <section
+            class="plate"
+            data-label={m.name}
+            id={`plate-${m.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${m.id}`}
+            hidden={i > 0}
+            style={`--accent:${m.accent}`}
+          >
+            <ModelArt model={m} />
+            <p class="plate-q">{m.question}</p>
+          </section>
+        ))
+      }
+    </div>
+
+  </div>
+
+  <p class="models-note muted">Illustrations, not to scale.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-models]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')!)!);
+    function show(index: number) {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(i));
+      tab.addEventListener('keydown', (event) => {
+        const n = tabs.length;
+        const targets: Record<string, number> = {
+          ArrowRight: (i+1)%n, ArrowDown: (i+1)%n, ArrowLeft: (i+n-1)%n, ArrowUp: (i+n-1)%n,
+          Home: 0, End: n-1,
+        };
+        const next = targets[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        show(next);
+        tabs[next].focus();
+      });
+    });
+  });
+</script>
+<style>
+  .models {
+    scroll-margin-top:var(--nav-h);
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .models-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin-bottom: 28px;
+  }
+
+  .models-title {
+    font-family: var(--font-serif);
+    font-size: var(--t-lg);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .models-head .muted {
+    font-size: var(--t-sm);
+    margin: 0;
+  }
+
+  .models-body {
+    display: grid;
+    grid-template-areas: "art index";
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+    gap: 40px var(--gutter);
+    align-items: start;
+  }
+
+  /* Stage ------------------------------------------------------------- */
+
+  .stage {
+    grid-area:art;
+    position: relative;
+    min-width: 0;
+  }
+
+  .plate {
+    display: grid;
+    gap: 12px;
+  }
+
+  .plate-q {
+    font-family: var(--font-serif);
+    font-size: var(--t-lg);
+    line-height: 1.32;
+    margin: 0;
+    max-width: 57ch;
+    text-wrap: pretty;
+  }
+
+  /* Index -------------------------------------------------------------- */
+
+  .model-index {
+    grid-area:index;
+    display: grid;
+    gap: 2px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .mi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 11px 12px 11px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    background: none;
+    text-align: left;
+    font: inherit;
+    font-size: var(--t-sm);
+    line-height: 1.3;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition:
+      color 260ms var(--ease-out-quart),
+      padding-left 260ms var(--ease-out-quart);
+  }
+
+  .mi-dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    transition:
+      background-color 260ms var(--ease-out-quart),
+      transform 320ms var(--ease-back);
+  }
+
+  .mi-name {
+    min-width: 0;
+  }
+
+  .mi:hover,
+  .mi:focus-visible {
+    color: var(--ink);
+    padding-left: 8px;
+  }
+
+  .mi:hover .mi-dot {
+    transform: scale(1.25);
+  }
+
+  .mi[aria-selected='true'] {
+    color: var(--ink);
+    padding-left: 8px;
+  }
+
+  .mi[aria-selected='true'] .mi-dot {
+    background: var(--accent);
+  }
+
+  .models-note {
+    margin: 28px 0 0;
+    font-size: var(--t-xs);
+  }
+
+  .plate[hidden] { display:none; }
+  .plate:not([hidden]) { min-width:0; }
+  .plate-q { min-height:2.64em; }
+  .models-note { margin-top:10px; }
+  @media (max-width:900px) {
+    .models-body {grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "index";gap:16px}
+    .plate-q {font-size:var(--t-base)}
+  }
+  @media(max-width:900px) {
+    .model-index {grid-template-columns:1fr 1fr; column-gap:14px}
+    .mi {padding:8px 0;gap:6px}
+    .mi[aria-selected="true"],.mi:hover {padding-left:0}
+    .mi-dot {width:8px;height:8px}
+    .plate-q {min-height:3.95em;}
+  }
+  @media (scripting:none),print {
+    .plate[hidden]{display:grid}
+    .model-index{display:none}
+    .models-body{display:block}
+    .plate {break-inside:avoid;margin-bottom:28px}
+    .plate::before {content:attr(data-label)}
+  }
+</style>

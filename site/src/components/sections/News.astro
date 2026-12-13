@@ -1,0 +1,58 @@
+---
+import { featured, memories, news } from '../../data/news';
+---
+
+<section class="section news" id="news" aria-labelledby="news-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">News</p>
+      <h2 id="news-title" class="h2">From the lab</h2>
+    </div>
+
+    <div class="features">
+      {
+        featured.map((f) => (
+          <article class="feature">
+            <div class="feature-photo">
+              <img src={f.image} width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />
+            </div>
+            <p class="kicker">
+              <time datetime={f.date}>{f.label}</time>
+            </p>
+            <h3 class="feature-title">{f.title}</h3>
+            <p class="feature-text">{f.text}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <ol class="news-list">
+      {
+        news.map((n) => (
+          <li class="news-item">
+            <time class="mono num" datetime={n.date}>
+              {n.label}
+            </time>
+            <h3 class="news-title">{n.title}</h3>
+            <p class="news-text">{n.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section memories" id="memories" aria-labelledby="memories-title">
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <div>
+        <p class="kicker">Memories</p>
+        <h2 id="memories-title" class="h2">Years together</h2>
+      </div>
+      <p class="lead">{memories.caption}</p>
+    </div>
+    <figure class="memories-photo">
+      <img src={memories.image} width={memories.width} height={memories.height} alt={memories.alt} loading="lazy" decoding="async" />
+    </figure>
+  </div>
+</section>

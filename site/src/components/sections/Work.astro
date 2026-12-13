@@ -1,0 +1,29 @@
+---
+import Publications from '../Publications';
+import { site } from '../../data/site';
+---
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <div>
+        <p class="kicker">Publications</p>
+        <h2 id="work-title" class="h2">Selected papers, 2022–2026</h2>
+      </div>
+      <p class="work-profiles">
+        Full record since {site.publicationsSince}:
+        {
+          site.profiles.map((p, i) => (
+            <>
+              {i > 0 && ', '}
+              <a class="text-link" href={p.href} target="_blank" rel="noopener">
+                {p.label}
+              </a>
+            </>
+          ))
+        }
+      </p>
+    </div>
+    <Publications client:visible />
+  </div>
+</section>

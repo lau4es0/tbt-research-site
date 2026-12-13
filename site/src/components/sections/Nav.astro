@@ -1,0 +1,114 @@
+---
+import { nav, site } from '../../data/site';
+const home = Astro.url.pathname === '/' ? '' : '/';
+const section = (href: string) => href.startsWith('#') ? home + href : href;
+---
+
+<header class="site-nav" id="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href={section("#top")} aria-label={`${site.name}, ${site.universityShort}, back to top`}>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+        <circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+        <circle cx="16" cy="16" r="3.4" fill="var(--copper)"></circle>
+        <line x1="16" y1="0.75" x2="16" y2="7" stroke="currentColor" stroke-width="1.2"></line>
+      </svg>
+      <span class="brand-name">{site.name}</span>
+      <span class="brand-inst">{site.universityShort}</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={section(n.href)} aria-current={Astro.url.pathname === n.href ? 'page' : undefined} data-scroll>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="lang-sw" role="group" aria-label="Language">
+        <span class="lang-ind" aria-hidden="true"></span>
+        <button type="button" data-lang-btn="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+        <button type="button" data-lang-btn="tr" aria-pressed="false" aria-label="Türkçe" title="Türkçe">TR</button>
+      </div>
+      <button type="button" class="nav-search" data-open-palette aria-label="Search papers, targets, grants and people" aria-keyshortcuts="Control+K Meta+K">
+        <span>Search</span>
+        <kbd class="mono" data-kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="nav-menu" id="menuBtn" aria-expanded="false" aria-controls="menuSheet">Menu</button>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="menu-sheet" id="menuSheet" hidden>
+    <nav class="wrap" aria-label="Site menu">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={section(n.href)} aria-current={Astro.url.pathname === n.href ? 'page' : undefined} data-scroll data-menu-link>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { openPalette, scrollToHash } from '../../lib/events';
+
+  const nav = document.getElementById('nav')!;
+  const btn = document.getElementById('menuBtn')!;
+  const sheet = document.getElementById('menuSheet')!;
+
+  const setMenu = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    sheet.hidden = !open;
+    nav.classList.toggle('menu-open', open);
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      btn.focus();
+    }
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-scroll]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const hash = a.getAttribute('href');
+      if (!hash?.startsWith('#')) return;
+      e.preventDefault();
+      setMenu(false);
+      scrollToHash(hash);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open-palette]').forEach((b) => b.addEventListener('click', () => openPalette()));
+  if (/Mac|iPhone|iPad/.test(navigator.userAgent)) {
+    document.querySelectorAll('[data-kbd]').forEach((k) => (k.textContent = '⌘K'));
+  }
+
+  // A hairline under the bar once the page has scrolled.
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mark the section in view.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('.nav-links a').forEach((a) => {
+    if (a.hash) links.set(a.hash.slice(1), a);
+  });
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(en.target.id)?.setAttribute('aria-current', 'true');
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+</script>
