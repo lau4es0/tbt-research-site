@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tbtresearch.org/sitemap.xml
+Sitemap: https://tbt-research-site.eren-metiner.workers.dev/sitemap.xml
