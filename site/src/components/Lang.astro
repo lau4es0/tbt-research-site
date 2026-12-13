@@ -136,6 +136,9 @@ const payload = JSON.stringify(TR);
       var root = document.documentElement;
       root.setAttribute('lang', lang === 'tr' ? 'tr' : 'en');
       root.setAttribute('data-lang', lang);
+      document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang));
+      });
       try { localStorage.setItem('tbt-lang', lang); } catch (e) {}
       var slow = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (animate && !slow) {
@@ -147,9 +150,6 @@ const payload = JSON.stringify(TR);
       } else {
         paint();
       }
-      document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang));
-      });
       window.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
     }
 
@@ -185,6 +185,14 @@ const payload = JSON.stringify(TR);
       var b = e.target.closest ? e.target.closest('[data-lang-btn]') : null;
       if (b) { e.preventDefault(); setLang(b.dataset.langBtn, true); }
     });
+
+    window.__tbtTranslate = function (el) {
+      if (lang === 'tr' && el && !el.hasAttribute('data-wait-tr')) {
+        writing = true;
+        walk(el);
+        writing = false;
+      }
+    };
 
     var want = document.documentElement.getAttribute('data-lang') || 'en';
     if (want === 'tr') { lang = 'en'; setLang('tr', false); }

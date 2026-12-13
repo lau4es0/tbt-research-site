@@ -6,8 +6,13 @@ import { readyForTranslation, announce, scrollToHash } from '../lib/events';
 
 export default function FundingLedger() {
   const [filter, setFilter] = useState<'all' | Funder>('all');
+  const [hydrated, setHydrated] = useState(false);
   const reduced = useReducedMotion();
   const shown = grants.filter((g) => filter === 'all' || g.funders.includes(filter));
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
     const onGrant = () => {
@@ -28,7 +33,7 @@ export default function FundingLedger() {
   };
 
   return (
-    <div ref={readyForTranslation} data-wait-tr="" className="ledger">
+    <div ref={readyForTranslation} data-wait-tr={hydrated ? undefined : ''} className="ledger">
       <div className="ledger-bar">
         <div className="seg" role="group" aria-label="Filter by funder">
           {funderFilters.map((f) => (
@@ -75,6 +80,7 @@ export default function FundingLedger() {
                         key={t}
                         type="button"
                         className="ledger-track"
+                        data-track={t}
                         onClick={() => {
                           scrollToHash('#chapter-'+tracks.find(x=>x.id===t)!.chapter);
                         }}

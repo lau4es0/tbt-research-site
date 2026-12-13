@@ -1,5 +1,45 @@
 ---
 import { models } from '../../data/models';
+
+const axisFor: Record<string, string> = {
+  tnbc: 'wine',
+  crpc: 'cobalt',
+  tcell: 'wine',
+  microglia: 'ochre',
+  endothelium: 'verdigris',
+  xenograft: 'copper',
+};
+
+const LOG_MIN = Math.log10(10);
+const LOG_MAX = Math.log10(20000);
+const pct = (um: number) => (((Math.log10(um) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 100).toFixed(2);
+
+const ticks = [
+  { label: '10 µm', left: pct(10) },
+  { label: '100 µm', left: pct(100) },
+  { label: '1 mm', left: pct(1000) },
+  { label: '10 mm', left: pct(10000) },
+];
+
+type SpanBar = {
+  id: string;
+  short: string;
+  scale: string;
+  axis: string;
+  tier: 'cell' | 'spheroid' | 'graft';
+  track: 0 | 1;
+  leftPct: string;
+  widthPct: string;
+};
+
+const spans: SpanBar[] = [
+  { id: 'tcell', short: 'T cells', scale: '~10 µm', axis: 'wine', tier: 'cell', track: 0, leftPct: pct(10), widthPct: (Number(pct(15)) - Number(pct(10))).toFixed(2) },
+  { id: 'microglia', short: 'Microglia', scale: '~20–50 µm', axis: 'ochre', tier: 'cell', track: 1, leftPct: pct(20), widthPct: (Number(pct(50)) - Number(pct(20))).toFixed(2) },
+  { id: 'endothelium', short: 'Endothelial cells', scale: '~30–60 µm', axis: 'verdigris', tier: 'cell', track: 0, leftPct: pct(30), widthPct: (Number(pct(60)) - Number(pct(30))).toFixed(2) },
+  { id: 'tnbc', short: 'TNBC 3D', scale: '~300–500 µm', axis: 'wine', tier: 'spheroid', track: 0, leftPct: pct(300), widthPct: (Number(pct(500)) - Number(pct(300))).toFixed(2) },
+  { id: 'crpc', short: 'CRPC 3D', scale: '~300–500 µm', axis: 'cobalt', tier: 'spheroid', track: 1, leftPct: pct(300), widthPct: (Number(pct(500)) - Number(pct(300))).toFixed(2) },
+  { id: 'xenograft', short: 'Xenograft models', scale: '~5–15 mm', axis: 'copper', tier: 'graft', track: 0, leftPct: pct(5000), widthPct: (Number(pct(15000)) - Number(pct(5000))).toFixed(2) },
+];
 ---
 
 <section id="models" class="section models" aria-labelledby="models-title">
@@ -15,6 +55,67 @@ import { models } from '../../data/models';
       </p>
     </div>
 
+    <!-- Biological Scale Explorer (10 um -> 15 mm logarithmic ruler) -->
+    <div class="scale-explorer" data-active-id="tnbc" data-active-tier="spheroid" data-axis="wine">
+      <div class="scale-explorer-head">
+        <div class="scale-explorer-meta">
+          <span class="kicker">Biological scale explorer</span>
+          <span class="mono scale-hint">Click a scale span to inspect specimen</span>
+        </div>
+        <div class="scale-ring-panel" aria-hidden="true">
+          <svg class="scale-rings-svg" viewBox="0 0 92 44">
+            <circle cx="46" cy="22" r="20" class="ring-tier ring-graft" />
+            <circle cx="46" cy="22" r="11" class="ring-tier ring-spheroid" />
+            <circle cx="46" cy="22" r="4" class="ring-tier ring-cell" />
+          </svg>
+          <div class="scale-ring-legend mono">
+            <span data-tier-lbl="cell">10 µm cell</span>
+            <span data-tier-lbl="spheroid">400 µm spheroid</span>
+            <span data-tier-lbl="graft">10 mm graft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scale-ruler">
+        <div class="scale-track-area">
+          {
+            ticks.map((t) => (
+              <span class="scale-gridline" style={`left: ${t.left}%`} aria-hidden="true" />
+            ))
+          }
+          <div class="scale-lanes">
+            {
+              spans.map((s) => (
+                <button
+                  type="button"
+                  class:list={['scale-span', { 'is-active': s.id === 'tnbc' }]}
+                  data-scale-id={s.id}
+                  data-scale-tier={s.tier}
+                  data-axis={s.axis}
+                  data-track={s.track}
+                  style={`left: ${s.leftPct}%; --span-w: ${s.widthPct}%;`}
+                >
+                  <span class="scale-bar" aria-hidden="true" />
+                  <span class="scale-lbl mono">
+                    <span>{s.short}</span>
+                    <span class="num">{s.scale}</span>
+                  </span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="scale-ticks mono num" aria-hidden="true">
+          {
+            ticks.map((t) => (
+              <span style={`left: ${t.left}%`}>{t.label}</span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
     <div class="specimen-ledger">
       <div class="specimen-head kicker" aria-hidden="true">
         <span>No.</span>
@@ -26,7 +127,7 @@ import { models } from '../../data/models';
       <div class="specimen-list">
         {
           models.map((m) => (
-            <article id={`model-${m.id}`} class="specimen-row">
+            <article id={`model-${m.id}`} class="specimen-row" data-specimen-id={m.id} data-axis={axisFor[m.id] ?? 'copper'}>
               <div class="specimen-idx mono num">{m.index}</div>
 
               <div class="specimen-id">
@@ -81,6 +182,53 @@ import { models } from '../../data/models';
   </div>
 </section>
 
+<script>
+  const explorer = document.querySelector<HTMLElement>('.scale-explorer');
+  if (explorer) {
+    const spans = [...explorer.querySelectorAll<HTMLButtonElement>('.scale-span')];
+    const rows = [...document.querySelectorAll<HTMLElement>('.specimen-row')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const revealAll = () => rows.forEach((r) => r.classList.add('is-in'));
+
+    const sync = (id: string) => {
+      const targetSpan = spans.find((s) => s.dataset.scaleId === id);
+      if (!targetSpan) return;
+      explorer.dataset.activeId = id;
+      explorer.dataset.activeTier = targetSpan.dataset.scaleTier ?? 'spheroid';
+      explorer.dataset.axis = targetSpan.dataset.axis ?? 'copper';
+      spans.forEach((s) => s.classList.toggle('is-active', s.dataset.scaleId === id));
+      rows.forEach((r) => r.classList.toggle('is-active-scale', r.dataset.specimenId === id));
+    };
+
+    spans.forEach((span) => {
+      const id = span.dataset.scaleId!;
+      span.addEventListener('mouseenter', () => {
+        revealAll();
+        sync(id);
+      });
+      span.addEventListener('focus', () => {
+        revealAll();
+        sync(id);
+      });
+      span.addEventListener('click', () => {
+        revealAll();
+        sync(id);
+        const row = rows.find((r) => r.dataset.specimenId === id);
+        if (row) {
+          row.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        }
+      });
+    });
+
+    rows.forEach((row) => {
+      const id = row.dataset.specimenId!;
+      row.addEventListener('mouseenter', () => sync(id));
+      row.addEventListener('focusin', () => sync(id));
+    });
+  }
+</script>
+
 <style>
   .models {
     scroll-margin-top: var(--nav-h);
@@ -96,6 +244,180 @@ import { models } from '../../data/models';
   .models-count {
     font-size: var(--t-xs);
     color: var(--copper);
+  }
+
+  /* Logarithmic Scale Explorer */
+  .scale-explorer {
+    display: grid;
+    gap: 16px;
+    padding: 18px 20px 20px;
+    margin-bottom: 28px;
+    background: var(--vellum);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--accent, var(--copper));
+    border-radius: var(--radius-sm);
+  }
+
+  .scale-explorer-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .scale-explorer-meta {
+    display: grid;
+    gap: 4px;
+  }
+
+  .scale-hint {
+    font-size: var(--t-xs);
+    color: var(--ink-muted);
+  }
+
+  .scale-ring-panel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 12px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xs);
+  }
+
+  .scale-rings-svg {
+    width: 84px;
+    height: 40px;
+    flex: none;
+  }
+
+  .ring-tier {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 1.2;
+    transition: stroke 240ms var(--ease-out-quart), fill 240ms var(--ease-out-quart), stroke-width 240ms var(--ease-out-quart);
+  }
+
+  .scale-explorer[data-active-tier='cell'] .ring-cell,
+  .scale-explorer[data-active-tier='spheroid'] .ring-spheroid,
+  .scale-explorer[data-active-tier='graft'] .ring-graft {
+    stroke: var(--accent, var(--copper));
+    stroke-width: 2;
+    fill: var(--accent-wash);
+  }
+
+  .scale-ring-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .scale-explorer[data-active-tier='cell'] [data-tier-lbl='cell'],
+  .scale-explorer[data-active-tier='spheroid'] [data-tier-lbl='spheroid'],
+  .scale-explorer[data-active-tier='graft'] [data-tier-lbl='graft'] {
+    color: var(--accent, var(--copper));
+    font-weight: 500;
+  }
+
+  .scale-ruler {
+    display: grid;
+    gap: 8px;
+  }
+
+  .scale-track-area {
+    position: relative;
+    padding-block: 10px 6px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .scale-gridline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule);
+    pointer-events: none;
+  }
+
+  .scale-lanes {
+    position: relative;
+    height: 68px;
+  }
+
+  .scale-span {
+    position: absolute;
+    display: inline-grid;
+    gap: 4px;
+    justify-items: start;
+    background: none;
+    border: 0;
+    padding: 2px 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .scale-span[data-track='0'] { top: 2px; }
+  .scale-span[data-track='1'] { top: 36px; }
+
+  .scale-span[data-scale-id='xenograft'] {
+    justify-items: end;
+  }
+
+  .scale-bar {
+    display: block;
+    width: clamp(22px, 5vw, 64px);
+    height: 6px;
+    border-radius: var(--radius-xs);
+    background: var(--accent-wash);
+    border: 1px solid var(--accent);
+    transition: background-color 200ms var(--ease-out-quart), transform 200ms var(--ease-out-quart);
+  }
+
+  .scale-span.is-active .scale-bar,
+  .scale-span:hover .scale-bar {
+    background: var(--accent);
+    transform: scaleY(1.25);
+  }
+
+  .scale-lbl {
+    display: inline-flex;
+    gap: 5px;
+    align-items: baseline;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--ink-muted);
+    transition: color 200ms var(--ease-out-quart);
+  }
+
+  .scale-lbl .num {
+    color: var(--accent);
+  }
+
+  .scale-span.is-active .scale-lbl,
+  .scale-span:hover .scale-lbl {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .scale-ticks {
+    position: relative;
+    height: 16px;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .scale-ticks span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .scale-ticks span:first-child {
+    transform: translateX(0);
   }
 
   .specimen-ledger {
@@ -116,7 +438,7 @@ import { models } from '../../data/models';
 
   .specimen-row {
     position: relative;
-    padding: 28px 16px 30px 20px;
+    padding: 24px 16px 26px 20px;
     border-bottom: 1px solid var(--rule);
     align-items: start;
     transition: background-color 280ms var(--ease-out-quart);
@@ -129,25 +451,27 @@ import { models } from '../../data/models';
     top: 0;
     bottom: 0;
     width: 2px;
-    background: var(--copper);
+    background: var(--accent, var(--copper));
     transform-origin: top;
     transform: scaleY(0);
     transition: transform 320ms var(--ease-out-quart);
   }
 
   .specimen-row:hover,
-  .specimen-row:focus-within {
+  .specimen-row:focus-within,
+  .specimen-row.is-active-scale {
     background: var(--vellum);
   }
 
   .specimen-row:hover::before,
-  .specimen-row:focus-within::before {
+  .specimen-row:focus-within::before,
+  .specimen-row.is-active-scale::before {
     transform: scaleY(1);
   }
 
   .specimen-idx {
     font-size: var(--t-xs);
-    color: var(--copper);
+    color: var(--accent, var(--copper));
     padding-top: 5px;
   }
 
@@ -166,20 +490,26 @@ import { models } from '../../data/models';
     transition: color 240ms var(--ease-out-quart);
   }
 
-  .specimen-row:hover .specimen-name {
-    color: var(--copper);
+  .specimen-row:hover .specimen-name,
+  .specimen-row.is-active-scale .specimen-name {
+    color: var(--accent, var(--copper));
   }
 
   .specimen-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
+    align-items: center;
+    gap: 4px 12px;
     font-size: var(--t-xs);
     color: var(--ink-muted);
   }
 
   .specimen-scale {
-    color: var(--ink);
+    background: var(--accent-wash);
+    color: var(--accent);
+    padding: 1px 7px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
   }
 
   .specimen-body {
@@ -237,7 +567,7 @@ import { models } from '../../data/models';
   }
 
   .specimen-inspect {
-    color: var(--copper);
+    color: var(--accent, var(--copper));
     background: none;
     border: 0;
     padding: 0;
@@ -278,6 +608,36 @@ import { models } from '../../data/models';
     .specimen-links a,
     .specimen-inspect {
       min-height: 44px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .scale-explorer {
+      padding: 14px;
+    }
+
+    .scale-lanes {
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
+    }
+
+    .scale-gridline {
+      display: none;
+    }
+
+    .scale-span {
+      position: static;
+      justify-items: start !important;
+      padding: 6px 8px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-xs);
+    }
+
+    .scale-ticks {
+      display: none;
     }
   }
 

@@ -17,6 +17,15 @@
   --color-ink: #111110;
   --color-ink-muted: #575550;
   --color-copper: #9a4a2e;
+  --color-copper-wash: #f3e4dc;
+  --color-verdigris: #1d6b66;
+  --color-verdigris-wash: #e2eeec;
+  --color-cobalt: #2a4b7c;
+  --color-cobalt-wash: #e4ebf3;
+  --color-ochre: #8f5e10;
+  --color-ochre-wash: #f4ead6;
+  --color-wine: #6e264d;
+  --color-wine-wash: #f0e3ea;
   --color-rule: rgba(17, 17, 16, 0.13);
 
   --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
@@ -39,8 +48,19 @@
   --ink: var(--color-ink);
   --ink-muted: var(--color-ink-muted);
   --copper: var(--color-copper);
+  --copper-wash: var(--color-copper-wash);
+  --verdigris: var(--color-verdigris);
+  --verdigris-wash: var(--color-verdigris-wash);
+  --cobalt: var(--color-cobalt);
+  --cobalt-wash: var(--color-cobalt-wash);
+  --ochre: var(--color-ochre);
+  --ochre-wash: var(--color-ochre-wash);
+  --wine: var(--color-wine);
+  --wine-wash: var(--color-wine-wash);
+  --accent: var(--copper);
+  --accent-wash: var(--copper-wash);
   --rule: var(--color-rule);
-  --rule-strong:var(--ink-muted);
+  --rule-strong: rgba(17, 17, 16, 0.32);
 
   --wrap: 1440px;
   --margin: clamp(20px, 4vw, 56px);
@@ -325,3 +345,9 @@ main,
   }
 }
 
+/* Semantic mineral pigment axes (set --accent and --accent-wash locally). */
+[data-axis='copper'] { --accent: var(--copper); --accent-wash: var(--copper-wash); }
+[data-axis='verdigris'] { --accent: var(--verdigris); --accent-wash: var(--verdigris-wash); }
+[data-axis='cobalt'] { --accent: var(--cobalt); --accent-wash: var(--cobalt-wash); }
+[data-axis='ochre'] { --accent: var(--ochre); --accent-wash: var(--ochre-wash); }
+[data-axis='wine'] { --accent: var(--wine); --accent-wash: var(--wine-wash); }

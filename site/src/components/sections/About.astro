@@ -1,5 +1,12 @@
 ---
 import { mission, researchAreas } from '../../data/site';
+
+const labMetrics = [
+  { axis: 'cobalt', value: '04', label: 'Structural targets', note: 'KEAP1 · PIN1 · NLRP3 · PARP-1' },
+  { axis: 'wine', value: '10 µm–15 mm', label: 'Six biological scales', note: 'Cells, 3D spheroids & in vivo' },
+  { axis: 'verdigris', value: '09', label: 'Funded programmes', note: 'TÜBİTAK · TÜSEB · COST' },
+  { axis: 'copper', value: '2007–2026', label: 'Published record', note: 'Natural & synthetic leads' },
+] as const;
 ---
 
 <section class="section about" id="about" aria-labelledby="about-title">
@@ -8,12 +15,13 @@ import { mission, researchAreas } from '../../data/site';
       <p class="kicker">What we do</p>
       <h2 id="about-title" class="h2">{mission.statement}</h2>
     </div>
-    <ul class="about-methods">
+    <ul class="about-metrics" role="list">
       {
-        mission.methods.map((m) => (
-          <li>
-            <h3>{m.title}</h3>
-            <p>{m.text}</p>
+        labMetrics.map((m) => (
+          <li data-axis={m.axis}>
+            <span class="about-metric-val num">{m.value}</span>
+            <span class="about-metric-label">{m.label}</span>
+            <span class="about-metric-note mono">{m.note}</span>
           </li>
         ))
       }
@@ -23,14 +31,17 @@ import { mission, researchAreas } from '../../data/site';
   <div class="wrap">
     <ol class="areas" id="research">
       {
-        researchAreas.map((a) => (
+        researchAreas.map((a, idx) => (
           <li class="area">
-            <h3 class="area-title">{a.title}</h3>
+            <div class="area-head">
+              <span class="area-idx mono num">{String(idx + 1).padStart(2, '0')}</span>
+              <h3 class="area-title">{a.title}</h3>
+            </div>
             <p class="area-text">{a.text}</p>
             {a.paper ? (
               <a class="area-paper" href={`https://doi.org/${a.paper.doi}`} target="_blank" rel="noopener">
                 <span>{a.paper.label}</span>
-                <span class="doi">doi:{a.paper.doi}</span>
+                <span class="doi">doi:{a.paper.doi} ↗</span>
               </a>
             ) : (
               <span class="area-paper area-paper-empty" />

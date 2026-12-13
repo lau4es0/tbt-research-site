@@ -29,7 +29,7 @@ async function loadMolstar() {
 }
 type Molstar = Awaited<ReturnType<typeof loadMolstar>>;
 
-const PALETTE = [0x575550, 0x9a4a2e, 0x111110, 0xece9e1];
+const PALETTE = [0x2a4b7c, 0x9a4a2e, 0x1d6b66, 0x8f5e10, 0x6e264d];
 
 export default function MolstarDrawer() {
   const [open, setOpen] = useState(false);

@@ -39,5 +39,9 @@ export function prefersReducedMotion(): boolean {
 /** React needs the original English text through hydration. The translator
  * observes removal of this marker as soon as React commits the island. */
 export function readyForTranslation(root: HTMLElement | null) {
-  root?.removeAttribute('data-wait-tr');
+  if (!root) return;
+  root.removeAttribute('data-wait-tr');
+  queueMicrotask(() => {
+    (window as unknown as { __tbtTranslate?: (el: HTMLElement) => void }).__tbtTranslate?.(root);
+  });
 }

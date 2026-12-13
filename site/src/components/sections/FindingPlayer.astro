@@ -44,6 +44,7 @@ const end = steps.length - 1;
 
     function select(n: number) {
       player.dataset.frame = String(n);
+      player.closest<HTMLElement>('.finding')?.setAttribute('data-frame', String(n));
       steps.forEach((step, i) => {
         const active = i === n;
         step.setAttribute('aria-selected', String(active));
@@ -114,7 +115,7 @@ const end = steps.length - 1;
     right: 0;
     bottom: -1px;
     height: 2px;
-    background: var(--copper);
+    background: var(--accent, var(--copper));
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 260ms var(--ease-out-quart);
@@ -130,7 +131,7 @@ const end = steps.length - 1;
   }
 
   .trace-step[aria-current='step'] .mono {
-    color: var(--copper);
+    color: var(--accent, var(--copper));
   }
 
   .trace-step[aria-current='step']::after {

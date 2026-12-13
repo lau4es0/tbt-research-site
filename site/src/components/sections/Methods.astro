@@ -1,9 +1,16 @@
 ---
 import { methods, keys } from '../../data/methods';
 import { findings } from '../../data/findings';
+import MethodStage from './MethodStage.astro';
 
 const related: Record<string, string[]> = { blot: ['glioma'], spheroid: ['pin1'] };
 const letters = ['A', 'B', 'C'];
+const axisFor: Record<string, string> = {
+  cytometry: 'wine',
+  blot: 'verdigris',
+  spheroid: 'ochre',
+  docking: 'cobalt',
+};
 ---
 
 <section id="methods" class="wrap methods-folio" aria-labelledby="methods-title">
@@ -21,7 +28,11 @@ const letters = ['A', 'B', 'C'];
   <nav class="methods-tabs" aria-label="Jump to a method">
     {
       methods.map((m, i) => (
-        <a href={`#method-${m.id}`} aria-current={i === 0 ? 'location' : undefined}>
+        <a
+          href={`#method-${m.id}`}
+          data-axis={axisFor[m.id] ?? 'copper'}
+          aria-current={i === 0 ? 'location' : undefined}
+        >
           <span class="mono num">{String(i + 1).padStart(2, '0')}</span>
           <span>{m.name}</span>
         </a>
@@ -31,7 +42,13 @@ const letters = ['A', 'B', 'C'];
 
   {
     methods.map((m, idx) => (
-      <article id={`method-${m.id}`} class="method-entry" data-stage="1" aria-labelledby={`q-${m.id}`}>
+      <article
+        id={`method-${m.id}`}
+        class="method-entry"
+        data-stage="1"
+        data-axis={axisFor[m.id] ?? 'copper'}
+        aria-labelledby={`q-${m.id}`}
+      >
         <div class="method-grid">
           <div class="method-meta">
             <p class="kicker method-num mono num">METHOD {String(idx + 1).padStart(2, '0')}</p>
@@ -68,16 +85,19 @@ const letters = ['A', 'B', 'C'];
             </footer>
           </div>
 
-          <ol class="method-steps" role="list">
-            {m.stages.map((stage, j) => (
-              <li class="method-step">
-                <button type="button" aria-current={j === 0 ? 'step' : 'false'}>
-                  <span class="mono num">{String(j + 1).padStart(2, '0')}</span>
-                  <span>{stage}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
+          <div class="method-right">
+            <MethodStage art={m.art} />
+            <ol class="method-steps" role="list">
+              {m.stages.map((stage, j) => (
+                <li class="method-step">
+                  <button type="button" aria-current={j === 0 ? 'step' : 'false'}>
+                    <span class="mono num">{String(j + 1).padStart(2, '0')}</span>
+                    <span>{stage}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </article>
     ))
@@ -122,6 +142,21 @@ const letters = ['A', 'B', 'C'];
       b.addEventListener('click', () => select(i));
       b.addEventListener('focus', () => {
         if (b.matches(':focus-visible')) select(i);
+      });
+    });
+
+    const stage = panel.querySelector<HTMLElement>('.ms');
+    const modeBtns = [...panel.querySelectorAll<HTMLButtonElement>('.ms-mode-btn')];
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!stage) return;
+        const nextMode = btn.dataset.mode ?? '';
+        stage.dataset.simMode = nextMode;
+        modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        // Automatically reveal the quantitative step when exploring experimental modes from step 1
+        if (panel.dataset.stage === '1' && steps.length >= 3) {
+          select(2);
+        }
       });
     });
   });
@@ -182,7 +217,7 @@ const letters = ['A', 'B', 'C'];
   }
 
   .methods-tabs a[aria-current] .mono {
-    color: var(--copper);
+    color: var(--accent, var(--copper));
   }
 
   .methods-tabs a[aria-current]::after {
@@ -192,7 +227,7 @@ const letters = ['A', 'B', 'C'];
     right: 0;
     bottom: -1px;
     height: 2px;
-    background: var(--copper);
+    background: var(--accent, var(--copper));
   }
 
   .method-entry {
@@ -214,7 +249,7 @@ const letters = ['A', 'B', 'C'];
   }
 
   .method-num {
-    color: var(--copper);
+    color: var(--accent, var(--copper));
   }
 
   .method-question {
@@ -246,6 +281,7 @@ const letters = ['A', 'B', 'C'];
     display: grid;
     grid-template-columns: 2.2rem 1fr;
     gap: 10px;
+    align-items: baseline;
     padding: 9px 0;
     border-bottom: 1px solid var(--rule);
     font-size: var(--t-sm);
@@ -253,8 +289,12 @@ const letters = ['A', 'B', 'C'];
 
   .obs-key {
     font-size: var(--t-xs);
-    color: var(--copper);
-    padding-top: 2px;
+    color: var(--accent, var(--copper));
+    background: var(--accent-wash);
+    padding: 1px 6px;
+    border-radius: var(--radius-xs);
+    text-align: center;
+    font-weight: 500;
   }
 
   .method-foot {
@@ -308,7 +348,7 @@ const letters = ['A', 'B', 'C'];
     top: 0;
     bottom: 0;
     width: 2px;
-    background: var(--copper);
+    background: var(--accent, var(--copper));
     transform: scaleY(0);
     transform-origin: top;
     transition: transform 260ms var(--ease-out-quart);
@@ -334,7 +374,7 @@ const letters = ['A', 'B', 'C'];
   }
 
   .method-step button[aria-current='step'] .mono {
-    color: var(--copper);
+    color: var(--accent, var(--copper));
   }
 
   .note {

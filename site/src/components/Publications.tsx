@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { journals, publications, themeFilters, type Theme } from '../data/publications';
 import { authorLine, bibtexFor, copyText } from '../lib/bibtex';
@@ -26,11 +26,16 @@ export function CopyBibtex({ pubKey, className = 'btn btn-sm' }: { pubKey: strin
 
 export default function Publications() {
   const [theme, setTheme] = useState<'all' | Theme>('all');
+  const [hydrated, setHydrated] = useState(false);
   const reduced = useReducedMotion();
   const shown = publications.filter((p) => theme === 'all' || p.themes.includes(theme));
 
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
   return (
-    <div ref={readyForTranslation} data-wait-tr="" className="pubs">
+    <div ref={readyForTranslation} data-wait-tr={hydrated ? undefined : ''} className="pubs">
       <div className="ledger-bar">
         <div className="seg" role="group" aria-label="Filter by theme">
           {themeFilters.map((f) => (

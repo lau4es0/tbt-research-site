@@ -1,0 +1,539 @@
+---
+import type { Finding } from '../../data/findings';
+
+interface Props {
+  id: Finding['id'];
+}
+
+const { id } = Astro.props;
+const coxPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
+const dots = Array.from({ length: 50 }, (_, i) => ({
+  x: 12 + (i % 10) * 26,
+  y: 12 + Math.floor(i / 10) * 18,
+  suppressed: i < 41, // 41/50 = 82% (~81.8% colony reduction at 2x IC50)
+}));
+---
+
+<div class="fv" data-fv={id} aria-hidden="true">
+  {id === 'pin1' && (
+    <div class="fv-plate">
+      <svg class="fv-svg" viewBox="0 0 320 110">
+        <line x1="14" y1="60" x2="306" y2="60" stroke="var(--rule)" stroke-width="1" />
+        <!-- PIN1 WW scaffold with right-side pocket notch -->
+        <path
+          d="M 18 32 H 114 V 46 L 98 60 L 114 74 V 88 H 18 Z"
+          fill="var(--stone)"
+          stroke="var(--ink)"
+          stroke-width="1.4"
+        />
+        <text x="58" y="64" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--ink)">
+          PIN1
+        </text>
+        <!-- Covalent KPT-6566 wedge docking cleanly inside the notch -->
+        <polygon class="fv-pin1-wedge" points="118,46 101,60 118,74" fill="var(--copper-wash)" stroke="var(--copper)" stroke-width="1.5" />
+        <!-- NRF2 peptide releasing across frames 0->1->2 -->
+        <g class="fv-pin1-nrf2">
+          <rect x="128" y="40" width="94" height="40" rx="2" fill="var(--copper-wash)" stroke="var(--copper)" stroke-width="1.5" />
+          <text x="175" y="64" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--copper)">
+            p-NRF2
+          </text>
+          <line class="fv-pin1-arrow" x1="226" y1="60" x2="292" y2="60" stroke="var(--verdigris)" stroke-width="1.6" stroke-dasharray="4 3" />
+        </g>
+      </svg>
+      <div class="fv-labels mono">
+        <span>PIN1 WW</span>
+        <span>KPT-6566</span>
+        <span>NRF2 peptide</span>
+      </div>
+    </div>
+  )}
+
+  {id === 'topo' && (
+    <div class="fv-plate fv-bars">
+      <div class="fv-bar-row">
+        <div class="fv-bar-head mono">
+          <span>Topoisomerases I & II</span>
+          <span class="num fv-state-txt">↓</span>
+        </div>
+        <div class="fv-track"><span class="fv-fill fv-topo-i" /></div>
+      </div>
+      <div class="fv-bar-row">
+        <div class="fv-bar-head mono">
+          <span>Apoptosis</span>
+          <span class="num">—</span>
+        </div>
+        <div class="fv-track"><span class="fv-fill fv-topo-apo" /></div>
+      </div>
+      <div class="fv-bar-row">
+        <div class="fv-bar-head mono">
+          <span>Lipid peroxidation</span>
+          <span class="num">↑</span>
+        </div>
+        <div class="fv-track"><span class="fv-fill fv-topo-lpo" /></div>
+      </div>
+      <div class="fv-bar-row">
+        <div class="fv-bar-head mono">
+          <span>Glutathione</span>
+          <span class="num">↓</span>
+        </div>
+        <div class="fv-track"><span class="fv-fill fv-topo-gsh" /></div>
+      </div>
+    </div>
+  )}
+
+  {id === 'nlrp3' && (
+    <div class="fv-plate fv-bars">
+      <div class="fv-bar-row">
+        <div class="fv-bar-head mono">
+          <span>IL-1β / NO release</span>
+          <span class="num">↓</span>
+        </div>
+        <div class="fv-track" style="background: var(--wine-wash)"><span class="fv-fill fv-nlrp3-il" /></div>
+      </div>
+      <div class="fv-bar-row">
+        <div class="fv-bar-head mono">
+          <span>NRF2 / Mox enzymes</span>
+          <span class="num">↑</span>
+        </div>
+        <div class="fv-track" style="background: var(--verdigris-wash)"><span class="fv-fill fv-nlrp3-nrf2" /></div>
+      </div>
+    </div>
+  )}
+
+  {id === 'h2s' && (
+    <div class="fv-plate fv-h2s">
+      <div class="fv-h2s-kinetics">
+        <svg class="fv-svg" viewBox="0 0 280 96">
+          <line x1="20" y1="82" x2="264" y2="82" stroke="var(--ink)" stroke-width="1" />
+          <line x1="20" y1="12" x2="20" y2="82" stroke="var(--ink)" stroke-width="1" />
+          <!-- ADT-OH fast standard dashed -->
+          <path d="M 20 82 Q 62 34, 114 48 T 260 66" fill="none" stroke="var(--ink-muted)" stroke-width="1.4" stroke-dasharray="3 3" />
+          <!-- Dithiolethione slow cumulative release -->
+          <path class="fv-h2s-curve" d="M 20 82 C 80 78, 130 38, 260 16" fill="none" stroke="var(--ochre)" stroke-width="2.2" />
+        </svg>
+        <div class="fv-labels mono">
+          <span>Slow H₂S curve</span>
+          <span>vs ADT-OH</span>
+        </div>
+      </div>
+      <div class="fv-h2s-colonies">
+        <svg class="fv-svg" viewBox="0 0 264 98">
+          {dots.map((d) => (
+            <circle
+              cx={d.x}
+              cy={d.y}
+              r="5"
+              class:list={['fv-dot', { 'is-suppressed': d.suppressed }]}
+            />
+          ))}
+        </svg>
+        <div class="fv-labels mono">
+          <span>MCF-7 colonies</span>
+          <span class="num">9 / 50 active (−81.8%)</span>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {id === 'cox' && (
+    <div class="fv-plate">
+      <div class="fv-cox-compare mono">
+        <span>COX-1 (1×)</span>
+        <span>COX-2 (2611×)</span>
+      </div>
+      <div class="fv-cox-rail">
+        <span class="fv-cox-fill" style={`--cox-pct: ${coxPct}%`} />
+        <span class="fv-cox-base" />
+        <span class="fv-cox-mark" style={`--cox-pct: ${coxPct}%`} />
+      </div>
+      <div class="fv-cox-ticks mono num">
+        <span>1</span>
+        <span>10</span>
+        <span>100</span>
+        <span>1000</span>
+        <span>10000</span>
+      </div>
+    </div>
+  )}
+
+  {id === 'glioma' && (
+    <div class="fv-plate fv-glioma">
+      <svg class="fv-glioma-ring" viewBox="0 0 116 116">
+        <circle cx="58" cy="58" r="42" fill="none" stroke="var(--stone)" stroke-width="10" />
+        <!-- G1 arc -->
+        <path class="fv-g1-arc" d="M 58 16 A 42 42 0 0 1 100 58" fill="none" stroke="var(--wine)" stroke-width="10" />
+        <!-- S phase blocked barrier -->
+        <line class="fv-g1-gate" x1="88" y1="58" x2="112" y2="58" stroke="var(--ink)" stroke-width="2.5" />
+      </svg>
+      <div class="fv-bars" style="flex:1">
+        <div class="fv-bar-row">
+          <div class="fv-bar-head mono">
+            <span>G1 cell-cycle arrest</span>
+          </div>
+          <div class="fv-track" style="background: var(--wine-wash)"><span class="fv-fill fv-gl-g1" /></div>
+        </div>
+        <div class="fv-bar-row">
+          <div class="fv-bar-head mono">
+            <span>Bax, caspase-3 ↑</span>
+          </div>
+          <div class="fv-track" style="background: var(--wine-wash)"><span class="fv-fill fv-gl-bax" /></div>
+        </div>
+        <div class="fv-bar-row">
+          <div class="fv-bar-head mono">
+            <span>Bcl-2 ↓</span>
+          </div>
+          <div class="fv-track"><span class="fv-fill fv-gl-bcl" /></div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {id === 'nsaid' && (
+    <div class="fv-plate">
+      <div class="fv-nsaid-rail">
+        <span class="fv-nsaid-progress" />
+      </div>
+      <ol class="fv-nsaid-eras mono num" role="list">
+        <li>01 Willow leaf</li>
+        <li>02 Salicylates</li>
+        <li>03 COX-2</li>
+        <li>04 Dual-acting</li>
+      </ol>
+    </div>
+  )}
+</div>
+
+<style is:global>
+  .fv {
+    width: 100%;
+  }
+
+  .fv-plate {
+    display: grid;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--vellum);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xs);
+  }
+
+  .fv-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .fv-labels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    padding-top: 4px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* 01 PIN1-NRF2 covalent wedge & release */
+  .fv-pin1-wedge,
+  .fv-pin1-nrf2 {
+    transition: transform 420ms var(--ease-out-quart), opacity 320ms var(--ease-out-quart);
+  }
+
+  .finding[data-frame='0'] .fv-pin1-wedge {
+    transform: translateY(-28px);
+    opacity: 0.2;
+  }
+  .finding[data-frame='0'] .fv-pin1-nrf2 {
+    transform: translateX(0);
+  }
+  .finding[data-frame='0'] .fv-pin1-arrow {
+    opacity: 0.15;
+  }
+
+  .finding[data-frame='1'] .fv-pin1-wedge {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .finding[data-frame='1'] .fv-pin1-nrf2 {
+    transform: translateX(10px);
+  }
+  .finding[data-frame='1'] .fv-pin1-arrow {
+    opacity: 0.5;
+  }
+
+  .finding[data-frame='2'] .fv-pin1-wedge {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .finding[data-frame='2'] .fv-pin1-nrf2 {
+    transform: translateX(52px);
+  }
+  .finding[data-frame='2'] .fv-pin1-arrow {
+    opacity: 1;
+  }
+
+  /* Bars shared across topo / nlrp3 / glioma */
+  .fv-bars {
+    gap: 10px;
+  }
+
+  .fv-bar-row {
+    display: grid;
+    gap: 4px;
+  }
+
+  .fv-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink);
+  }
+
+  .fv-bar-head .num {
+    color: var(--accent, var(--copper));
+  }
+
+  .fv-track {
+    height: 7px;
+    background: var(--stone);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+  }
+
+  .fv-fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-xs);
+    background: var(--accent, var(--copper));
+    transition: width 420ms var(--ease-out-quart);
+  }
+
+  /* 02 SelB-1 Topo */
+  .fv-topo-apo { width: 16%; background: var(--ink-muted); }
+  .finding[data-frame='0'] .fv-topo-i { width: 85%; }
+  .finding[data-frame='0'] .fv-topo-lpo { width: 18%; background: var(--copper); }
+  .finding[data-frame='0'] .fv-topo-gsh { width: 84%; }
+
+  .finding[data-frame='1'] .fv-topo-i { width: 24%; }
+  .finding[data-frame='1'] .fv-topo-lpo { width: 32%; background: var(--copper); }
+  .finding[data-frame='1'] .fv-topo-gsh { width: 64%; }
+
+  .finding[data-frame='2'] .fv-topo-i { width: 18%; }
+  .finding[data-frame='2'] .fv-topo-lpo { width: 92%; background: var(--copper); }
+  .finding[data-frame='2'] .fv-topo-gsh { width: 22%; }
+
+  /* 03 NLRP3 microglia */
+  .fv-nlrp3-il { background: var(--wine); }
+  .fv-nlrp3-nrf2 { background: var(--verdigris); }
+
+  .finding[data-frame='0'] .fv-nlrp3-il { width: 92%; }
+  .finding[data-frame='0'] .fv-nlrp3-nrf2 { width: 24%; }
+
+  .finding[data-frame='1'] .fv-nlrp3-il { width: 46%; }
+  .finding[data-frame='1'] .fv-nlrp3-nrf2 { width: 52%; }
+
+  .finding[data-frame='2'] .fv-nlrp3-il { width: 20%; }
+  .finding[data-frame='2'] .fv-nlrp3-nrf2 { width: 88%; }
+
+  /* 04 H2S kinetic curve + 50-dot colony suppression */
+  .fv-h2s {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .fv-h2s-kinetics,
+  .fv-h2s-colonies {
+    display: grid;
+    gap: 6px;
+  }
+
+  .fv-h2s-curve {
+    stroke-dasharray: 290;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 600ms var(--ease-out-quart);
+  }
+
+  .finding[data-frame='0'] .fv-h2s-curve {
+    stroke-dashoffset: 220;
+  }
+
+  .fv-dot {
+    fill: var(--ochre);
+    opacity: 0.92;
+    transition: opacity 420ms var(--ease-out-quart), fill 420ms var(--ease-out-quart);
+  }
+
+  .finding[data-frame='2'] .fv-dot.is-suppressed {
+    fill: var(--stone);
+    opacity: 0.45;
+  }
+
+  /* 05 COX-2 logarithmic bar */
+  .fv-cox-compare {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .fv-cox-compare span:last-child {
+    color: var(--verdigris);
+    font-weight: 500;
+  }
+
+  .fv-cox-rail {
+    position: relative;
+    height: 8px;
+    background: var(--verdigris-wash);
+    border-radius: var(--radius-xs);
+  }
+
+  .fv-cox-base {
+    position: absolute;
+    left: 0;
+    top: -3px;
+    width: 2px;
+    height: 14px;
+    background: var(--ink);
+  }
+
+  .fv-cox-fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-xs);
+    background: var(--verdigris);
+    transition: width 480ms var(--ease-out-quart);
+  }
+
+  .fv-cox-mark {
+    position: absolute;
+    top: -4px;
+    width: 2px;
+    height: 16px;
+    background: var(--verdigris);
+    transform: translateX(-50%);
+    transition: left 480ms var(--ease-out-quart);
+  }
+
+  .finding[data-frame='0'] .fv-cox-fill { width: 4%; }
+  .finding[data-frame='0'] .fv-cox-mark { left: 4%; }
+
+  .finding[data-frame='1'] .fv-cox-fill { width: 52%; }
+  .finding[data-frame='1'] .fv-cox-mark { left: 52%; }
+
+  .finding[data-frame='2'] .fv-cox-fill { width: var(--cox-pct); }
+  .finding[data-frame='2'] .fv-cox-mark { left: var(--cox-pct); }
+
+  .fv-cox-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* 06 Glioma G1 arrest */
+  .fv-glioma {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .fv-glioma-ring {
+    width: 90px;
+    height: 90px;
+    flex: none;
+  }
+
+  .fv-g1-gate {
+    transition: opacity 280ms var(--ease-out-quart);
+  }
+
+  .finding[data-frame='0'] .fv-g1-gate { opacity: 0.15; }
+  .finding[data-frame='1'] .fv-g1-gate,
+  .finding[data-frame='2'] .fv-g1-gate { opacity: 1; }
+
+  .fv-gl-g1,
+  .fv-gl-bax { background: var(--wine); }
+  .fv-gl-bcl { background: var(--ink-muted); }
+
+  .finding[data-frame='0'] .fv-gl-g1 { width: 22%; }
+  .finding[data-frame='0'] .fv-gl-bax { width: 20%; }
+  .finding[data-frame='0'] .fv-gl-bcl { width: 82%; }
+
+  .finding[data-frame='1'] .fv-gl-g1 { width: 88%; }
+  .finding[data-frame='1'] .fv-gl-bax { width: 42%; }
+  .finding[data-frame='1'] .fv-gl-bcl { width: 58%; }
+
+  .finding[data-frame='2'] .fv-gl-g1 { width: 92%; }
+  .finding[data-frame='2'] .fv-gl-bax { width: 88%; }
+  .finding[data-frame='2'] .fv-gl-bcl { width: 22%; }
+
+  /* 07 NSAID 4-era arc */
+  .fv-nsaid-rail {
+    height: 6px;
+    background: var(--cobalt-wash);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+  }
+
+  .fv-nsaid-progress {
+    display: block;
+    height: 100%;
+    background: var(--cobalt);
+    transition: width 360ms var(--ease-out-quart);
+  }
+
+  .finding[data-frame='0'] .fv-nsaid-progress { width: 25%; }
+  .finding[data-frame='1'] .fv-nsaid-progress { width: 50%; }
+  .finding[data-frame='2'] .fv-nsaid-progress { width: 75%; }
+  .finding[data-frame='3'] .fv-nsaid-progress { width: 100%; }
+
+  .fv-nsaid-eras {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .finding[data-frame='0'] .fv-nsaid-eras li:nth-child(1),
+  .finding[data-frame='1'] .fv-nsaid-eras li:nth-child(2),
+  .finding[data-frame='2'] .fv-nsaid-eras li:nth-child(3),
+  .finding[data-frame='3'] .fv-nsaid-eras li:nth-child(4) {
+    color: var(--cobalt);
+    font-weight: 500;
+  }
+
+  @media (max-width: 640px) {
+    .fv-h2s {
+      grid-template-columns: 1fr;
+    }
+
+    .fv-glioma {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .fv-nsaid-eras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fv-pin1-wedge,
+    .fv-pin1-nrf2,
+    .fv-fill,
+    .fv-h2s-curve,
+    .fv-dot,
+    .fv-cox-fill,
+    .fv-cox-mark,
+    .fv-g1-gate,
+    .fv-nsaid-progress {
+      transition: none;
+    }
+  }
+</style>

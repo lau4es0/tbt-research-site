@@ -23,13 +23,39 @@ const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
       <a class="btn btn-solid" href="#platform" data-scroll>See how we work</a>
       <button type="button" class="btn" data-inspect="3WN7">Inspect 3D (Mol*)</button>
     </div>
+
+    <div class="hero-targets" aria-label="4 crystallographic targets">
+      <span class="kicker">4 crystallographic targets</span>
+      <div class="hero-target-row mono">
+        <button type="button" class="hero-target is-featured" data-axis="copper" data-inspect="3WN7">
+          <span class="hero-swatch" aria-hidden="true" />
+          <span class="num">3WN7</span>
+          <span class="hero-target-name">KEAP1–NRF2</span>
+        </button>
+        <button type="button" class="hero-target" data-axis="wine" data-inspect="1PIN">
+          <span class="hero-swatch" aria-hidden="true" />
+          <span class="num">1PIN</span>
+          <span class="hero-target-name">PIN1</span>
+        </button>
+        <button type="button" class="hero-target" data-axis="ochre" data-inspect="7ALV">
+          <span class="hero-swatch" aria-hidden="true" />
+          <span class="num">7ALV</span>
+          <span class="hero-target-name">NLRP3</span>
+        </button>
+        <button type="button" class="hero-target" data-axis="cobalt" data-inspect="4UND">
+          <span class="hero-swatch" aria-hidden="true" />
+          <span class="num">4UND</span>
+          <span class="hero-target-name">PARP-1</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="wrap hero-foot" aria-hidden="false">
     <p class="hero-caption">
       <span class="mono">PDB 3WN7</span>
       <span class="mono">1.57 Å</span>
-      <span>Mouse Keap1 Kelch domain with the Nrf2 DLGex peptide. Drag to turn.</span>
+      <span>Featured KEAP1–NRF2 complex (1 of 4 structural targets). Drag to turn.</span>
     </p>
     <p class="hero-caption hero-caption-right">
       <span class="mono">{site.motto}</span>

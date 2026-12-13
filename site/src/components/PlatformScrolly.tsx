@@ -4,17 +4,45 @@ import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { chapters } from '../data/platform';
 import { buildComplex } from '../lib/complex';
-import { openInspector, readyForTranslation } from '../lib/events';
+import { openInspector, readyForTranslation, scrollToHash } from '../lib/events';
 import { isSoftwareWebGL, useSceneVisibility } from '../lib/sceneVisibility';
 import Studio, { Finish } from './Studio';
+import PlatformStages from './PlatformStages';
 
 const { clamp, smoothstep, lerp, damp } = THREE.MathUtils;
-const stills = [0.12, 0.46, 0.7, 0.96];
+
+type View3D = 'overview' | 'slice' | 'isolate';
+
+const VIEW_PROGRESS: Record<View3D, number> = {
+  overview: 0.14,
+  slice: 0.68,
+  isolate: 0.92,
+};
+
+const VIEW_LABELS: Record<View3D, string> = {
+  overview: 'Overview',
+  slice: 'Cross-section',
+  isolate: 'Isolate NRF2',
+};
+
+const STAGE_TABS = [
+  { short: '01 3WN7', id: 'target' },
+  { short: '02 In silico', id: 'design' },
+  { short: '03 Mechanism', id: 'mechanism' },
+  { short: '04 3D Spheroid', id: 'validation' },
+] as const;
+
+const CAPTION_META = [
+  'PDB 3WN7 · KEAP1–NRF2',
+  'In silico · PDB 4UND',
+  'Pathways · 3 axes',
+  '3D Spheroid · PDB 1PIN',
+] as const;
 
 type SceneProps = {
   modelUrl: string;
-  progress: RefObject<number>;
-  stage: number;
+  targetProgress: RefObject<number>;
+  view3d: View3D;
   active: boolean;
   reduced: boolean;
   softwareRef: RefObject<boolean>;
@@ -22,11 +50,11 @@ type SceneProps = {
   onReady: () => void;
 };
 
-function Interface({ modelUrl, progress, stage, active, reduced, softwareRef, coordinate, onReady }: SceneProps) {
+function Interface({ modelUrl, targetProgress, view3d, active, reduced, softwareRef, coordinate, onReady }: SceneProps) {
   const { scene } = useGLTF(modelUrl, false, false);
   const { object, stoneware, pocket, dispose } = useMemo(() => buildComplex(scene), [scene]);
   const model = useRef<THREE.Group>(null);
-  const current = useRef(progress.current);
+  const current = useRef(targetProgress.current);
   const invalidate = useThree((s) => s.invalidate);
   const target = useMemo(() => new THREE.Vector3(), []);
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0.35).normalize(), 2), []);
@@ -41,17 +69,19 @@ function Interface({ modelUrl, progress, stage, active, reduced, softwareRef, co
 
   useEffect(() => {
     if (active) invalidate();
-  }, [active, reduced, stage, invalidate]);
+  }, [active, reduced, view3d, invalidate]);
 
   useFrame(({ camera, size }, dt) => {
     if (!model.current) return;
+    const goal = targetProgress.current;
     let p = reduced
-      ? stills[stage]
+      ? VIEW_PROGRESS[view3d]
       : softwareRef.current
-        ? progress.current
-        : damp(current.current, progress.current, 5.0, Math.min(dt, 0.1));
-    if (!reduced && !softwareRef.current && Math.abs(p - progress.current) < 0.002) {
-      p = progress.current;
+        ? goal
+        : damp(current.current, goal, 5.2, Math.min(dt, 0.1));
+
+    if (!reduced && !softwareRef.current && Math.abs(p - goal) < 0.002) {
+      p = goal;
     }
     current.current = p;
 
@@ -89,7 +119,7 @@ function Interface({ modelUrl, progress, stage, active, reduced, softwareRef, co
     }
     stoneware.opacity = lerp(1, 0.22, isolate);
 
-    if (!reduced && !softwareRef.current && Math.abs(current.current - progress.current) >= 0.002) {
+    if (!reduced && !softwareRef.current && Math.abs(current.current - goal) >= 0.002) {
       invalidate();
     }
   });
@@ -103,30 +133,35 @@ function Interface({ modelUrl, progress, stage, active, reduced, softwareRef, co
 
 type Props = {
   modelUrl?: string;
-  /** Chapter 04 only. Supply ordered, verified Blender WebP renders if
-   * available. By default the view stays on the experimental 3WN7 mesh. */
-  sequenceFrames?: string[];
 };
 
-export default function PlatformScrolly({ modelUrl = '/models/hero.glb', sequenceFrames }: Props) {
+export default function PlatformScrolly({ modelUrl = '/models/hero.glb' }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const rule = useRef<HTMLSpanElement>(null);
   const coordinate = useRef<HTMLSpanElement>(null);
-  const frame = useRef<HTMLImageElement>(null);
   const invalidateRef = useRef<(() => void) | null>(null);
   const softwareRef = useRef(false);
-  const progress = useRef(0);
+  const targetProgress = useRef(VIEW_PROGRESS.overview);
+
   const [stage, setStage] = useState(0);
+  const [view3d, setView3d] = useState<View3D>('overview');
   const [ready, setReady] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
   const markReady = useCallback(() => setReady(true), []);
   const { active, mounted, reduced, frameloop } = useSceneVisibility(viewport);
-  const sequence = stage === 3 && !!sequenceFrames?.length;
-  const loop = sequence ? 'never' : frameloop;
+  const showWebGL = stage === 0;
+  const loop = showWebGL ? frameloop : 'never';
 
   useEffect(() => {
-    if (active && ready && !sequence) invalidateRef.current?.();
-  }, [active, ready, sequence]);
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    targetProgress.current = VIEW_PROGRESS[view3d];
+    if (showWebGL && active && ready) invalidateRef.current?.();
+  }, [view3d, showWebGL, active, ready]);
 
   useLayoutEffect(() => {
     const el = root.current!;
@@ -138,21 +173,15 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb', sequenc
       const offset = -el.getBoundingClientRect().top;
       let index = 0;
       while (index < items.length - 1 && offset >= stops[index + 1]) index++;
-      const fraction = clamp((offset - stops[index]) / Math.max(1, stops[index + 1] - stops[index]), 0, 1);
-      const p = lerp(chapters[index].start, chapters[index + 1]?.start ?? 1, fraction);
+      const totalFrac = clamp(offset / Math.max(1, stops[stops.length - 1]), 0, 1);
+
       if (last !== index) {
         last = index;
         setStage(index);
-        invalidateRef.current?.();
+        if (index === 0) invalidateRef.current?.();
       }
-      if (progress.current !== p) {
-        progress.current = p;
-        if (rule.current) rule.current.style.transform = `scaleY(${p})`;
-        invalidateRef.current?.();
-      }
-      if (frame.current && sequenceFrames?.length && index === 3) {
-        const next = sequenceFrames[reduced ? 0 : Math.round(fraction * (sequenceFrames.length - 1))];
-        if (frame.current.getAttribute('src') !== next) frame.current.src = next;
+      if (rule.current) {
+        rule.current.style.transform = `scaleY(${Math.max(0.08, totalFrac)})`;
       }
     };
 
@@ -174,7 +203,7 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb', sequenc
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', measure);
     };
-  }, [sequenceFrames, reduced]);
+  }, [reduced]);
 
   useLayoutEffect(() => {
     if (location.hash.startsWith('#chapter-')) {
@@ -183,7 +212,7 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb', sequenc
   }, []);
 
   return (
-    <div ref={readyForTranslation} data-wait-tr="">
+    <div ref={readyForTranslation} data-wait-tr={hydrated ? undefined : ''}>
       <div className="platform-story wrap" ref={root} data-stage={stage}>
         <div className="platform-copy">
           {chapters.map((c, i) => (
@@ -206,72 +235,117 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb', sequenc
             </article>
           ))}
         </div>
+
         <div
           className="platform-viewport"
           ref={viewport}
+          data-stage={stage}
           data-loop={loop}
           data-ready={ready}
-          role="img"
-          aria-label={sequence ? '3D tumour spheroid' : 'KEAP1 β-propeller and NRF2 peptide, PDB 3WN7'}
         >
-          {!ready && !sequence && (
-            <img className="platform-poster" alt="" loading="lazy" src={`/models/3wn7-${stage}.webp`} />
-          )}
-          {sequence && <img className="platform-poster" ref={frame} alt="" src={sequenceFrames[0]} />}
-          {mounted && (
-            <div className="platform-gl" hidden={sequence}>
-              <Canvas
-                frameloop={loop}
-                dpr={[1, 1.25]}
-                camera={{ fov: 30, position: [0, 0, 6.1], near: 0.1, far: 40 }}
-                gl={{
-                  antialias: false,
-                  alpha: false,
-                  localClippingEnabled: true,
-                  powerPreference: 'high-performance',
-                  toneMapping: THREE.ACESFilmicToneMapping,
-                  toneMappingExposure: 1.0,
-                }}
-                onCreated={({ gl, invalidate }) => {
-                  gl.localClippingEnabled = true;
-                  softwareRef.current = isSoftwareWebGL(gl);
-                  invalidateRef.current = invalidate;
-                  invalidate();
+          {/* Top Stage Switcher Bar */}
+          <nav className="platform-switcher mono" aria-label="Platform visual stage">
+            {STAGE_TABS.map((t, i) => (
+              <button
+                key={t.id}
+                type="button"
+                className="platform-stage-tab"
+                data-tab-idx={i}
+                aria-current={stage === i ? 'step' : undefined}
+                onClick={() => {
+                  setStage(i);
+                  scrollToHash(`#chapter-${t.id}`);
                 }}
               >
-                <color attach="background" args={['#F5F3EE']} />
-                <Studio />
-                <Suspense fallback={null}>
-                  <Interface
-                    modelUrl={modelUrl}
-                    progress={progress}
-                    stage={stage}
-                    active={active}
-                    reduced={reduced}
-                    softwareRef={softwareRef}
-                    coordinate={coordinate}
-                    onReady={markReady}
-                  />
-                  <Finish />
-                </Suspense>
-              </Canvas>
+                {t.short}
+              </button>
+            ))}
+          </nav>
+
+          {/* Stage Content Region */}
+          <div className="platform-stage-body">
+            {/* Stage 01: Real PDB 3WN7 KEAP1-NRF2 WebGL Dissection */}
+            <div
+              className="platform-gl-wrap"
+              hidden={!showWebGL}
+              role="img"
+              aria-label="KEAP1 β-propeller and NRF2 peptide, PDB 3WN7"
+            >
+              {!ready && (
+                <img
+                  className="platform-poster"
+                  alt=""
+                  loading="lazy"
+                  src={view3d === 'slice' ? '/models/3wn7-2.webp' : view3d === 'isolate' ? '/models/3wn7-3.webp' : '/models/3wn7-0.webp'}
+                />
+              )}
+              {mounted && (
+                <div className="platform-gl">
+                  <Canvas
+                    frameloop={loop}
+                    dpr={[1, 1.25]}
+                    camera={{ fov: 30, position: [0, 0, 6.1], near: 0.1, far: 40 }}
+                    gl={{
+                      antialias: false,
+                      alpha: false,
+                      localClippingEnabled: true,
+                      powerPreference: 'high-performance',
+                      toneMapping: THREE.ACESFilmicToneMapping,
+                      toneMappingExposure: 1.0,
+                    }}
+                    onCreated={({ gl, invalidate }) => {
+                      gl.localClippingEnabled = true;
+                      softwareRef.current = isSoftwareWebGL(gl);
+                      invalidateRef.current = invalidate;
+                      invalidate();
+                    }}
+                  >
+                    <color attach="background" args={['#F5F3EE']} />
+                    <Studio />
+                    <Suspense fallback={null}>
+                      <Interface
+                        modelUrl={modelUrl}
+                        targetProgress={targetProgress}
+                        view3d={view3d}
+                        active={active && showWebGL}
+                        reduced={reduced}
+                        softwareRef={softwareRef}
+                        coordinate={coordinate}
+                        onReady={markReady}
+                      />
+                      <Finish />
+                    </Suspense>
+                  </Canvas>
+                </div>
+              )}
+
+              <div className="platform-gl-bar mono" role="group" aria-label="3WN7 dissection mode">
+                {(['overview', 'slice', 'isolate'] as View3D[]).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    className="pstage-btn"
+                    aria-pressed={view3d === m}
+                    onClick={() => setView3d(m)}
+                  >
+                    {VIEW_LABELS[m]}
+                  </button>
+                ))}
+              </div>
             </div>
-          )}
+
+            {/* Stages 02–04: Contextual Animated Infographics & Schematics */}
+            {!showWebGL && <PlatformStages stage={stage} reduced={reduced} />}
+          </div>
+
           <div className="platform-caption mono" aria-hidden="true">
-            {sequence ? (
-              <span>3D tumour spheroid</span>
-            ) : (
-              <>
-                <span className="platform-step-num">{String(stage + 1).padStart(2, '0')} / 04</span>
-                <span>PDB 3WN7 · </span>
-                <span key={stage}>{chapters[stage].mode}</span>
-                {stage === 2 && ready && (
-                  <span className="clip-coordinate" ref={coordinate}>
-                    {' '}
-                    · Z ={' '}
-                  </span>
-                )}
-              </>
+            <span className="platform-step-num">{String(stage + 1).padStart(2, '0')} / 04</span>
+            <span>{CAPTION_META[stage]}</span>
+            {stage === 0 && view3d === 'slice' && ready && (
+              <span className="clip-coordinate" ref={coordinate}>
+                {' '}
+                · Z ={' '}
+              </span>
             )}
             <span className="platform-rule">
               <span ref={rule} />

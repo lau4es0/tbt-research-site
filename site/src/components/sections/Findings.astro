@@ -1,19 +1,23 @@
 ---
 import { findings, type Finding } from '../../data/findings';
+import { findingSteps } from '../../data/findingSteps';
 import FindingPlayer from './FindingPlayer.astro';
+import FindingViz from './FindingViz.astro';
 
-const signatures: Partial<Record<Finding['id'], string[]>> = {
-  topo: ['Topoisomerases I & II ↓', 'Apoptosis —', 'Lipid peroxidation ↑', 'Glutathione ↓'],
-  glioma: ['G1 cell-cycle arrest', 'Bax, caspase-3 ↑', 'Bcl-2 ↓'],
-  nsaid: ['01 Willow leaf', '02 Salicylates', '03 COX-2', '04 Dual-acting'],
+const axisFor: Record<Finding['id'], string> = {
+  pin1: 'copper',
+  topo: 'ochre',
+  nlrp3: 'wine',
+  h2s: 'ochre',
+  cox: 'verdigris',
+  glioma: 'wine',
+  nsaid: 'cobalt',
 };
 
 const pdbFor: Partial<Record<Finding['id'], string>> = {
   pin1: '1PIN',
   nlrp3: '7ALV',
 };
-
-const coxMarkerPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
 ---
 
 <section class="section findings" id="findings" aria-labelledby="findings-title">
@@ -30,10 +34,15 @@ const coxMarkerPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
       {
         findings.map((f, idx) => {
           const pdb = pdbFor[f.id];
-          const sig = signatures[f.id];
           const figNum = String(idx + 1).padStart(2, '0');
+          const endFrame = findingSteps[f.id].length - 1;
           return (
-            <li class:list={['finding', `finding-${f.id}`, { 'finding-lead': idx === 0 }]} id={`finding-${f.id}`}>
+            <li
+              class:list={['finding', `finding-${f.id}`, { 'finding-lead': idx === 0 }]}
+              id={`finding-${f.id}`}
+              data-axis={axisFor[f.id]}
+              data-frame={endFrame}
+            >
               <div class="finding-masthead mono">
                 <span class="finding-fig num">FIG. {figNum}</span>
                 <span class="finding-journal">
@@ -48,7 +57,7 @@ const coxMarkerPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
 
               <div class="finding-split">
                 <div class="finding-datum">
-                  {f.values ? (
+                  {f.values && (
                     <dl class="finding-metrics">
                       {f.values.map((v) => (
                         <div class="finding-metric">
@@ -57,30 +66,9 @@ const coxMarkerPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
                         </div>
                       ))}
                     </dl>
-                  ) : (
-                    sig && (
-                      <ul class="finding-sig mono" role="list">
-                        {sig.map((item) => (
-                          <li>{item}</li>
-                        ))}
-                      </ul>
-                    )
                   )}
 
-                  {f.id === 'cox' && (
-                    <div class="cox-scale" aria-hidden="true">
-                      <div class="cox-rail">
-                        <span class="cox-mark" style={`left: ${coxMarkerPct}%`} />
-                      </div>
-                      <div class="cox-ticks mono num">
-                        <span>1</span>
-                        <span>10</span>
-                        <span>100</span>
-                        <span>1000</span>
-                        <span>10000</span>
-                      </div>
-                    </div>
-                  )}
+                  <FindingViz id={f.id} />
                 </div>
 
                 <div class="finding-content">
@@ -135,7 +123,7 @@ const coxMarkerPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
 
   .finding:hover,
   .finding:target {
-    border-top-color: var(--copper);
+    border-top-color: var(--accent, var(--copper));
   }
 
   .finding-lead {
@@ -152,13 +140,13 @@ const coxMarkerPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
   }
 
   .finding-fig {
-    color: var(--copper);
+    color: var(--accent, var(--copper));
     font-weight: 500;
   }
 
   .finding-inspect {
     margin-left: auto;
-    color: var(--copper);
+    color: var(--accent, var(--copper));
     background: none;
     border: 0;
     padding: 4px 0;
@@ -206,7 +194,7 @@ const coxMarkerPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
     font-weight: 400;
     line-height: 0.98;
     letter-spacing: -0.025em;
-    color: var(--copper);
+    color: var(--accent, var(--copper));
   }
 
   .finding-metric dd {
@@ -214,56 +202,6 @@ const coxMarkerPct = ((Math.log10(2611) / 4) * 100).toFixed(2);
     max-width: 28ch;
     font-size: var(--t-xs);
     line-height: 1.4;
-    color: var(--ink-muted);
-  }
-
-  .finding-sig {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    margin: 0;
-    padding: 12px 0;
-    border-block: 1px solid var(--rule);
-    font-size: var(--t-xs);
-    color: var(--ink);
-  }
-
-  .finding-sig li {
-    padding-left: 12px;
-    border-left: 1px solid var(--rule-strong);
-  }
-
-  .finding-sig li:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .cox-scale {
-    display: grid;
-    gap: 8px;
-    max-width: 320px;
-    padding-top: 6px;
-  }
-
-  .cox-rail {
-    position: relative;
-    height: 1px;
-    background: var(--ink);
-  }
-
-  .cox-mark {
-    position: absolute;
-    top: -6px;
-    width: 2px;
-    height: 13px;
-    background: var(--copper);
-    transform: translateX(-50%);
-  }
-
-  .cox-ticks {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
     color: var(--ink-muted);
   }
 

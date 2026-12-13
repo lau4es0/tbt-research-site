@@ -43,31 +43,27 @@ başarısız olmuş demektir.
 
 ## 2. Renk
 
-Palet ekran renkleri değil, kurumuş pigmentlerdir. Hepsi `src/styles/global.css`
-içinde token olarak tanımlıdır; yeni bir renk uydurulmaz.
+Palet ekran renkleri değil, arşiv kâğıdı üzerinde kurumuş mineral pigmentlerdir. Hepsi `src/styles/global.css` içinde token olarak tanımlıdır; rastgele renk uydurulmaz.
 
-| Rol | Değer |
-|---|---|
-| Kâğıt (ana zemin) | `#F5F3EE` |
-| Vellum (açık yüzey) | `#FAF9F6` |
-| Stone (ikinci yüzey) | `#ECE9E1` |
-| Mürekkep (metin) | `#111110` |
-| Soluk mürekkep | `#575550` |
-| Bakır (vurgu, seçim, bağlantı) | `#9A4A2E` |
-| Çizgi | `rgba(17,17,16,0.09)` |
-| Güçlü çizgi | `rgba(17,17,16,0.32)` |
-
-Araştırma hatları için beş aksan, her birinin bir de soluk eşi var:
-`teal #1F6E6A` / `#E4EEEB`, `ochre #A8701C` / `#F3E8D4`,
-`plum #6B4C8A` / `#ECE6F1`, `sage #56743A` / `#E7EDE0`,
-`clay #A64B2C` / `#F3E3DB`.
+| Rol | Değer | Yıkama (Wash) |
+|---|---|---|
+| Kâğıt (ana zemin) | `#F5F3EE` | — |
+| Vellum (açık yüzey) | `#FAF9F6` | — |
+| Stone (ikinci yüzey) | `#ECE9E1` | — |
+| Mürekkep (metin) | `#111110` | — |
+| Soluk mürekkep | `#575550` | — |
+| Bakır (`copper` — öncü molekül / temel aksan) | `#9A4A2E` | `#F3E4DC` |
+| Verdigris (`verdigris` — antioksidan / vasküler / canlılık) | `#1D6B66` | `#E2EEEC` |
+| Kobalt (`cobalt` — in silico / ADMET / yapı / nükleik aks) | `#2A4B7C` | `#E4EBF3` |
+| Aşı boyası (`ochre` — metabolik stres / ferroptoz / hipoksi) | `#8F5E10` | `#F4EAD6` |
+| Mürdüm (`wine` — immüno-onkoloji / NLRP3 / hücre döngüsü) | `#6E264D` | `#F0E3EA` |
+| Çizgi | `rgba(17,17,16,0.13)` | — |
+| Güçlü çizgi | `rgba(17,17,16,0.32)` | — |
 
 Kurallar:
-- Bir ekranda en fazla iki aksan. Üçüncüsü girdiyse bir şey yanlıştır.
-- Aksan, bilgi taşıdığı yerde kullanılır (hangi araştırma hattı, hangi durum),
-  süs olarak değil.
-- Degrade yoktur. Tek istisna: hero'nun arkasındaki boyanmış yıkama dokusu
-  (aşağıda), o da radyal ve çok soluktur.
+- Beş mineral pigmentin tamamı `--paper`, `--vellum`, `--stone` ve kendi `-wash` yüzeyleri üzerinde WCAG 2.1 AA (`>= 4.5:1`) ve renk körlüğü ayrımı (`min ΔE >= 10.2`) ile doğrulanmıştır.
+- Bir ekranda veya diyagramda en fazla **iki anlamsal aksan** kullanılır.
+- Renk yalnızca bilimsel anlam taşır (molekül sınıfı, yolak ekseni, doku katmanı, deneysel durum); süs veya gökkuşağı dekoru olarak kullanılmaz.
 - Saf siyah (`#000`) ve saf beyaz (`#FFF`) metin veya zemin olarak kullanılmaz.
 
 ---
