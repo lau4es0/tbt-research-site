@@ -1,0 +1,65 @@
+# TBT Research Group
+
+> Drug discovery and molecular biology at Çanakkale Onsekiz Mart University (ÇOMÜ) in Çanakkale, Türkiye. The group studies natural product-derived and synthetic small molecules against cancer and chronic inflammation, combining in vitro and in vivo assays with multi-omic tools, in silico modelling and ADMET.
+
+- Site: https://tbtresearch.org/
+- Institution: Department of Molecular Biology and Genetics, Çanakkale Onsekiz Mart University (ÇOMÜ)
+- Turkish name: Çanakkale Onsekiz Mart Üniversitesi, Moleküler Biyoloji ve Genetik Bölümü
+- Address: ÇOBİLTUM, Science and Technology Application and Research Center, 1st floor, Terzioğlu Campus, 17020 Çanakkale, Türkiye
+- Contact: tumertb@comu.edu.tr
+- Instagram: https://www.instagram.com/tbtresearchgroup/
+- Languages: English and Turkish, on the same URLs, switched in the page
+- Also known as: TBT Lab, TBT Research Group ÇOMÜ, Tuğba Boyuneğmez Tümer Lab
+
+## Principal investigator
+
+Prof. Dr. Tuğba Boyuneğmez Tümer, Professor of Biochemistry, Department of Molecular Biology and Genetics, Çanakkale Onsekiz Mart University. Name variants in the literature: Tugba Boyunegmez Tumer, Boyunegmez Tumer Tugba, Tugba Tumer.
+
+- ORCID: https://orcid.org/0000-0002-1740-4867
+- Google Scholar: https://scholar.google.com/citations?user=mEli7LwAAAAJ
+- ÇOMÜ AVESİS: https://avesis.comu.edu.tr/tumertb
+- ResearchGate: https://www.researchgate.net/profile/Tugba-Tumer-2
+- PubMed: https://pubmed.ncbi.nlm.nih.gov/?term=Boyunegmez+Tumer+T
+
+Career: M.Sc. (2004) and Ph.D. (2009), Middle East Technical University, Ankara. Postdoctoral researcher (2013–2014) at the NIH-funded International Research Training Center for Botanicals and Metabolic Syndrome, Rutgers University. Scientific Commissioner of the ÇOMÜ Scientific Research Coordination Unit (2020–2023). Dean of the Faculty of Applied Sciences (2021–2024). NAWA Stanisław Ulam Programme fellow (2024) at Jagiellonian University, Kraków, on the PIN1–NRF2–KEAP1 axis in endothelial senescence.
+
+## Research pillars
+
+- **Anticancer lead compounds.** Small molecules with anticancer potential, with particular attention to prostate cancer and its castration-resistant forms, extending to breast cancer and malignant mesothelioma models.
+- **Chronic inflammation.** How natural product-derived and synthetic small molecules act on chronic inflammatory conditions: NLRP3 inflammasome activation in microglia, nitrosative stress and NRF2-driven antioxidant responses.
+- **KEAP1–NRF2 and PIN1–NRF2 protein–protein interactions.** Non-covalent modulation of these interfaces as a drug discovery strategy, studied computationally, biophysically and in cells.
+- **Ferroptosis.** Ferroptosis-inducing leads, including triarylbenzophenone derivatives, in prostate cancer models.
+- **3D tumor spheroids.** Spheroid models for anticancer and immuno-oncology work, including PIN1 inhibitors combined with anti-PD-1 in triple-negative breast cancer spheroids, plus biocompatibility assessment of biomaterials and nanoparticles.
+- **Natural and fermented products.** Bioactivity and toxicity of natural and synthetic compounds, from fermented spirulina products to protein-rich fungal biomass grown on food waste.
+- **Computational discovery.** Multi-omic tools, in silico modelling, molecular docking and ADMET for rational lead discovery.
+
+## Funded research (accepted public grants)
+
+- TÜBİTAK 1001 (226S207), active. Non-covalent modulation of the KEAP1–NRF2 protein–protein interaction through drug repositioning, as a molecular strategy in multiple sclerosis pathogenesis.
+- TÜBİTAK COST 2515 (125Z832), active. PIN1 in endothelial senescence and the NRF2/KEAP1 axis, within COST Action CA20121 (BenBedPhar, bench to bedside transition for pharmacological regulation of NRF2 in noncommunicable diseases).
+- TÜBİTAK ARDEB 3501 (225S308). PIN1 inhibitors combined with anti-PD-1 in 3D triple-negative breast cancer spheroids.
+- TÜBİTAK 1002 (125S547). β-catenin-mediated modulation of microglial NLRP3 by novel fluorene compounds.
+- TÜSEB B (22842). Dual PARP-1/PDE4D2 inhibitors for castration-resistant prostate cancer.
+- TÜSEB A4. PIN1 in T-cell activation and exhaustion.
+- TÜSEB A (38377). Triarylbenzophenone derivatives as ferroptosis-inducing leads in prostate cancer.
+- BAP Rapid Support (FHD-2026-5666). Chemical profiling and SEM micromorphology of Quercus infectoria galls.
+- Student projects under TÜBİTAK 2209-B, TÜSEB A1 (42672) and BAP, concluded.
+
+## Selected publications, 2022–2026
+
+- 2026. Functional and transcriptomic characterization of the strigolactone analogs in malignant mesothelioma. *Functional & Integrative Genomics*. https://doi.org/10.1007/s10142-026-02153-y
+- 2026. New 3H-1,2-dithiole-3-thione derivatives: design and synthesis, H₂S-release profile, in vitro anticancer activity, and in silico multi-target assessment. *Molecular Diversity*. https://doi.org/10.1007/s11030-026-11635-x
+- 2026. Interplay between NRF2 post-translational modifications and protein–protein interactions: perspectives from emerging structural and functional evidence. *Archives of Biochemistry and Biophysics*. https://doi.org/10.1016/j.abb.2026.110847
+- 2026. Valorization of stale bread into protein-rich biomass: an optimized Rhizopus oryzae fermentation strategy and characterization study. *Letters in Applied Microbiology*. https://doi.org/10.1093/lambio/ovag034
+- 2025. Identification and inhibition of PIN1–NRF2 protein–protein interactions through computational and biophysical approaches. *Scientific Reports*. https://doi.org/10.1038/s41598-025-89342-0
+- 2025. Synthesis, in silico and bio-evaluation studies of new isothiocyanate derivatives with respect to COX inhibition and H₂S release profiles. *RSC Medicinal Chemistry*. https://doi.org/10.1039/D4MD00495G
+- 2025. Optimizations related to the use of Lactobacillus helveticus, Kluyveromyces marxianus in monoculture and co-culture for production of Spirulina-based fermented products. *Algal Research*. https://doi.org/10.1016/j.algal.2025.103948
+- 2024. Selagibenzophenone B and its derivatives: SelB-1, a dual topoisomerase I/II inhibitor identified through in vitro and in silico analyses. *ACS Bio & Med Chem Au*. https://doi.org/10.1021/acsbiomedchemau.4c00027
+- 2024. Effects of strigolactones on NLRP3 activation, nitrosative stress, and antioxidant Mox phenotype: in vitro and in silico evidence. *ACS Bio & Med Chem Au*. https://doi.org/10.1021/acsbiomedchemau.3c00063
+- 2023. Looking at NSAIDs from a historical perspective and their current status in drug repurposing for cancer treatment and prevention. *Journal of Cancer Research and Clinical Oncology*. https://doi.org/10.1007/s00432-022-04187-8
+- 2022. Strigolactone analogs: two new potential bioactiphores for glioblastoma. *ACS Chemical Neuroscience*. https://doi.org/10.1021/acschemneuro.1c00702
+
+## Notes
+
+- Publication record since 2007; the list above is the group's selection for 2022–2026.
+- This file describes the group for language models and other automated readers. Everything in it is public.
