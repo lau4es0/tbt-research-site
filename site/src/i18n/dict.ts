@@ -835,6 +835,20 @@ export const TR: Record<string, string> = {
   '05 Axes': '05 Eksen',
   '1.57 Å · PPI': '1.57 Å · PPE',
   '10 µm–15 mm': '10 µm–15 mm',
+
+  // Living Science v6 navigation, 3D labs & Clarivate WoS JCR quartiles
+  Platform: 'Platform',
+  Models: 'Modeller',
+  Team: 'Ekip',
+  '3D volumetric spheroid · ~400 µm': '3B hacimsel sferoid · ~400 µm',
+  'Drag to orbit · 3D WebGL': 'Döndürmek için sürükleyin · 3B WebGL',
+  'Infiltrating T cells': 'Sızan T hücreleri',
+  'Drag spheroid in 3D · Live 45-agent infiltration simulation': 'Sferoidi 3B döndürün · Canlı 45 ajan sızma simülasyonu',
+  'All quartiles': 'Tüm çeyrekler',
+  'Filter by WoS JCR quartile': 'WoS JCR çeyreğine göre süz',
+  'No papers match this quartile and theme filter.': 'Bu çeyrek ve tema filtresiyle eşleşen yayın yok.',
+  'Journal quartiles reflect Clarivate Web of Science JCR (2025).':
+    'Dergi çeyrekleri Clarivate Web of Science JCR (2025) verilerini yansıtır.',
 };
 
 /** The Turkish for `s`, or undefined when the string has no translation yet. */

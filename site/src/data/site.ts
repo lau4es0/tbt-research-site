@@ -88,12 +88,9 @@ export const researchAreas: ResearchArea[] = [
 
 export const nav = [
   { href: '#platform', label: 'Platform' },
-  { href: '/methods/', label: 'Methods' },
+  { href: '#models', label: 'Models' },
   { href: '#findings', label: 'Findings' },
-  { href: '#funding', label: 'Funding' },
-  { href: '#leader', label: 'Leader' },
-  { href: '#people', label: 'People' },
   { href: '#work', label: 'Publications' },
-  { href: '#news', label: 'News' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#people', label: 'Team' },
+  { href: '/methods/', label: 'Methods' },
 ] as const;

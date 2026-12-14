@@ -292,7 +292,7 @@ export default function HeroScene({ modelUrl = '/models/hero.glb' }: { modelUrl?
             alpha: false,
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.0,
+            toneMappingExposure: 1.08,
           }}
           onCreated={({ gl, invalidate }) => {
             setSoftware(isSoftwareWebGL(gl));
@@ -300,7 +300,7 @@ export default function HeroScene({ modelUrl = '/models/hero.glb' }: { modelUrl?
             invalidate();
           }}
         >
-          <color attach="background" args={['#F5F3EE']} />
+          <color attach="background" args={['#0B0E14']} />
           <Framer />
           <Studio />
           {wide && ready && host.current && <Pins host={host.current} />}

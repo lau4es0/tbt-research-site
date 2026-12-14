@@ -150,12 +150,14 @@ import CommandPalette from '../components/CommandPalette';
         ['.section-head > .lead, .models-summary, .findings-sub'],
         ['.about-metrics > li'],
         ['.areas > .area'],
-        ['.specimen-row'],
+        ['.model-studio'],
         ['.finding'],
+        ['.ledger-row'],
         ['.leader-photo', 'clip'],
         ['.leader-body > *'],
         ['.people-grid > .person'],
         ['.former li'],
+        ['.pubs-shell'],
         ['.journal-grid li'],
         ['.features > .feature'],
         ['.news-list > .news-item'],
@@ -196,6 +198,7 @@ import CommandPalette from '../components/CommandPalette';
       for (const el of targets) io.observe(el);
       sweep();
       addEventListener('scroll', sweep, { passive: true });
+      addEventListener('resize', sweep, { passive: true });
       addEventListener('hashchange', sweep);
     }
   </script>

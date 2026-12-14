@@ -3,7 +3,7 @@ import PlatformScrolly from '../PlatformScrolly';
 import { chapters } from '../../data/platform';
 const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
 ---
-<section class="platform" id="platform" aria-label="Platform">
+<section class="platform band-dark" id="platform" aria-label="Platform">
   <PlatformScrolly client:only="react" modelUrl={modelUrl}>
     <div slot="fallback" class="platform-loading wrap">
       {chapters.map(c=><article id={`chapter-${c.id}`}>

@@ -5,6 +5,7 @@
 
 export type Theme = 'cancer' | 'inflammation' | 'natural' | 'computational';
 export type Track = 'ferroptosis' | 'immuno' | 'neuro' | 'vascular';
+export type Quartile = 'Q1' | 'Q2' | 'Q3' | 'Q4';
 
 export type Author = { family: string; given: string };
 
@@ -15,6 +16,7 @@ export type Publication = {
   /** Title with HTML italics for species names; falls back to `title`. */
   titleHtml?: string;
   journal: string;
+  quartile: Quartile;
   volume?: string;
   number?: string;
   pages?: string;
@@ -35,6 +37,7 @@ export const publications: Publication[] = [
     year: 2026,
     title: 'Functional and transcriptomic characterization of the strigolactone analogs in malignant mesothelioma',
     journal: 'Functional & Integrative Genomics',
+    quartile: 'Q2',
     volume: '26',
     number: '1',
     doi: '10.1007/s10142-026-02153-y',
@@ -49,6 +52,7 @@ export const publications: Publication[] = [
     title:
       'New 3H-1,2-dithiole-3-thione derivatives: design and synthesis, H₂S-release profile, in vitro anticancer activity, and in silico multi-target assessment',
     journal: 'Molecular Diversity',
+    quartile: 'Q2',
     volume: '30',
     number: '6',
     pages: '10387–10416',
@@ -74,6 +78,7 @@ export const publications: Publication[] = [
     title:
       'Interplay between NRF2 post-translational modifications and protein–protein interactions: perspectives from emerging structural and functional evidence',
     journal: 'Archives of Biochemistry and Biophysics',
+    quartile: 'Q2',
     volume: '782',
     pages: '110847',
     doi: '10.1016/j.abb.2026.110847',
@@ -101,6 +106,7 @@ export const publications: Publication[] = [
     titleHtml:
       'Valorization of stale bread into protein-rich biomass: an optimized <i>Rhizopus oryzae</i> fermentation strategy and characterization study',
     journal: 'Letters in Applied Microbiology',
+    quartile: 'Q4',
     volume: '79',
     number: '4',
     doi: '10.1093/lambio/ovag034',
@@ -114,6 +120,7 @@ export const publications: Publication[] = [
     year: 2025,
     title: 'Identification and inhibition of PIN1–NRF2 protein–protein interactions through computational and biophysical approaches',
     journal: 'Scientific Reports',
+    quartile: 'Q1',
     volume: '15',
     pages: '8907',
     doi: '10.1038/s41598-025-89342-0',
@@ -135,6 +142,7 @@ export const publications: Publication[] = [
     year: 2025,
     title: 'Synthesis, in silico and bio-evaluation studies of new isothiocyanate derivatives with respect to COX inhibition and H₂S release profiles',
     journal: 'RSC Medicinal Chemistry',
+    quartile: 'Q2',
     volume: '16',
     number: '2',
     pages: '732–746',
@@ -163,6 +171,7 @@ export const publications: Publication[] = [
     titleHtml:
       'Optimizations related to the use of <i>Lactobacillus helveticus</i>, <i>Kluyveromyces marxianus</i> in monoculture and co-culture for production of Spirulina-based fermented products',
     journal: 'Algal Research',
+    quartile: 'Q1',
     volume: '86',
     pages: '103948',
     doi: '10.1016/j.algal.2025.103948',
@@ -176,6 +185,7 @@ export const publications: Publication[] = [
     year: 2024,
     title: 'Selagibenzophenone B and its derivatives: SelB-1, a dual topoisomerase I/II inhibitor identified through in vitro and in silico analyses',
     journal: 'ACS Bio & Med Chem Au',
+    quartile: 'Q2',
     volume: '4',
     number: '4',
     pages: '178–189',
@@ -200,6 +210,7 @@ export const publications: Publication[] = [
     year: 2024,
     title: 'Effects of strigolactones on NLRP3 activation, nitrosative stress, and antioxidant Mox phenotype: in vitro and in silico evidence',
     journal: 'ACS Bio & Med Chem Au',
+    quartile: 'Q2',
     volume: '4',
     number: '3',
     pages: '131–136',
@@ -223,6 +234,7 @@ export const publications: Publication[] = [
     year: 2023,
     title: 'Looking at NSAIDs from a historical perspective and their current status in drug repurposing for cancer treatment and prevention',
     journal: 'Journal of Cancer Research and Clinical Oncology',
+    quartile: 'Q2',
     volume: '149',
     number: '5',
     pages: '2095–2113',
@@ -245,6 +257,7 @@ export const publications: Publication[] = [
     year: 2022,
     title: 'Strigolactone analogs: two new potential bioactiphores for glioblastoma',
     journal: 'ACS Chemical Neuroscience',
+    quartile: 'Q2',
     volume: '13',
     number: '5',
     pages: '572–580',
@@ -272,6 +285,14 @@ export const themeFilters: { id: 'all' | Theme; label: string }[] = [
   { id: 'inflammation', label: 'Inflammation' },
   { id: 'natural', label: 'Natural products' },
   { id: 'computational', label: 'Computational' },
+];
+
+export const quartileFilters: { id: 'all' | Quartile; label: string }[] = [
+  { id: 'all', label: 'All quartiles' },
+  { id: 'Q1', label: 'Q1' },
+  { id: 'Q2', label: 'Q2' },
+  { id: 'Q3', label: 'Q3' },
+  { id: 'Q4', label: 'Q4' },
 ];
 
 // Journals the group has published in, from the former site's list (26).

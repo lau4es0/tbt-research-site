@@ -357,14 +357,7 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb' }: Props
               aria-label="KEAP1 β-propeller and NRF2 peptide, PDB 3WN7"
             >
               <div className="platform-gl-stage">
-                {!ready && (
-                  <img
-                    className="platform-poster"
-                    alt=""
-                    loading="lazy"
-                    src={view3d === 'slice' ? '/models/3wn7-2.webp' : view3d === 'isolate' ? '/models/3wn7-3.webp' : '/models/3wn7-0.webp'}
-                  />
-                )}
+                {!ready && <div className="platform-halo" aria-hidden="true" />}
                 {mounted && (
                   <div
                     className="platform-gl"
@@ -383,7 +376,7 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb' }: Props
                         localClippingEnabled: true,
                         powerPreference: 'high-performance',
                         toneMapping: THREE.ACESFilmicToneMapping,
-                        toneMappingExposure: 1.0,
+                        toneMappingExposure: 1.08,
                       }}
                       onCreated={({ gl, invalidate }) => {
                         gl.localClippingEnabled = true;
@@ -392,7 +385,7 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb' }: Props
                         invalidate();
                       }}
                     >
-                      <color attach="background" args={['#F5F3EE']} />
+                      <color attach="background" args={['#0B0E14']} />
                       <Studio />
                       <Suspense fallback={null}>
                         <Interface
@@ -454,8 +447,8 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb' }: Props
               </div>
             </div>
 
-            {/* Stages 02–04: Frameless 60fps Interactive Canvas Laboratories */}
-            {!showWebGL && <PlatformStages stage={stage} reduced={reduced} progressRef={chapterProgressRef} />}
+            {/* Stages 02–04: Dark Microscopy 60fps Canvas & 3D WebGL Volumetric Labs */}
+            {!showWebGL && <PlatformStages stage={stage} active={active} reduced={reduced} progressRef={chapterProgressRef} />}
           </div>
 
           <div className="platform-caption mono">

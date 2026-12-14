@@ -765,7 +765,7 @@ export default function MethodLab({ art }: Props) {
         readyForTranslation(el);
       }}
       data-wait-tr={hydrated ? undefined : ''}
-      className="ms"
+      className="ms ms-stage-dark"
     >
       <div className="ms-head">
         <span className="kicker">
