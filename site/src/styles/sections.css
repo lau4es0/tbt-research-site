@@ -3013,3 +3013,82 @@ p.leader-bio {
     transition: none !important;
   }
 }
+
+/* ============================================================================
+   Small-screen fixes: nav, hero labels, publications
+   ============================================================================ */
+.brand-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-search-icon {
+  display: none;
+  flex: none;
+}
+
+/* A keyboard shortcut means nothing on a touch screen. */
+@media (hover: none) {
+  .nav-search kbd { display: none; }
+}
+
+@media (max-width: 540px) {
+  .nav-search kbd { display: none; }
+  .nav-search-icon { display: block; }
+  .brand-rest { display: none; }
+  .nav-tools { gap: 6px; }
+}
+
+@media (max-width: 959px) {
+  /* The floating pins are placed in pixels around the model and run off the
+     edge of a narrow stage, so the static key under the model takes over. */
+  .pin-wrap { display: none; }
+  .hero-stage .protein-key {
+    display: flex;
+    flex-wrap: wrap;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0 var(--margin);
+  }
+  .hero-stage .protein-key li:first-child { color: var(--ink); }
+  .hero-stage .protein-key li:last-child { color: var(--copper); }
+
+  .hero-kicker {
+    display: block;
+    width: fit-content;
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 560px) {
+  .pubs-shell { grid-template-columns: minmax(0, 1fr); }
+  .pubs-filter-bar { min-width: 0; }
+  .pubs-filter-groups { min-width: 0; max-width: 100%; flex: 1 1 auto; }
+  .pubs-filter-groups .seg { min-width: 0; }
+  .pubs-filter-bar .seg {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pubs-filter-bar .seg::-webkit-scrollbar { display: none; }
+  .pubs-filter-bar .seg button { flex: none; white-space: nowrap; }
+
+  .pub { padding: 18px; }
+  .pub-actions { gap: 10px; }
+  .pub-actions .doi {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pub-actions .btn { flex: none; white-space: nowrap; }
+}
