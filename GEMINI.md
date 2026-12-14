@@ -27,4 +27,5 @@
 
 ## Privacy, Scientific Integrity & Bilingual Parity
 - Never expose grant budgets, draft/unaccepted proposals, internal inventories, or unpublished internal compound codes.
-- Preserve Clarivate Web of Science JCR 2025 quartiles (`Q1`/`Q2`/`Q3`/`Q4`), EN/TR reload-safe i18n (`site/src/i18n/dict.ts` & `Lang.astro`), `MolstarDrawer`, `llms.txt`, `img/og-card.jpg`, and `sitemap.xml`.
+- Journal quartiles in `site/src/data/publications.ts` are NOT verified against Clarivate JCR and stay hidden (`SHOW_QUARTILES = false`). Do not show them or invent quartile values; only the group may supply verified ones.
+- Preserve EN/TR reload-safe i18n (`site/src/i18n/dict.ts` & `Lang.astro`), `MolstarDrawer`, `llms.txt`, `img/og-card.jpg`, and `sitemap.xml`.

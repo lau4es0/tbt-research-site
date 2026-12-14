@@ -4,6 +4,7 @@ import {
   journals,
   publications,
   quartileFilters,
+  SHOW_QUARTILES,
   themeFilters,
   type Quartile,
   type Theme,
@@ -86,6 +87,7 @@ export default function Publications() {
             ))}
           </div>
 
+          {SHOW_QUARTILES && (
           <div className="pub-q-bar" role="group" aria-label="Filter by WoS JCR quartile">
             {quartileFilters.map((qf) => {
               const cnt = countForQuartile(qf.id);
@@ -109,6 +111,7 @@ export default function Publications() {
               );
             })}
           </div>
+          )}
         </div>
 
         <p className="kicker num pubs-counter" aria-hidden="true">
@@ -138,12 +141,14 @@ export default function Publications() {
                 >
                   <div className="pub-meta-col">
                     <span className="pub-year mono num">{p.year}</span>
+                    {SHOW_QUARTILES && (
                     <span
                       className={`pub-q pub-q--${p.quartile.toLowerCase()} mono`}
                       title={`Clarivate Web of Science JCR (2025): ${p.quartile}`}
                     >
                       {p.quartile}
                     </span>
+                    )}
                   </div>
                   <div className="pub-body">
                     <h3 className="pub-title">
@@ -169,7 +174,7 @@ export default function Publications() {
         </ol>
       )}
 
-      <p className="pub-jcr-note mono">Journal quartiles reflect Clarivate Web of Science JCR (2025).</p>
+      {SHOW_QUARTILES && <p className="pub-jcr-note mono">Journal quartiles reflect Clarivate Web of Science JCR (2025).</p>}
 
       <div className="journals">
         <p className="kicker">Journals we have published in</p>

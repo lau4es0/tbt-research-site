@@ -287,6 +287,10 @@ export const themeFilters: { id: 'all' | Theme; label: string }[] = [
   { id: 'computational', label: 'Computational' },
 ];
 
+// The quartile values above are not yet checked against Clarivate JCR, so the
+// site does not show them. Set this to true once each value is verified.
+export const SHOW_QUARTILES = false;
+
 export const quartileFilters: { id: 'all' | Quartile; label: string }[] = [
   { id: 'all', label: 'All quartiles' },
   { id: 'Q1', label: 'Q1' },
