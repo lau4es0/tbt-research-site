@@ -37,14 +37,19 @@ const end = steps.length - 1;
 </div>
 
 <script>
+  import { setFindingFrame } from '../../lib/events';
+
   for (const player of document.querySelectorAll<HTMLElement>('.finding .trace-player')) {
     const steps = [...player.querySelectorAll<HTMLButtonElement>('.trace-step')];
     const lines = [...player.querySelectorAll<HTMLElement>('.trace-reading p')];
     const last = steps.length - 1;
+    const findingEl = player.closest<HTMLElement>('.finding');
+    const findingId = findingEl?.id.replace(/^finding-/, '') ?? '';
 
     function select(n: number) {
       player.dataset.frame = String(n);
-      player.closest<HTMLElement>('.finding')?.setAttribute('data-frame', String(n));
+      findingEl?.setAttribute('data-frame', String(n));
+      if (findingId) setFindingFrame(findingId, n);
       steps.forEach((step, i) => {
         const active = i === n;
         step.setAttribute('aria-selected', String(active));

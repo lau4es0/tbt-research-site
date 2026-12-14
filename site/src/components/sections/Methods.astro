@@ -1,7 +1,7 @@
 ---
 import { methods, keys } from '../../data/methods';
 import { findings } from '../../data/findings';
-import MethodStage from './MethodStage.astro';
+import MethodLab from '../MethodLab';
 
 const related: Record<string, string[]> = { blot: ['glioma'], spheroid: ['pin1'] };
 const letters = ['A', 'B', 'C'];
@@ -45,7 +45,7 @@ const axisFor: Record<string, string> = {
       <article
         id={`method-${m.id}`}
         class="method-entry"
-        data-stage="1"
+        data-stage="3"
         data-axis={axisFor[m.id] ?? 'copper'}
         aria-labelledby={`q-${m.id}`}
       >
@@ -86,11 +86,11 @@ const axisFor: Record<string, string> = {
           </div>
 
           <div class="method-right">
-            <MethodStage art={m.art} />
+            <MethodLab client:idle art={m.art} />
             <ol class="method-steps" role="list">
               {m.stages.map((stage, j) => (
                 <li class="method-step">
-                  <button type="button" aria-current={j === 0 ? 'step' : 'false'}>
+                  <button type="button" aria-current={j === 2 ? 'step' : 'false'}>
                     <span class="mono num">{String(j + 1).padStart(2, '0')}</span>
                     <span>{stage}</span>
                   </button>
@@ -107,6 +107,8 @@ const axisFor: Record<string, string> = {
 </section>
 
 <script>
+  import { setMethodStep } from '../../lib/events';
+
   const group = document.querySelector<HTMLElement>('#methods')!;
   const links = [...group.querySelectorAll<HTMLAnchorElement>('.methods-tabs a')];
   const panels = [...group.querySelectorAll<HTMLElement>('article')];
@@ -134,29 +136,16 @@ const axisFor: Record<string, string> = {
 
   panels.forEach((panel) => {
     const steps = panel.querySelectorAll<HTMLButtonElement>('.method-step button');
+    const methodId = panel.id.replace(/^method-/, '');
     const select = (i: number) => {
       panel.dataset.stage = String(i + 1);
       steps.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'step' : 'false'));
+      setMethodStep(methodId, i);
     };
     steps.forEach((b, i) => {
       b.addEventListener('click', () => select(i));
       b.addEventListener('focus', () => {
         if (b.matches(':focus-visible')) select(i);
-      });
-    });
-
-    const stage = panel.querySelector<HTMLElement>('.ms');
-    const modeBtns = [...panel.querySelectorAll<HTMLButtonElement>('.ms-mode-btn')];
-    modeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!stage) return;
-        const nextMode = btn.dataset.mode ?? '';
-        stage.dataset.simMode = nextMode;
-        modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        // Automatically reveal the quantitative step when exploring experimental modes from step 1
-        if (panel.dataset.stage === '1' && steps.length >= 3) {
-          select(2);
-        }
       });
     });
   });
@@ -290,10 +279,7 @@ const axisFor: Record<string, string> = {
   .obs-key {
     font-size: var(--t-xs);
     color: var(--accent, var(--copper));
-    background: var(--accent-wash);
-    padding: 1px 6px;
-    border-radius: var(--radius-xs);
-    text-align: center;
+    padding: 0;
     font-weight: 500;
   }
 
@@ -375,6 +361,41 @@ const axisFor: Record<string, string> = {
 
   .method-step button[aria-current='step'] .mono {
     color: var(--accent, var(--copper));
+  }
+
+  :global(.ms) {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    padding: 6px 0 18px;
+    background: transparent;
+  }
+
+  :global(.ms-head) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 18px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  :global(.ms-canvas) {
+    width: 100%;
+    height: 224px;
+    display: block;
+  }
+
+  :global(.ms-foot) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+    font-size: 11px;
+    color: var(--ink-muted);
   }
 
   .note {

@@ -35,6 +35,8 @@ const payload = JSON.stringify(TR);
       [/^Structure$/, 'Yapı'],
       [/^FIG\. (\d+)$/, 'ŞEK. $1'],
       [/^METHOD (\d+)$/, 'YÖNTEM $1'],
+      [/^Q3 Intact (\d+)% · Q4 Lipid (\d+)% · Q2 Damage (\d+)%$/, 'Q3 Sağlam %$1 · Q4 Lipit %$2 · Q2 Hasar %$3'],
+      [/^Optical depth probe r = (\d+) µm$/, 'Optik derinlik probu r = $1 µm'],
     ];
 
     function look(s) {
@@ -125,8 +127,12 @@ const payload = JSON.stringify(TR);
 
     function paint() {
       writing = true;
-      walk(document.body);
-      document.title = lang === 'tr' ? TITLE.tr : TITLE.en;
+      try {
+        walk(document.body);
+        document.title = lang === 'tr' ? TITLE.tr : TITLE.en;
+      } catch (err) {
+        /* ignore transient disconnected node during swap */
+      }
       writing = false;
     }
 
@@ -169,10 +175,12 @@ const payload = JSON.stringify(TR);
         queued = false;
         writing = true;
         changes.forEach(function (n) {
-          var el = n.nodeType === 1 ? n : n.parentElement;
-          if (!el || !el.isConnected || el.closest('script,style,noscript,canvas,code,kbd,[data-wait-tr]')) return;
-          if (n.nodeType === 3) doText(n);
-          else if (n.nodeType === 1) walk(n);
+          try {
+            var el = n.nodeType === 1 ? n : n.parentElement;
+            if (!el || !el.isConnected || el.closest('script,style,noscript,canvas,code,kbd,[data-wait-tr]')) return;
+            if (n.nodeType === 3) doText(n);
+            else if (n.nodeType === 1) walk(n);
+          } catch (err) {}
         });
         changes.clear();
         writing = false;
@@ -182,14 +190,16 @@ const payload = JSON.stringify(TR);
     });
 
     document.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('[data-lang-btn]') : null;
+      var target = e.target;
+      var el = target && target.nodeType === 3 ? target.parentElement : target;
+      var b = el && el.closest ? el.closest('[data-lang-btn]') : null;
       if (b) { e.preventDefault(); setLang(b.dataset.langBtn, true); }
-    });
+    }, true);
 
     window.__tbtTranslate = function (el) {
       if (lang === 'tr' && el && !el.hasAttribute('data-wait-tr')) {
         writing = true;
-        walk(el);
+        try { walk(el); } catch (err) {}
         writing = false;
       }
     };

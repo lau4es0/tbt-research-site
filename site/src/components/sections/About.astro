@@ -2,10 +2,18 @@
 import { mission, researchAreas } from '../../data/site';
 
 const labMetrics = [
-  { axis: 'cobalt', value: '04', label: 'Structural targets', note: 'KEAP1 · PIN1 · NLRP3 · PARP-1' },
+  { axis: 'cobalt', value: '04', count: 4, label: 'Structural targets', note: 'KEAP1 · PIN1 · NLRP3 · PARP-1' },
   { axis: 'wine', value: '10 µm–15 mm', label: 'Six biological scales', note: 'Cells, 3D spheroids & in vivo' },
-  { axis: 'verdigris', value: '09', label: 'Funded programmes', note: 'TÜBİTAK · TÜSEB · COST' },
+  { axis: 'verdigris', value: '09', count: 9, label: 'Funded programmes', note: 'TÜBİTAK · TÜSEB · COST' },
   { axis: 'copper', value: '2007–2026', label: 'Published record', note: 'Natural & synthetic leads' },
+] as const;
+
+const chapterLinks = [
+  '#chapter-mechanism',
+  '#chapter-mechanism',
+  '#chapter-design',
+  '#chapter-validation',
+  '#chapter-target',
 ] as const;
 ---
 
@@ -19,7 +27,9 @@ const labMetrics = [
       {
         labMetrics.map((m) => (
           <li data-axis={m.axis}>
-            <span class="about-metric-val num">{m.value}</span>
+            <span class="about-metric-val num" data-count={'count' in m ? String(m.count) : undefined}>
+              {m.value}
+            </span>
             <span class="about-metric-label">{m.label}</span>
             <span class="about-metric-note mono">{m.note}</span>
           </li>
@@ -33,22 +43,57 @@ const labMetrics = [
       {
         researchAreas.map((a, idx) => (
           <li class="area">
-            <div class="area-head">
+            <button
+              type="button"
+              class="area-trigger"
+              aria-expanded="false"
+              aria-controls={`area-detail-${idx}`}
+            >
               <span class="area-idx mono num">{String(idx + 1).padStart(2, '0')}</span>
-              <h3 class="area-title">{a.title}</h3>
+              <span class="area-title">{a.title}</span>
+              <span class="area-cite mono">{a.paper ? `doi:${a.paper.doi}` : 'TÜBİTAK · 3D & biomaterials'}</span>
+              <span class="area-toggle mono" aria-hidden="true">+</span>
+            </button>
+            <div class="area-expand" id={`area-detail-${idx}`}>
+              <div class="area-expand-inner">
+                <div class="area-detail">
+                  <p class="area-text">{a.text}</p>
+                  <div class="area-links">
+                    {a.paper && (
+                      <a class="area-paper" href={`https://doi.org/${a.paper.doi}`} target="_blank" rel="noopener">
+                        <span>{a.paper.label}</span>
+                        <span class="doi">doi:{a.paper.doi} ↗</span>
+                      </a>
+                    )}
+                    <a class="text-link mono" href={chapterLinks[idx]} data-scroll>
+                      Open in platform →
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p class="area-text">{a.text}</p>
-            {a.paper ? (
-              <a class="area-paper" href={`https://doi.org/${a.paper.doi}`} target="_blank" rel="noopener">
-                <span>{a.paper.label}</span>
-                <span class="doi">doi:{a.paper.doi} ↗</span>
-              </a>
-            ) : (
-              <span class="area-paper area-paper-empty" />
-            )}
           </li>
         ))
       }
     </ol>
   </div>
 </section>
+
+<script>
+  const areaItems = [...document.querySelectorAll<HTMLElement>('#research .area')];
+  areaItems.forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>('.area-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const opening = !item.classList.contains('is-open');
+      areaItems.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector<HTMLButtonElement>('.area-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (opening) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

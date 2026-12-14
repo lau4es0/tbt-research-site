@@ -1,8 +1,16 @@
 ---
 import HeroScene from '../HeroScene';
 import { site } from '../../data/site';
+import { structures } from '../../data/structures';
 
 const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
+const axes = ['copper', 'wine', 'ochre', 'cobalt'] as const;
+const shortNames: Record<string, string> = {
+  '3WN7': 'KEAP1–NRF2',
+  '1PIN': 'PIN1',
+  '7ALV': 'NLRP3',
+  '4UND': 'PARP-1',
+};
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -27,27 +35,26 @@ const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
     <div class="hero-targets" aria-label="4 crystallographic targets">
       <span class="kicker">4 crystallographic targets</span>
       <div class="hero-target-row mono">
-        <button type="button" class="hero-target is-featured" data-axis="copper" data-inspect="3WN7">
-          <span class="hero-swatch" aria-hidden="true" />
-          <span class="num">3WN7</span>
-          <span class="hero-target-name">KEAP1–NRF2</span>
-        </button>
-        <button type="button" class="hero-target" data-axis="wine" data-inspect="1PIN">
-          <span class="hero-swatch" aria-hidden="true" />
-          <span class="num">1PIN</span>
-          <span class="hero-target-name">PIN1</span>
-        </button>
-        <button type="button" class="hero-target" data-axis="ochre" data-inspect="7ALV">
-          <span class="hero-swatch" aria-hidden="true" />
-          <span class="num">7ALV</span>
-          <span class="hero-target-name">NLRP3</span>
-        </button>
-        <button type="button" class="hero-target" data-axis="cobalt" data-inspect="4UND">
-          <span class="hero-swatch" aria-hidden="true" />
-          <span class="num">4UND</span>
-          <span class="hero-target-name">PARP-1</span>
-        </button>
+        {structures.map((s, idx) => (
+          <button
+            type="button"
+            class:list={['hero-target', { 'is-featured is-active': idx === 0 }]}
+            data-axis={axes[idx]}
+            data-inspect={s.id}
+            data-res={s.resolution}
+            data-role={s.why}
+          >
+            <span class="hero-swatch" aria-hidden="true" />
+            <span class="num">{s.id}</span>
+            <span class="hero-target-name">{shortNames[s.id] ?? s.id}</span>
+          </button>
+        ))}
       </div>
+      <p class="hero-target-brief mono" id="heroTargetBrief" aria-live="polite">
+        <span class="num" data-brief-res>{structures[0].resolution}</span>
+        {' · '}
+        <span data-brief-role>{structures[0].why}</span>
+      </p>
     </div>
   </div>
 
@@ -57,8 +64,35 @@ const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
       <span class="mono">1.57 Å</span>
       <span>Featured KEAP1–NRF2 complex (1 of 4 structural targets). Drag to turn.</span>
     </p>
-    <p class="hero-caption hero-caption-right">
+    <div class="hero-caption hero-caption-right">
       <span class="mono">{site.motto}</span>
-    </p>
+      <a class="hero-descent mono" href="#platform" data-scroll>
+        <span>1.57 Å → 15 mm ↓</span>
+        <span class="hero-descent-line" aria-hidden="true"></span>
+      </a>
+    </div>
   </div>
 </section>
+
+<script>
+  import { pulseHero } from '../../lib/events';
+
+  const row = document.querySelector<HTMLElement>('.hero-target-row');
+  const briefRes = document.querySelector<HTMLElement>('[data-brief-res]');
+  const briefRole = document.querySelector<HTMLElement>('[data-brief-role]');
+
+  if (row && briefRes && briefRole) {
+    const btns = [...row.querySelectorAll<HTMLButtonElement>('.hero-target')];
+    const activate = (btn: HTMLButtonElement) => {
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      briefRes.textContent = btn.dataset.res ?? '';
+      briefRole.textContent = btn.dataset.role ?? '';
+      (window as unknown as { __tbtTranslate?: (el: HTMLElement) => void }).__tbtTranslate?.(briefRole);
+      pulseHero(btn.dataset.inspect);
+    };
+    btns.forEach((btn) => {
+      btn.addEventListener('mouseenter', () => activate(btn));
+      btn.addEventListener('focus', () => activate(btn));
+    });
+  }
+</script>

@@ -183,15 +183,29 @@ export default function HeroScene({ modelUrl = '/models/hero.glb' }: { modelUrl?
     const paint = () => {
       if (!document.hidden) invalidateRef.current?.();
     };
+    const onPulse = () => {
+      if (reduced || !active) return;
+      const s = spin.current;
+      s.vYaw += 1.35;
+      s.vPitch += 0.22;
+      s.lastInput = performance.now();
+      paint();
+    };
     paint();
-    if (reduced) return;
+    window.addEventListener('tbt:hero-pulse', onPulse);
+    if (reduced) {
+      return () => {
+        window.removeEventListener('tbt:hero-pulse', onPulse);
+      };
+    }
     window.addEventListener('scroll', paint, { passive: true });
     const timer = software ? 0 : window.setInterval(paint, 1000 / 24);
     return () => {
       if (timer) clearInterval(timer);
       window.removeEventListener('scroll', paint);
+      window.removeEventListener('tbt:hero-pulse', onPulse);
     };
-  }, [active, reduced, ready, software]);
+  }, [active, reduced, ready, software, spin]);
 
   const kick = () => invalidateRef.current?.();
   const markReady = useCallback(() => setReady(true), []);

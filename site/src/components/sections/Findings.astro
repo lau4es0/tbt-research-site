@@ -2,7 +2,7 @@
 import { findings, type Finding } from '../../data/findings';
 import { findingSteps } from '../../data/findingSteps';
 import FindingPlayer from './FindingPlayer.astro';
-import FindingViz from './FindingViz.astro';
+import FindingsInteractive from '../FindingsInteractive';
 
 const axisFor: Record<Finding['id'], string> = {
   pin1: 'copper',
@@ -68,7 +68,7 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
                     </dl>
                   )}
 
-                  <FindingViz id={f.id} />
+                  <FindingsInteractive client:idle id={f.id} />
                 </div>
 
                 <div class="finding-content">
@@ -93,6 +93,34 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
 </section>
 
 <style>
+  :global(.fi-wrap) {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+  }
+
+  :global(.fi-canvas) {
+    width: 100%;
+    height: 138px;
+    display: block;
+  }
+
+  :global(.fi-controls) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+    border-top: 1px solid var(--rule);
+    padding-top: 2px;
+  }
+
+  :global(.fi-controls .lab-slider-row) {
+    flex: 1 1 200px;
+  }
+
   .findings-sub {
     max-width: 54ch;
     margin-top: 8px;

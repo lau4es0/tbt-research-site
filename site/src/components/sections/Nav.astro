@@ -17,6 +17,11 @@ const section = (href: string) => href.startsWith('#') ? home + href : href;
       <span class="brand-inst">{site.universityShort}</span>
     </a>
 
+    <div class="nav-scale mono" id="navScale" aria-live="off" data-axis="copper">
+      <span class="nav-scale-dot" aria-hidden="true"></span>
+      <span class="nav-scale-txt">1.57 Å · Atomic</span>
+    </div>
+
     <nav class="nav-links" aria-label="Primary">
       <ul>
         {nav.map((n) => (

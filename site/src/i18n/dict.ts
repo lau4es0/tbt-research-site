@@ -220,8 +220,6 @@ export const TR: Record<string, string> = {
   Signal: 'Sinyal',
   'Drag to turn. Point at a part to name it.': 'Döndürmek için sürükleyin. Bir parçayı adını görmek için işaretleyin.',
   'Keep scrolling to zoom out.': 'Uzaklaşmak için kaydırmayı sürdürün.',
-  'SCHEMATIC TELEMETRY': 'ŞEMATİK TELEMETRİ',
-  'Schematic telemetry': 'Şematik telemetri',
   'Curve shapes only. No measured values are shown.': 'Yalnızca eğri biçimleri. Ölçülmüş değer gösterilmiyor.',
   'Funded work on this track': 'Bu hattaki destekli çalışmalar',
   'Papers on this track': 'Bu hattaki yayınlar',
@@ -783,6 +781,60 @@ export const TR: Record<string, string> = {
   'Reference loading control': 'Referans yükleme kontrolü',
   'Illustrative simulation · No experimental data shown':
     'Temsilî simülasyon · Gerçek deney verisi gösterilmemektedir',
+
+  // Narrative Scale Spine, Hero Interactive Targets & About Expandable Index
+  '1.57 Å · Atomic': '1.57 Å · Atomik',
+  '05 Research axes': '05 Araştırma ekseni',
+  '1.57 Å · Target & PPI': '1.57 Å · Hedef ve PPE',
+  '10 Å · Docking': '10 Å · Kenetleme',
+  '10 µm · Pathways': '10 µm · Yolaklar',
+  '400 µm · Spheroid': '400 µm · Sferoid',
+  '10 µm–15 mm · Models': '10 µm–15 mm · Modeller',
+  '7 Findings': '7 Bulgu',
+  Programmes: 'Projeler',
+  'The KEAP1–NRF2 interface targeted in the TÜBİTAK 1001 project.':
+    'TÜBİTAK 1001 projesinde hedeflenen KEAP1–NRF2 arayüzü.',
+  'PIN1–NRF2 interactions, endothelial senescence and T-cell work.':
+    'PIN1–NRF2 etkileşimleri, endotel yaşlanması ve T-hücresi çalışmaları.',
+  'Microglial NLRP3 inflammasome activation.': 'Mikroglial NLRP3 enflamazom aktivasyonu.',
+  'Dual PARP-1/PDE4D2 inhibitors for castration-resistant prostate cancer.':
+    'Kastrasyona dirençli prostat kanseri için ikili PARP-1/PDE4D2 inhibitörleri.',
+  'Open in platform →': 'Platformda aç →',
+  'TÜBİTAK · 3D & biomaterials': 'TÜBİTAK · 3B ve biyomalzemeler',
+
+  // Interactive 60fps Canvas Labs (Platform, ScaleLens, Findings, Methods)
+  Scroll: 'Kaydır',
+  'Z-plane': 'Z-düzlemi',
+  'KEAP1 dissection plane Z': 'KEAP1 kesit düzlemi Z',
+  'Ligand angle': 'Ligand açısı',
+  'Approach pocket center to form polar contacts': 'Polar temaslar için cep merkezine yaklaşın',
+  'Drag ligand or scrub angle · Live simulation': 'Ligandı sürükleyin veya açıyı ayarlayın · Canlı simülasyon',
+  'Move cursor across spheroid to probe depth · Live 45-agent simulation':
+    'Derinliği ölçmek için imleci sferoid üzerinde gezdirin · Canlı 45 ajan simülasyonu',
+  Infiltration: 'Sızma oranı',
+  'IL-1β / NO axis': 'IL-1β / NO ekseni',
+  'SelB-1 exposure': 'SelB-1 maruziyeti',
+  'Analogue dose': 'Analog dozu',
+  Dose: 'Doz',
+  Concentration: 'Derişim',
+  Era: 'Dönem',
+  Salicylate: 'Salisilat',
+  'Dual-acting': 'Çift etkili',
+  'Cellular pathway simulation': 'Hücresel yolak simülasyonu',
+  'Continuous logarithmic optical scale view from 10 µm to 15 mm':
+    '10 µm ile 15 mm arasında sürekli logaritmik optik ölçek görünümü',
+  'Optical lens logarithmic scale': 'Optik mercek logaritmik ölçeği',
+  'Jump to biological scale': 'Biyolojik ölçeğe atla',
+  'Dose response': 'Doz yanıtı',
+  'Loading variance': 'Yükleme varyansı',
+  Penetration: 'Nüfuz derinliği',
+  'Single-cell flow interrogation · Switch step 03 for gate':
+    'Tek hücre akış okuması · Kapı ayarı için 03. adıma geçin',
+  'Outer cells · Inner cells · Fluorescent label': 'Dış hücreler · İç hücreler · Floresan işaret',
+  'Target protein · Reference loading control': 'Hedef protein · Referans yükleme kontrolü',
+  '05 Axes': '05 Eksen',
+  '1.57 Å · PPI': '1.57 Å · PPE',
+  '10 µm–15 mm': '10 µm–15 mm',
 };
 
 /** The Turkish for `s`, or undefined when the string has no translation yet. */

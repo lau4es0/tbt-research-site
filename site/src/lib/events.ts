@@ -4,8 +4,28 @@
 export const INSPECT_EVENT = 'tbt:inspect';
 export const PALETTE_EVENT = 'tbt:palette';
 export const ANNOUNCE_EVENT = 'tbt:announce';
+export const HERO_PULSE_EVENT = 'tbt:hero-pulse';
+export const SCALE_SELECT_EVENT = 'tbt:scale-select';
+export const FINDING_FRAME_EVENT = 'tbt:finding-frame';
+export const METHOD_STEP_EVENT = 'tbt:method-step';
 
 export type InspectDetail = { id: string };
+
+export function pulseHero(id?: string) {
+  window.dispatchEvent(new CustomEvent<{ id?: string }>(HERO_PULSE_EVENT, { detail: { id } }));
+}
+
+export function selectScale(id: string, source: 'lens' | 'ledger' = 'ledger') {
+  window.dispatchEvent(new CustomEvent<{ id: string; source: 'lens' | 'ledger' }>(SCALE_SELECT_EVENT, { detail: { id, source } }));
+}
+
+export function setFindingFrame(id: string, frame: number) {
+  window.dispatchEvent(new CustomEvent<{ id: string; frame: number }>(FINDING_FRAME_EVENT, { detail: { id, frame } }));
+}
+
+export function setMethodStep(id: string, step: number) {
+  window.dispatchEvent(new CustomEvent<{ id: string; step: number }>(METHOD_STEP_EVENT, { detail: { id, step } }));
+}
 
 export function openInspector(id = '3WN7') {
   window.dispatchEvent(new CustomEvent<InspectDetail>(INSPECT_EVENT, { detail: { id } }));
