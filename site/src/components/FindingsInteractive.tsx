@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Finding } from '../data/findings';
-import { FINDING_FRAME_EVENT, readyForTranslation } from '../lib/events';
+import { FINDING_FRAME_EVENT, readyForTranslation, setFindingFrame } from '../lib/events';
+import { findings } from '../data/findings';
+import { findingSteps } from '../data/findingSteps';
 import { isTurkish, useCanvasLoop, withAlpha } from '../lib/canvasTheme';
 
 type Props = {
@@ -21,6 +23,10 @@ const COLONIES = Array.from({ length: 50 }, (_, i) => {
     seed: i * 0.83,
   };
 });
+
+// The published COX-2 selectivity index is 2611. Keep the exact log so the
+// diagram and the printed value can never disagree by rounding.
+const COX_LOG = Math.log10(2611);
 
 // 24 deterministic cells orbiting G1 -> S -> G2 -> M ring for Glioma study
 const CELLS = Array.from({ length: 24 }, (_, i) => ({
@@ -43,12 +49,16 @@ export default function FindingsInteractive({ id }: Props) {
           : id === 'h2s'
             ? 2.0
             : id === 'cox'
-              ? 3.417 // log10(2611)
+              ? COX_LOG
               : id === 'glioma'
                 ? 85
                 : 3;
 
   const [param, setParam] = useState<number>(defaultParam);
+  const steps = findingSteps[id];
+  const lastStep = steps.length - 1;
+  const [frame, setFrame] = useState<number>(lastStep);
+  const published = findings.find((f) => f.id === id)?.values?.[0]?.v;
   const [moxSwitch, setMoxSwitch] = useState<boolean>(false);
   const [hoverIdx, setHoverIdx] = useState<number>(-1);
   const [hydrated, setHydrated] = useState<boolean>(false);
@@ -64,13 +74,14 @@ export default function FindingsInteractive({ id }: Props) {
       const detail = (e as CustomEvent<{ id: string; frame: number }>).detail;
       if (!detail || detail.id !== id) return;
       const f = detail.frame;
+      setFrame(f);
       if (id === 'pin1') setParam(f === 0 ? 0.05 : f === 1 ? 0.65 : 1.25);
       else if (id === 'topo') setParam(f === 0 ? 15 : f === 1 ? 52 : 88);
       else if (id === 'nlrp3') {
         setMoxSwitch(f === 2);
         setParam(f === 0 ? 0.15 : f === 1 ? 1.05 : 2.1);
       } else if (id === 'h2s') setParam(f === 0 ? 0.0 : f === 1 ? 1.0 : 2.0);
-      else if (id === 'cox') setParam(f === 0 ? 0.4 : f === 1 ? 1.8 : 3.417);
+      else if (id === 'cox') setParam(f === 0 ? 0.4 : f === 1 ? 1.8 : COX_LOG);
       else if (id === 'glioma') setParam(f === 0 ? 10 : f === 1 ? 45 : 88);
       else if (id === 'nsaid') setParam(f === 0 ? 1 : f === 1 ? 2 : 3);
     };
@@ -484,7 +495,7 @@ export default function FindingsInteractive({ id }: Props) {
     } else if (id === 'cox') {
       // Logarithmic selectivity rail (1 -> 10,000) + COX-1 vs COX-2 steric pocket comparison
       const logV = Math.max(0, Math.min(4, v)); // log10(ratio)
-      const fold = Math.round(Math.pow(10, logV));
+      const coxDone = Math.abs(logV - COX_LOG) < 0.01;
       const pad = 12;
       const w = width - pad * 2;
       const railY = height - 30;
@@ -574,7 +585,7 @@ export default function FindingsInteractive({ id }: Props) {
       ctx.fillStyle = pal.verdigris;
       ctx.font = `9px ${pal.fontMono}`;
       ctx.textAlign = 'left';
-      ctx.fillText(`COX-2 (${fold}×)`, x2 + 2, 18);
+      ctx.fillText(coxDone ? 'COX-2 (2611×)' : 'COX-2', x2 + 2, 18);
       ctx.restore();
 
       // Log rail 1 .. 10000
@@ -738,17 +749,10 @@ export default function FindingsInteractive({ id }: Props) {
     }
   });
 
-  const sliderMeta: Record<Finding['id'], { label: string; min: number; max: number; step: number; fmt: (n: number) => string }> = {
-    pin1: { label: 'KPT-6566', min: 0, max: 2, step: 0.05, fmt: (n) => `${n.toFixed(2)} µM` },
-    topo: { label: 'SelB-1', min: 0, max: 100, step: 1, fmt: (n) => `${Math.round(n)}%` },
-    nlrp3: { label: 'Analogue', min: 0, max: 4, step: 0.05, fmt: (n) => `${n.toFixed(2)} µM` },
-    h2s: { label: 'Dose', min: 0, max: 2, step: 0.1, fmt: (n) => `${n.toFixed(1)}× IC₅₀` },
-    cox: { label: 'Selectivity', min: 0, max: 4, step: 0.02, fmt: (n) => `${Math.round(Math.pow(10, n))}×` },
-    glioma: { label: 'Concentration', min: 0, max: 100, step: 1, fmt: (n) => `${Math.round(n)}%` },
-    nsaid: { label: 'Era', min: 0, max: 3, step: 0.05, fmt: (n) => ['Willow', 'Salicylate', 'COX-2', 'Dual-acting'][Math.round(n)] },
-  };
-
-  const sc = sliderMeta[id];
+  // The slider only stops on the steps of the published reading. No position
+  // produces a value the paper does not report.
+  const readout = frame === lastStep && published ? published : steps[frame][0];
+  const label = findings.find((f) => f.id === id)?.label ?? id;
 
   return (
     <div
@@ -787,25 +791,25 @@ export default function FindingsInteractive({ id }: Props) {
       />
 
       <div className="fi-controls">
-        <label className="lab-slider-row mono">
-          <span className="kicker">{sc.label}</span>
+        <label className="lab-slider-row">
+          <span className="lab-slider-name">Step</span>
           <input
             type="range"
             className="lab-range"
-            aria-label={`${id} interactive parameter`}
-            min={sc.min}
-            max={sc.max}
-            step={sc.step}
-            value={param}
-            onChange={(e) => setParam(parseFloat(e.target.value))}
+            aria-label={`Mechanism step: ${label}`}
+            aria-valuetext={`${frame + 1} / ${steps.length}: ${steps[frame][0]}`}
+            min={0}
+            max={lastStep}
+            step={1}
+            value={frame}
+            onChange={(e) => setFindingFrame(id, parseInt(e.target.value, 10))}
           />
-          <span className="lab-val num">{sc.fmt(param)}</span>
+          <span className="lab-val">{readout}</span>
         </label>
-
         {id === 'nlrp3' && (
           <button
             type="button"
-            className="lab-tab mono"
+            className="lab-tab"
             aria-pressed={moxSwitch}
             onClick={() => setMoxSwitch((v) => !v)}
           >
@@ -813,6 +817,9 @@ export default function FindingsInteractive({ id }: Props) {
           </button>
         )}
       </div>
+      <p className="fi-note">
+        {published ? `Schematic. Published value: ${published}` : 'Schematic. The paper reports no single value here.'}
+      </p>
     </div>
   );
 }

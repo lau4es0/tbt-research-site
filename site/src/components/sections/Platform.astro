@@ -8,6 +8,7 @@ const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
     <div slot="fallback" class="platform-loading wrap">
       {chapters.map(c=><article id={`chapter-${c.id}`}>
         <h2>{c.title}</h2>
+        <p class="chapter-tech">{c.tech}</p>
         <p>{c.body}</p>
         <a class="text-link" href={`https://www.rcsb.org/structure/${c.structure.id}`}>PDB {c.structure.id}</a>
       </article>)}

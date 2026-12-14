@@ -116,6 +116,10 @@
   --wine: #f472b6;
   --wine-wash: rgba(244, 114, 182, 0.16);
   --elevated-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.55);
+  /* Re-resolve the accent against the dark tones; otherwise focus rings keep the
+     light-band teal, which is too faint on the void. */
+  --accent: var(--verdigris);
+  --accent-wash: var(--verdigris-wash);
 
   background: var(--paper);
   color: var(--ink);
@@ -541,5 +545,5 @@ main,
 }
 @media (pointer: coarse) {
   .lab-range { height: 38px; }
-  .lab-tab { min-height: 40px; }
+  .lab-tab { min-height: 44px; }
 }

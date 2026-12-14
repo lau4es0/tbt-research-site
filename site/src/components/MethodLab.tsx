@@ -915,7 +915,7 @@ export default function MethodLab({ art }: Props) {
         }}
       />
 
-      <label className="lab-slider-row mono">
+      <label className="lab-slider-row">
         <span className="kicker">
           {art === 'cytometry' && 'Dose response'}
           {art === 'blot' && 'Loading variance'}

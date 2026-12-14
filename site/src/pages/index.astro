@@ -9,6 +9,7 @@ import Findings from '../components/sections/Findings.astro';
 import Funding from '../components/sections/Funding.astro';
 import Leader from '../components/sections/Leader.astro';
 import People from '../components/sections/People.astro';
+import Join from '../components/sections/Join.astro';
 import Work from '../components/sections/Work.astro';
 import News from '../components/sections/News.astro';
 import Footer from '../components/sections/Footer.astro';
@@ -24,10 +25,11 @@ import CommandPalette from '../components/CommandPalette';
     <Platform />
     <ModelStrip />
     <Findings />
-    <Funding />
     <Leader />
     <People />
+    <Join />
     <Work />
+    <Funding />
     <News />
   </main>
   <Footer />
@@ -36,7 +38,6 @@ import CommandPalette from '../components/CommandPalette';
   <CommandPalette client:idle />
 
   <script>
-    import Lenis from 'lenis';
     import { openInspector } from '../lib/events';
 
     // Single delegated Mol* trigger across Hero, Platform, ModelStrip, and Findings.
@@ -47,12 +48,6 @@ import CommandPalette from '../components/CommandPalette';
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Smooth scrolling, off for anyone who asks for reduced motion.
-    if (!reducedMotion) {
-      const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true, autoRaf: true });
-      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
-    }
-
     // Continuous narrative scale spine & dynamic scroll-progress accent.
     const root = document.documentElement;
     const progress = document.querySelector<HTMLElement>('.scroll-progress')!;
@@ -60,17 +55,23 @@ import CommandPalette from '../components/CommandPalette';
     const navScale = document.getElementById('navScale');
     const navScaleTxt = navScale?.querySelector<HTMLElement>('.nav-scale-txt');
 
+    // One stop per section, in page order, so the label is never stale.
     const scaleStops = [
-      { id: 'top', axis: 'copper', label: '1.57 Å · Atomic' },
-      { id: 'about', axis: 'copper', label: '05 Axes' },
-      { id: 'chapter-target', axis: 'copper', label: '1.57 Å · PPI' },
+      { id: 'top', axis: 'copper', label: '1.57 Å · KEAP1–NRF2' },
+      { id: 'about', axis: 'copper', label: 'Research areas' },
+      { id: 'chapter-target', axis: 'copper', label: '1.57 Å · Protein contact' },
       { id: 'chapter-design', axis: 'cobalt', label: '10 Å · Docking' },
       { id: 'chapter-mechanism', axis: 'ochre', label: '10 µm · Pathways' },
       { id: 'chapter-validation', axis: 'wine', label: '400 µm · Spheroid' },
-      { id: 'models', axis: 'verdigris', label: '10 µm–15 mm' },
-      { id: 'findings', axis: 'copper', label: '7 Findings' },
-      { id: 'funding', axis: 'verdigris', label: 'Programmes' },
+      { id: 'models', axis: 'verdigris', label: '10 µm–15 mm · Models' },
+      { id: 'findings', axis: 'copper', label: 'Findings' },
+      { id: 'leader', axis: 'verdigris', label: 'Research leader' },
+      { id: 'people', axis: 'verdigris', label: 'Team' },
+      { id: 'join', axis: 'copper', label: 'Join us' },
       { id: 'work', axis: 'copper', label: 'Publications' },
+      { id: 'funding', axis: 'verdigris', label: 'Funding' },
+      { id: 'news', axis: 'verdigris', label: 'News' },
+      { id: 'contact', axis: 'copper', label: 'Contact' },
     ] as const;
 
     let lastOut = -1;
@@ -110,35 +111,6 @@ import CommandPalette from '../components/CommandPalette';
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Smooth count-up animation for whole-number lab metrics (respecting reduced motion).
-    if (!reducedMotion && 'IntersectionObserver' in window) {
-      const counters = [...document.querySelectorAll<HTMLElement>('.about-metrics [data-count]')];
-      if (counters.length) {
-        const countIo = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              const el = entry.target as HTMLElement;
-              const goal = Number(el.dataset.count || '0');
-              countIo.unobserve(el);
-              if (!goal) continue;
-              const start = performance.now();
-              const dur = 640;
-              const step = (now: number) => {
-                const p = Math.min((now - start) / dur, 1);
-                const eased = 1 - Math.pow(1 - p, 3);
-                el.textContent = String(Math.round(eased * goal)).padStart(2, '0');
-                if (p < 1) requestAnimationFrame(step);
-              };
-              requestAnimationFrame(step);
-            }
-          },
-          { threshold: 0.35 },
-        );
-        counters.forEach((c) => countIo.observe(c));
-      }
-    }
-
     // Scroll reveals for the server-rendered parts of the page. Nothing stays hidden
     // on hash jumps or fast scrolls, and nothing moves for reduced motion.
     if (!reducedMotion && 'IntersectionObserver' in window) {
@@ -146,9 +118,8 @@ import CommandPalette from '../components/CommandPalette';
 
       const groups: [string, string?][] = [
         ['.section .h2'],
-        ['.section-head > .kicker, .section-head > div > .kicker, .about-head > .kicker'],
         ['.section-head > .lead, .models-summary, .findings-sub'],
-        ['.about-metrics > li'],
+        ['.about-facts > .about-fact'],
         ['.areas > .area'],
         ['.model-studio'],
         ['.finding'],
@@ -161,6 +132,7 @@ import CommandPalette from '../components/CommandPalette';
         ['.journal-grid li'],
         ['.features > .feature'],
         ['.news-list > .news-item'],
+        ['.join-grid > .join-route'],
         ['.footer-grid > *'],
       ];
       for (const [sel, kind] of groups) {

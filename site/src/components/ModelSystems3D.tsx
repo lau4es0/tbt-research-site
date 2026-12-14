@@ -568,13 +568,13 @@ export default function ModelSystems3D() {
           onPointerCancel={onUp}
         >
           <div className="model-hud-top">
-            <span className="model-pill mono">
+            <span className="model-pill">
               <i className="swatch" style={{ background: meta.primaryHex }} />
               <span>{current.index}</span>
               <span>·</span>
               <span>{current.scale}</span>
             </span>
-            <span className="model-hud-hint mono">{isTurkish() ? 'Etkileşimli 3B · Sürükle' : 'Interactive 3D · Drag to orbit'}</span>
+            <span className="model-hud-hint">{isTurkish() ? 'Etkileşimli 3B · Sürükle' : 'Interactive 3D · Drag to orbit'}</span>
           </div>
 
           {mounted && (
@@ -591,7 +591,7 @@ export default function ModelSystems3D() {
           )}
 
           <div className="model-hud-bottom">
-            <label className="lab-slider-row mono model-scale-rail">
+            <label className="lab-slider-row model-scale-rail">
               <span className="kicker">Scale</span>
               <input
                 type="range"
@@ -654,7 +654,7 @@ export default function ModelSystems3D() {
               ))}
             </ul>
 
-            <div className="model-detail-links mono">
+            <div className="model-detail-links">
               {current.grantId && (
                 <a className="model-link-pill" href={`#grant-${current.grantId}`}>
                   {current.grantLabel}
@@ -677,7 +677,7 @@ export default function ModelSystems3D() {
               )}
               {current.pdb && (
                 <button type="button" className="model-inspect-btn" onClick={() => openInspector(current.pdb!)}>
-                  <span>Inspect in Mol*</span> <span className="num">{current.pdb}</span> ↗
+                  <span>View in 3D</span> <span className="num mono">{current.pdb}</span>
                 </button>
               )}
             </div>

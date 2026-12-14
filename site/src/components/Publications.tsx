@@ -32,15 +32,36 @@ export function CopyBibtex({ pubKey, className = 'btn btn-sm' }: { pubKey: strin
   );
 }
 
+const fold = (s: string) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/İ/g, 'i').toLowerCase();
+
+const hayFor = new Map(
+  publications.map((p) => [
+    p.key,
+    fold([p.title, p.journal, p.doi, p.year, p.targets.join(' '), p.authors.map((a) => a.family).join(' ')].join(' ')),
+  ]),
+);
+
 export default function Publications() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [theme, setTheme] = useState<'all' | Theme>('all');
+  const [query, setQuery] = useState('');
+  const [bulk, setBulk] = useState<'idle' | 'done' | 'fail'>('idle');
   const [quartile, setQuartile] = useState<'all' | Quartile>('all');
   const [hydrated, setHydrated] = useState(false);
   const reduced = useReducedMotion();
 
-  const themeMatches = publications.filter((p) => theme === 'all' || p.themes.includes(theme));
+  const terms = fold(query).split(/\s+/).filter(Boolean);
+  const textMatches = publications.filter((p) => terms.every((t) => hayFor.get(p.key)!.includes(t)));
+  const themeMatches = textMatches.filter((p) => theme === 'all' || p.themes.includes(theme));
   const shown = themeMatches.filter((p) => quartile === 'all' || p.quartile === quartile);
+  const filtered = theme !== 'all' || quartile !== 'all' || terms.length > 0;
+  const reset = () => {
+    setTheme('all');
+    setQuartile('all');
+    setQuery('');
+    announce(`${publications.length} papers shown`);
+  };
 
   const countForQuartile = (q: 'all' | Quartile) =>
     q === 'all' ? themeMatches.length : themeMatches.filter((p) => p.quartile === q).length;
@@ -55,7 +76,7 @@ export default function Publications() {
         (window as unknown as { __tbtTranslate?: (n: HTMLElement) => void }).__tbtTranslate?.(rootRef.current!);
       });
     }
-  }, [theme, quartile]);
+  }, [theme, quartile, query, bulk]);
 
   return (
     <div
@@ -76,7 +97,7 @@ export default function Publications() {
                 aria-pressed={theme === f.id}
                 onClick={() => {
                   setTheme(f.id);
-                  const n = publications.filter(
+                  const n = textMatches.filter(
                     (p) => (f.id === 'all' || p.themes.includes(f.id)) && (quartile === 'all' || p.quartile === quartile),
                   ).length;
                   announce(`${n} ${n === 1 ? 'paper' : 'papers'} shown`);
@@ -114,13 +135,43 @@ export default function Publications() {
           )}
         </div>
 
-        <p className="kicker num pubs-counter" aria-hidden="true">
-          {String(shown.length).padStart(2, '0')} / {String(publications.length).padStart(2, '0')}
-        </p>
+        <div className="pubs-tools">
+          <label className="pubs-search">
+            <span className="visually-hidden">Search the papers</span>
+            <input
+              type="search"
+              value={query}
+              placeholder="Search title, author, journal or DOI"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            className="btn btn-sm"
+            disabled={shown.length === 0}
+            onClick={async () => {
+              const ok = await copyText(shown.map((p) => bibtexFor(p)).join('\n\n'));
+              setBulk(ok ? 'done' : 'fail');
+              announce(ok ? 'BibTeX copied to the clipboard' : 'Copying failed');
+              window.setTimeout(() => setBulk('idle'), 1800);
+            }}
+          >
+            {bulk === 'done' ? 'BibTeX copied' : bulk === 'fail' ? 'Copy failed' : filtered ? 'Copy shown as BibTeX' : 'Copy all as BibTeX'}
+          </button>
+        </div>
       </div>
 
+      <p className="pubs-counter num" aria-hidden="true">
+        {`${shown.length} of ${publications.length} papers`}
+      </p>
+
       {shown.length === 0 ? (
-        <p className="pub-empty">No papers match this quartile and theme filter.</p>
+        <div className="pub-empty">
+          <p>No paper matches this search and theme.</p>
+          <button type="button" className="btn btn-sm" onClick={reset}>
+            Show all papers
+          </button>
+        </div>
       ) : (
         <ol className="pub-list">
           <AnimatePresence initial={false} mode="popLayout">
@@ -140,7 +191,7 @@ export default function Publications() {
                   className="pub"
                 >
                   <div className="pub-meta-col">
-                    <span className="pub-year mono num">{p.year}</span>
+                    <span className="pub-year num">{p.year}</span>
                     {SHOW_QUARTILES && (
                     <span
                       className={`pub-q pub-q--${p.quartile.toLowerCase()} mono`}
@@ -176,14 +227,16 @@ export default function Publications() {
 
       {SHOW_QUARTILES && <p className="pub-jcr-note mono">Journal quartiles reflect Clarivate Web of Science JCR (2025).</p>}
 
-      <div className="journals">
-        <p className="kicker">Journals we have published in</p>
+      <details className="journals">
+        <summary>
+          Journals we have published in <span className="num">({journals.length})</span>
+        </summary>
         <ul className="journal-grid">
           {journals.map((j) => (
             <li key={j}>{j}</li>
           ))}
         </ul>
-      </div>
+      </details>
     </div>
   );
 }

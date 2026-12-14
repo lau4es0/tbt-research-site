@@ -19,24 +19,10 @@ const VIEW_PROGRESS: Record<Exclude<View3D, 'auto'>, number> = {
   isolate: 0.92,
 };
 
-const VIEW_LABELS: Record<View3D, string> = {
-  auto: 'Scroll',
-  overview: 'Overview',
-  slice: 'Cross-section',
-  isolate: 'Isolate NRF2',
-};
-
-const STAGE_TABS = [
-  { short: '01 3WN7', id: 'target' },
-  { short: '02 In silico', id: 'design' },
-  { short: '03 Mechanism', id: 'mechanism' },
-  { short: '04 3D Spheroid', id: 'validation' },
-] as const;
-
 const CAPTION_META = [
   'PDB 3WN7 · KEAP1–NRF2',
   'In silico · PDB 4UND',
-  'Pathways · 3 axes',
+  'Pathways in the cell',
   '3D Spheroid · PDB 1PIN',
 ] as const;
 
@@ -302,19 +288,20 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb' }: Props
         <div className="platform-copy">
           {chapters.map((c, i) => (
             <article id={`chapter-${c.id}`} key={c.id} aria-current={stage === i ? 'step' : undefined}>
-              <span className="mono chapter-index">{String(i + 1).padStart(2, '0')}</span>
+              <span className="chapter-index num">Step {i + 1} of 4</span>
               <h2>{c.title}</h2>
+              <p className="chapter-tech">{c.tech}</p>
               <p>{c.body}</p>
               <div className="chapter-links">
                 <a href={`#grant-${c.grant.id}`}>{c.grant.programme}</a>
                 {c.method && <a href={`/methods/#method-${c.method.id}`}>{c.method.name}</a>}
                 {c.paper && (
                   <a href={`https://doi.org/${c.paper.doi}`} target="_blank" rel="noopener" title={c.paper.doi}>
-                    DOI · {c.paper.year} ↗
+                    Paper, {c.paper.year}
                   </a>
                 )}
                 <button type="button" onClick={() => openInspector(c.structure.id)}>
-                  <span>Inspect in Mol*</span> {c.structure.id} ↗
+                  <span>View in 3D</span> <span className="mono">{c.structure.id}</span>
                 </button>
               </div>
             </article>
@@ -328,25 +315,6 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb' }: Props
           data-loop={loop}
           data-ready={ready}
         >
-          {/* Top Stage Switcher Bar */}
-          <nav className="platform-switcher mono" aria-label="Platform visual stage">
-            {STAGE_TABS.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                className="platform-stage-tab"
-                data-tab-idx={i}
-                aria-current={stage === i ? 'step' : undefined}
-                onClick={() => {
-                  setStage(i);
-                  scrollToHash(`#chapter-${t.id}`);
-                }}
-              >
-                {t.short}
-              </button>
-            ))}
-          </nav>
-
           {/* Stage Content Region */}
           <div className="platform-stage-body">
             {/* Stage 01: Real PDB 3WN7 KEAP1-NRF2 WebGL Dissection */}
@@ -408,58 +376,15 @@ export default function PlatformScrolly({ modelUrl = '/models/hero.glb' }: Props
                 )}
               </div>
 
-              <div className="platform-gl-controls">
-                <div className="platform-gl-bar mono" role="group" aria-label="3WN7 dissection mode">
-                  {(['auto', 'overview', 'slice', 'isolate'] as View3D[]).map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      className="pstage-btn"
-                      aria-pressed={view3d === m}
-                      onClick={() => {
-                        setView3d(m);
-                        setManualPlane(null);
-                      }}
-                    >
-                      {VIEW_LABELS[m]}
-                    </button>
-                  ))}
-                </div>
-                <label className="lab-slider-row platform-z-scrubber mono">
-                  <span className="kicker">Z-plane</span>
-                  <input
-                    type="range"
-                    className="lab-range"
-                    aria-label="KEAP1 dissection plane Z"
-                    min="-0.24"
-                    max="1.35"
-                    step="0.01"
-                    value={manualPlane !== null ? manualPlane : sliderZ}
-                    onChange={(e) => {
-                      const val = parseFloat(e.target.value);
-                      setView3d('slice');
-                      setManualPlane(val);
-                      setSliderZ(val);
-                    }}
-                  />
-                  <span className="lab-val num">{(manualPlane !== null ? manualPlane : sliderZ).toFixed(2)}</span>
-                </label>
-              </div>
             </div>
 
             {/* Stages 02–04: Dark Microscopy 60fps Canvas & 3D WebGL Volumetric Labs */}
             {!showWebGL && <PlatformStages stage={stage} active={active} reduced={reduced} progressRef={chapterProgressRef} />}
           </div>
 
-          <div className="platform-caption mono">
-            <span className="platform-step-num">{String(stage + 1).padStart(2, '0')} / 04</span>
+          <div className="platform-caption">
+            <span className="platform-step-num num">{stage + 1} / 4</span>
             <span>{CAPTION_META[stage]}</span>
-            {stage === 0 && (view3d === 'slice' || view3d === 'auto') && ready && (
-              <span className="clip-coordinate" ref={coordinate}>
-                {' '}
-                · Z ={' '}
-              </span>
-            )}
             <span className="platform-rule">
               <span ref={rule} />
             </span>

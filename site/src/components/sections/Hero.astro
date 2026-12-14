@@ -24,17 +24,16 @@ const shortNames: Record<string, string> = {
   </div>
 
   <div class="wrap hero-copy">
-    <p class="kicker hero-kicker">{site.department}, {site.university}</p>
     <h1 id="hero-title" class="hero-title">{site.heroTitle}</h1>
     <p class="hero-lead">{site.lead}</p>
     <div class="hero-actions">
-      <a class="btn btn-solid" href="#platform" data-scroll>See how we work</a>
-      <button type="button" class="btn" data-inspect="3WN7">Inspect 3D (Mol*)</button>
+      <a class="btn btn-solid" href="#join" data-scroll>Work with us</a>
+      <a class="btn" href="#work" data-scroll>Read the publications</a>
     </div>
 
-    <div class="hero-targets" aria-label="4 crystallographic targets">
-      <span class="kicker">4 crystallographic targets</span>
-      <div class="hero-target-row mono">
+    <div class="hero-targets" role="group" aria-labelledby="heroTargetsLabel">
+      <p class="hero-targets-label" id="heroTargetsLabel">Open one of our four protein structures in 3D</p>
+      <div class="hero-target-row">
         {structures.map((s, idx) => (
           <button
             type="button"
@@ -45,13 +44,13 @@ const shortNames: Record<string, string> = {
             data-role={s.why}
           >
             <span class="hero-swatch" aria-hidden="true" />
-            <span class="num">{s.id}</span>
+            <span class="num mono">{s.id}</span>
             <span class="hero-target-name">{shortNames[s.id] ?? s.id}</span>
           </button>
         ))}
       </div>
-      <p class="hero-target-brief mono" id="heroTargetBrief" aria-live="polite">
-        <span class="num" data-brief-res>{structures[0].resolution}</span>
+      <p class="hero-target-brief" id="heroTargetBrief" aria-live="polite">
+        <span class="num mono" data-brief-res>{structures[0].resolution}</span>
         {' · '}
         <span data-brief-role>{structures[0].why}</span>
       </p>
@@ -62,12 +61,12 @@ const shortNames: Record<string, string> = {
     <p class="hero-caption">
       <span class="mono">PDB 3WN7</span>
       <span class="mono">1.57 Å</span>
-      <span>Featured KEAP1–NRF2 complex (1 of 4 structural targets). Drag to turn.</span>
+      <span>KEAP1–NRF2 complex, the lab's lead target. Drag to turn.</span>
     </p>
     <div class="hero-caption hero-caption-right">
-      <span class="mono">{site.motto}</span>
-      <a class="hero-descent mono" href="#platform" data-scroll>
-        <span>1.57 Å → 15 mm ↓</span>
+      <span class="hero-affil">{site.department}, {site.university}</span>
+      <a class="hero-descent" href="#platform" data-scroll>
+        <span>From 1.57 Å to 15 mm</span>
         <span class="hero-descent-line" aria-hidden="true"></span>
       </a>
     </div>

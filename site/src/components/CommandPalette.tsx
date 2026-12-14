@@ -4,7 +4,7 @@ import { publications } from '../data/publications';
 import { grants } from '../data/grants';
 import { members, formerMembers } from '../data/people';
 import { structures } from '../data/structures';
-import { nav } from '../data/site';
+import { mailto, nav, site } from '../data/site';
 import { TR } from '../i18n/dict';
 import { bibtexFor, copyText } from '../lib/bibtex';
 import { PALETTE_EVENT, announce, openInspector, scrollToHash } from '../lib/events';
@@ -43,6 +43,19 @@ function buildIndex(close: () => void): Item[] {
   nav.forEach((n) =>
     items.push({ id: `s-${n.href}`, kind: 'Section', title: n.label, meta: 'Jump to section', hay: n.label, hint: 'Go', run: go(n.href) }),
   );
+
+  items.push({
+    id: 'email-pi',
+    kind: 'Section',
+    title: 'Email the PI',
+    meta: site.email,
+    hay: 'email mail contact apply join collaborate student phd msc e-posta iletisim basvuru',
+    hint: 'Write',
+    run: () => {
+      close();
+      window.location.href = mailto('TBT Research Group');
+    },
+  });
 
   publications.forEach((p) =>
     items.push({
@@ -294,9 +307,9 @@ export default function CommandPalette() {
                         >
                           <span className="palette-text">
                             <span className="palette-title">{item.title}</span>
-                            <span className="palette-meta mono">{item.meta}</span>
+                            <span className="palette-meta">{item.meta}</span>
                           </span>
-                          <span className="palette-hint mono">
+                          <span className="palette-hint">
                             {flash === item.id ? 'Copied' : selected ? `↵ ${item.hint}` : ''}
                           </span>
                         </li>
@@ -306,7 +319,7 @@ export default function CommandPalette() {
                 </li>
               ))}
             </ul>
-            <p className="palette-foot mono">
+            <p className="palette-foot">
               <span>↑↓ move</span>
               <span>↵ select</span>
               <span>{typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl'}↵ open DOI</span>

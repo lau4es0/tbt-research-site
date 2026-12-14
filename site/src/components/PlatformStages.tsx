@@ -469,7 +469,7 @@ function DockingStage({ progressRef }: { progressRef: RefObject<number> }) {
             <button
               key={id}
               type="button"
-              className="pstage-btn mono"
+              className="pstage-btn"
               aria-pressed={pose === id}
               onClick={() => applyPreset(id)}
             >
@@ -510,7 +510,7 @@ function DockingStage({ progressRef }: { progressRef: RefObject<number> }) {
         />
       </div>
 
-      <label className="lab-slider-row mono">
+      <label className="lab-slider-row">
         <span className="kicker">Ligand angle</span>
         <input
           type="range"
@@ -529,7 +529,7 @@ function DockingStage({ progressRef }: { progressRef: RefObject<number> }) {
         <span className="lab-val num">{angle > 0 ? `+${angle}°` : `${angle}°`}</span>
       </label>
 
-      <div className="pstage-legend mono">
+      <div className="pstage-legend">
         <span>
           <i className="swatch" style={{ background: 'var(--cobalt)' }} />
           <span>Protein pocket</span>
@@ -543,7 +543,7 @@ function DockingStage({ progressRef }: { progressRef: RefObject<number> }) {
 
       <div className="pstage-funnel" aria-label="Rational screening funnel">
         <canvas ref={funnelCanvas} className="lab-canvas pstage-canvas-funnel" aria-hidden="true" />
-        <ol className="pstage-funnel-labels mono" role="list">
+        <ol className="pstage-funnel-labels" role="list">
           <li>
             <span className="num">01</span>
             <span>Compound library</span>
@@ -563,10 +563,10 @@ function DockingStage({ progressRef }: { progressRef: RefObject<number> }) {
         </ol>
       </div>
 
-      <div className="pstage-foot mono">
+      <div className="pstage-foot">
         <span>Drag ligand or scrub angle · Live simulation</span>
         <button type="button" className="text-link" onClick={() => openInspector('4UND')}>
-          <span>Inspect in Mol*</span> <span className="num">4UND</span> ↗
+          <span>View in 3D</span> <span className="num mono">4UND</span>
         </button>
       </div>
     </div>
@@ -1046,7 +1046,7 @@ function MechanismStage({ progressRef }: { progressRef: RefObject<number> }) {
               key={id}
               type="button"
               role="tab"
-              className="pstage-btn mono"
+              className="pstage-btn"
               aria-selected={tab === id}
               aria-pressed={tab === id}
               onClick={() => switchTab(id)}
@@ -1059,7 +1059,7 @@ function MechanismStage({ progressRef }: { progressRef: RefObject<number> }) {
         {tab === 'nlrp3' && (
           <button
             type="button"
-            className="pstage-toggle mono"
+            className="pstage-toggle"
             aria-pressed={moxMode}
             onClick={() => {
               setMoxMode((v) => !v);
@@ -1080,7 +1080,7 @@ function MechanismStage({ progressRef }: { progressRef: RefObject<number> }) {
         />
       </div>
 
-      <label className="lab-slider-row mono">
+      <label className="lab-slider-row">
         <span className="kicker">{sliderCfg.label}</span>
         <input
           type="range"
@@ -1097,10 +1097,10 @@ function MechanismStage({ progressRef }: { progressRef: RefObject<number> }) {
         <span className="lab-val num">{sliderCfg.unit}</span>
       </label>
 
-      <div className="pstage-foot mono">
+      <div className="pstage-foot">
         <span>Illustrative mechanistic schematic</span>
         <button type="button" className="text-link" onClick={() => openInspector(meta.pdb)}>
-          <span>Inspect in Mol*</span> <span className="num">{meta.pdb}</span> ↗
+          <span>View in 3D</span> <span className="num mono">{meta.pdb}</span>
         </button>
       </div>
     </div>

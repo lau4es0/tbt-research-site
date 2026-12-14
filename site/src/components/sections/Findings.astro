@@ -23,10 +23,9 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
 <section class="section findings band-light" id="findings" aria-labelledby="findings-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Key findings</p>
       <h2 id="findings-title" class="h2">What the work has shown so far</h2>
       <p class="findings-sub">
-        Select a step to trace each published mechanism. All figures and measurements come directly from the peer-reviewed studies.
+        Each plate pairs a schematic with the paper behind it. The numbers printed on a plate are the published values; the diagrams only illustrate the mechanism.
       </p>
     </div>
 
@@ -34,7 +33,7 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
       {
         findings.map((f, idx) => {
           const pdb = pdbFor[f.id];
-          const figNum = String(idx + 1).padStart(2, '0');
+          const figNum = String(idx + 1);
           const endFrame = findingSteps[f.id].length - 1;
           return (
             <li
@@ -43,14 +42,14 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
               data-axis={axisFor[f.id]}
               data-frame={endFrame}
             >
-              <div class="finding-masthead mono">
-                <span class="finding-fig num">FIG. {figNum}</span>
+              <div class="finding-masthead">
+                <span class="finding-fig num mono">FIG. {figNum}</span>
                 <span class="finding-journal">
                   {f.journal}, {f.year}
                 </span>
                 {pdb && (
                   <button type="button" class="finding-inspect" data-inspect={pdb}>
-                    <span>Inspect in Mol*</span> <span class="num">{pdb}</span> ↗
+                    <span>View in 3D</span> <span class="num mono">{pdb}</span>
                   </button>
                 )}
               </div>
@@ -94,6 +93,8 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
 
 <style>
   :global(.fi-wrap) {
+    /* Controls stay neutral; the plate's colour lives in its dot and diagram. */
+    --accent: var(--ink);
     display: grid;
     gap: 8px;
     width: 100%;
@@ -123,6 +124,27 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
     flex: 1 1 200px;
   }
 
+  :global(.fi-controls .lab-slider-name) {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  :global(.fi-controls .lab-val) {
+    min-width: 9ch;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  :global(.fi-note) {
+    margin: 0;
+    font-size: var(--t-xs);
+    line-height: 1.4;
+    color: var(--ink-muted);
+  }
+
   .findings-sub {
     max-width: 54ch;
     margin-top: 8px;
@@ -148,7 +170,6 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
     padding: clamp(22px, 2.4vw, 32px);
     border-radius: var(--radius-lg);
     border: 1px solid var(--rule);
-    border-top: 3px solid var(--accent, var(--verdigris));
     background: var(--vellum);
     box-shadow: var(--elevated-shadow);
     min-width: 0;
@@ -161,7 +182,6 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
   .finding:hover,
   .finding:target {
     border-color: var(--rule-strong);
-    border-top-color: var(--accent, var(--copper));
   }
 
   .finding-lead {
@@ -177,19 +197,33 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
     color: var(--ink-muted);
   }
 
+  /* The plate's research axis shows once, as a dot by the figure number. */
   .finding-fig {
     display: inline-flex;
     align-items: center;
-    padding: 2px 9px;
-    border-radius: var(--radius-pill);
-    background: var(--accent-wash, var(--verdigris-wash));
-    color: var(--accent, var(--copper));
+    gap: 7px;
+    color: var(--ink);
     font-weight: 600;
+  }
+
+  .finding-fig::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent, var(--copper));
+  }
+
+  .finding-journal {
+    font-family: var(--font-sans);
   }
 
   .finding-inspect {
     margin-left: auto;
-    color: var(--accent, var(--copper));
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--rule-strong);
     background: none;
     border: 0;
     padding: 4px 0;
@@ -240,7 +274,7 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.03em;
-    color: var(--accent, var(--copper));
+    color: var(--ink);
   }
 
   .finding-metric dd {
@@ -249,6 +283,7 @@ const pdbFor: Partial<Record<Finding['id'], string>> = {
     font-size: var(--t-xs);
     line-height: 1.4;
     color: var(--ink-muted);
+    text-wrap: pretty;
   }
 
   .finding-content {

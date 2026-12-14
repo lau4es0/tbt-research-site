@@ -29,7 +29,9 @@ async function loadMolstar() {
 }
 type Molstar = Awaited<ReturnType<typeof loadMolstar>>;
 
-const PALETTE = [0x2a4b7c, 0x9a4a2e, 0x1d6b66, 0x8f5e10, 0x6e264d];
+// First chain slate (the porcelain KEAP1 of the hero), second chain copper (NRF2),
+// so a structure keeps its colours between the hero and the inspector.
+const PALETTE = [0x6b7a90, 0xec6a37, 0x1d6b66, 0x8f5e10, 0x6e264d];
 
 export default function MolstarDrawer() {
   const [open, setOpen] = useState(false);

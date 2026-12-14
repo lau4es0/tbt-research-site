@@ -92,7 +92,7 @@ export default function FundingLedger() {
                 )}
               </span>
               <span className="ledger-targets">
-                {g.targets.length ? g.targets.map((t) => <span key={t} className="tag mono">{t}</span>) : <span className="muted">—</span>}
+                {g.targets.length ? g.targets.map((t) => <span key={t} className="tag">{t}</span>) : <span className="muted">—</span>}
               </span>
               <span className={g.status === 'Active' ? 'ledger-status is-active' : 'ledger-status'}>{g.status ?? 'Funded'}</span>
             </motion.li>

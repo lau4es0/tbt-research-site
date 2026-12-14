@@ -1,14 +1,14 @@
 ---
-import { site } from '../../data/site';
+import { mailto, site } from '../../data/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer band-dark" id="contact" aria-labelledby="contact-title">
   <div class="wrap grid-12 footer-grid">
     <div class="footer-lead">
-      <p class="kicker">Contact</p>
       <h2 id="contact-title" class="h2">Write to us</h2>
-      <a class="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="footer-intro">Applications, collaborations and press questions all reach the PI, Prof. Tümer, at one address.</p>
+      <a class="footer-mail" href={mailto('TBT Research Group')}>{site.email}</a>
     </div>
 
     <address class="footer-col">
@@ -41,8 +41,8 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="wrap footer-base">
-    <p class="mono">{site.motto}</p>
-    <p class="mono">© {year} {site.name}, {site.universityShort}</p>
-    <a class="mono text-link" href="#top" data-scroll>Back to top</a>
+    <p class="footer-motto">{site.motto}</p>
+    <p>© {year} {site.name}, {site.universityShort}</p>
+    <a class="text-link" href="#top" data-scroll>Back to top</a>
   </div>
 </footer>

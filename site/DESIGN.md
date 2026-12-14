@@ -95,6 +95,14 @@ Kurallar:
 - Şemalardaki sayılar yalnızca yayımlanmış değerlerden (`src/data/findings.ts`)
   gelir. Gösterim amaçlı simülasyonlar bunu ekranda açıkça söyler.
 
+### Aralık 2026 eleştirisinden kalan kurallar
+
+- Bölüm başlıklarının üstüne küçük etiket (kicker / eyebrow) konmaz.
+- Yuvarlak köşeli kartın bir kenarına renkli şerit çekilmez. Eksenin rengi küçük bir nokta olarak görünür; etiket metni mürekkep rengindedir.
+- KPI kutusu, başında sıfır olan sayı ("04") ve sayaç animasyonu kullanılmaz.
+- Bulgular levhalarındaki kaydırıcı yalnızca okuma adımlarında durur; levhada yalnızca yayımlanmış değer yazar ve şema "Şema" diye etiketlenir.
+- İletişim menüde, mobil menüde ve komut paletinde ("Yürütücüye e-posta gönderin") bulunur. `#join` bölümü öğrenci, iş birlikçi ve basın için konu satırı dolu birer `mailto` verir.
+
 ## 7. Dar ekran
 
 Telefonda (≤959px) uyulacaklar. Bunlar v6'da bulunup düzeltilen hatalardan

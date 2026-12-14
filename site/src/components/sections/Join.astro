@@ -1,0 +1,46 @@
+---
+import { mailto } from '../../data/site';
+
+// Guidance only: what to send and where. No positions or quotas are promised.
+const routes = [
+  {
+    id: 'students',
+    title: 'Students',
+    text: 'Interested in an undergraduate project, an MSc or a PhD? Write with your CV, your transcript and a few lines on which line of our work draws you.',
+    cta: 'Write about a student project',
+    subject: 'Student enquiry: TBT Research Group',
+  },
+  {
+    id: 'collaborators',
+    title: 'Collaborators',
+    text: 'We work with structural, biophysical, cell and in vivo partners, and take part in COST Action CA20121 (BenBedPhar). Tell us the question and the model you have in mind.',
+    cta: 'Propose a collaboration',
+    subject: 'Collaboration: TBT Research Group',
+  },
+  {
+    id: 'press',
+    title: 'Press and public',
+    text: 'For interviews, talks or questions about the research, write with your deadline and what you would like to cover.',
+    cta: 'Send a question',
+    subject: 'Press or public question: TBT Research Group',
+  },
+] as const;
+---
+
+<section class="section join band-light" id="join" aria-labelledby="join-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="join-title" class="h2">Join or work with us</h2>
+      <p class="lead">Every route reaches Prof. Tümer by email. Pick the one that fits and the subject line is filled in for you.</p>
+    </div>
+    <ul class="join-grid" role="list">
+      {routes.map((r) => (
+        <li class="join-route" id={`join-${r.id}`}>
+          <h3 class="join-title">{r.title}</h3>
+          <p class="join-text">{r.text}</p>
+          <a class="btn join-cta" href={mailto(r.subject)}>{r.cta}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

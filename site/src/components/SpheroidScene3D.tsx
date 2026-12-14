@@ -429,7 +429,7 @@ export default function SpheroidScene3D({ active, reduced, progressRef }: Props)
         <div className="pstage-seg" role="group" aria-label="Spheroid treatment condition">
           <button
             type="button"
-            className="pstage-btn mono"
+            className="pstage-btn"
             aria-pressed={treatPct < 35}
             onClick={() => {
               setInteracted(true);
@@ -440,7 +440,7 @@ export default function SpheroidScene3D({ active, reduced, progressRef }: Props)
           </button>
           <button
             type="button"
-            className="pstage-btn mono"
+            className="pstage-btn"
             aria-pressed={treatPct >= 35}
             onClick={() => {
               setInteracted(true);
@@ -471,10 +471,10 @@ export default function SpheroidScene3D({ active, reduced, progressRef }: Props)
             >
               <VolumetricSpheroid doseRef={doseRef} dragRef={dragRef} reduced={reduced} />
             </Canvas>
-            <span className="spheroid-3d-hint mono">Drag to orbit · 3D WebGL</span>
+            <span className="spheroid-3d-hint">Drag to orbit · 3D WebGL</span>
           </div>
 
-          <ul className="spheroid-zones mono" role="list">
+          <ul className="spheroid-zones" role="list">
             <li>
               <span className="num">01</span>
               <i className="swatch" style={{ background: 'var(--verdigris)' }} />
@@ -498,7 +498,7 @@ export default function SpheroidScene3D({ active, reduced, progressRef }: Props)
           </ul>
         </div>
 
-        <label className="lab-slider-row mono">
+        <label className="lab-slider-row">
           <span className="kicker">Infiltration</span>
           <input
             type="range"
@@ -516,12 +516,12 @@ export default function SpheroidScene3D({ active, reduced, progressRef }: Props)
         </label>
 
         <div className="spheroid-profile">
-          <div className="spheroid-profile-head mono">
+          <div className="spheroid-profile-head">
             <span>Radial profile</span>
             <span>0 µm → 200 µm</span>
           </div>
           <canvas ref={profileCanvas} className="lab-canvas pstage-canvas-profile" aria-label="Radial penetration profile" />
-          <div className="pstage-legend mono">
+          <div className="pstage-legend">
             <span>
               <i className="swatch" style={{ background: treatPct >= 35 ? 'var(--verdigris)' : 'var(--wine)' }} />
               <span>{treatPct >= 35 ? 'Deep shell infiltration' : 'Rim-restricted contact'}</span>
@@ -534,10 +534,10 @@ export default function SpheroidScene3D({ active, reduced, progressRef }: Props)
         </div>
       </div>
 
-      <div className="pstage-foot mono">
+      <div className="pstage-foot">
         <span>Drag spheroid in 3D · Live 45-agent infiltration simulation</span>
         <button type="button" className="text-link" onClick={() => openInspector('1PIN')}>
-          <span>Inspect in Mol*</span> <span className="num">1PIN</span> ↗
+          <span>View in 3D</span> <span className="num mono">1PIN</span>
         </button>
       </div>
     </div>
