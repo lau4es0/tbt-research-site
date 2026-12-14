@@ -1,216 +1,138 @@
-# TBT Research Group — tasarım çizgisi
+# TBT Research Group — tasarım çizgisi (Living Science, v6)
 
-Bu dosya, siteye 3B cilası ya da başka bir görsel katkı yapacak herkes (insan
-veya model) için yazıldı. Amacı tek şey: sayfanın çizgisini korumak. Aşağıdaki
-sayılar sitede şu an kullanılan gerçek değerler; tahmin değil.
+Bu dosya siteye görsel katkı yapacak herkes (insan veya model) için yazıldı.
+Sayılar `src/styles/global.css` içindeki gerçek token'lardır; tahmin değildir.
+Eski "arşiv kâğıdı / matbaa" çizgisi Aralık 2026'da bırakıldı: müze gibi ve
+kasıntı duruyordu.
 
-**Tek cümlede:** Bu sayfa matbaa kâğıdına basılmış bir bilim dergisi gibi
-durur; içine stüdyoda çekilmiş, lake cilalı, mat kâğıt zemin üzerinde duran
-gerçek moleküler nesneler yerleştirilmiştir. Ekran parlaklığı değil, boya ve
-ışık vardır.
+**Tek cümlede:** Koyu bir mikroskopi sahnesi ile ferah, aydınlık bir galeri
+bandının art arda geldiği çağdaş bir bilim sayfası. Görseller gerçek yapılardan
+ve yayımlanmış değerlerden gelir, süs için değildir.
 
----
-
-## 1. Asla yapılmayacaklar
-
-Bu liste pazarlık konusu değil. Aşağıdakilerden biri sayfaya girdiyse cila
-başarısız olmuş demektir.
-
-**3B tarafında:**
-- Siyah ya da koyu lacivert sahne zemini. Zemin daima kâğıt rengi (`#F5F3EE`).
-- Neon, parlayan kenarlar, güçlü `emissive`, lens flare, "god ray", ışık hüzmesi.
-- Bloom'un görünür olması. Bloom neredeyse kapalıdır (aşağıya bak).
-- Krom, ayna, metalik görünüm. `metalness` 0'dır (tek istisna aşağıda).
-- Cam/buzlu cam (glassmorphism), `transmission`, kalın `bevel`.
-- Ortamda uçuşan parçacıklar, yıldız tozu, bokeh, duman, hacimsel sis.
-- Mor–mavi degrade, siber/holografik palet, "neon biotech" estetiği.
-- Hızlı otomatik dönüş, sonsuz spin, serbest `OrbitControls`, zıplayan nesne.
-- Klişe görseller: sarmal DNA animasyonu, parlayan beyin, devre kartı doku.
-- Taban ızgarası (grid floor), yansıtan zemin, sonsuz düzlem.
-
-**Arayüz tarafında:**
-- Degrade yazı, degrade dolgu, yazıya gölge.
-- Her şeye `border-radius`, her kartın altına aynı `rgba(0,0,0,.1)` gölge.
-- İçeriği aynı yuvarlak kartlara bölmek (SaaS kart kiti).
-- Tracking'i açılmış BÜYÜK HARF etiketler her başlığın üstüne.
-- Sırası olmayan içeriğe `01 / 02 / 03` numaraları.
-- Buton ve bağlantı metnine eklenen `→`.
-- Orta nokta ile birleştirilmiş meta dizileri (`A · B · C`).
-- Başlıkta tek kelimeyi renklendirmek ya da italiğe almak.
-- Emoji, ikon seti, stok ikonografi.
+Yapay zekâ araçlarının kural dosyası kökteki `GEMINI.md`'dir; bu dosyayla
+çelişirse ikisi birlikte güncellenir.
 
 ---
 
-## 2. Renk
+## 1. İki yüzey
 
-Palet ekran renkleri değil, kurumuş pigmentlerdir. Hepsi `src/styles/global.css`
-içinde token olarak tanımlıdır; yeni bir renk uydurulmaz.
+Her bölüm ya `.band-dark` ya da `.band-light` sınıfını taşır. Token'lar bu
+sınıfın içinde yeniden tanımlanır; bileşenler her zaman `--paper`, `--ink`,
+`--copper` gibi aynı adları kullanır, bandın hangisi olduğunu bilmez.
 
-| Rol | Değer |
-|---|---|
-| Kâğıt (ana zemin) | `#F5F3EE` |
-| Vellum (açık yüzey) | `#FAF9F6` |
-| Stone (ikinci yüzey) | `#ECE9E1` |
-| Mürekkep (metin) | `#111110` |
-| Soluk mürekkep | `#575550` |
-| Bakır (vurgu, seçim, bağlantı) | `#9A4A2E` |
-| Çizgi | `rgba(17,17,16,0.09)` |
-| Güçlü çizgi | `rgba(17,17,16,0.32)` |
+| Rol | Koyu bant | Açık bant |
+|---|---|---|
+| Zemin (`--paper`) | `#0B0E14` | `#F8F9FA` |
+| Yüzey (`--vellum`) | `#121722` | `#FFFFFF` |
+| İkinci yüzey (`--stone`) | `#182030` | `#EEF1F5` |
+| Metin (`--ink`) | `#F3F5F8` | `#111418` |
+| Soluk metin (`--ink-muted`) | `#98A3B8` | `#525B6B` |
+| Çizgi (`--rule`) | `rgba(243,245,248,.12)` | `rgba(17,20,24,.09)` |
 
-Araştırma hatları için beş aksan, her birinin bir de soluk eşi var:
-`teal #1F6E6A` / `#E4EEEB`, `ochre #A8701C` / `#F3E8D4`,
-`plum #6B4C8A` / `#ECE6F1`, `sage #56743A` / `#E7EDE0`,
-`clay #A64B2C` / `#F3E3DB`.
+Koyu: Hero, Platform, Model sistemleri, `/methods/` cihaz çerçeveleri, Footer.
+Açık: About, Findings, Funding, Leader, People, Publications, News, Memories.
+
+## 2. Aksan renkleri
+
+Her aksanın açık ve koyu bant için ayrı tonu var; koyu banttaki ton daha açıktır
+ki kontrast tutsun.
+
+| Token | Açık | Koyu | Anlamı |
+|---|---|---|---|
+| `--verdigris` | `#0F766E` | `#2DD4BF` | Antioksidan / NRF2 ekseni, doğal ürünler, endotel |
+| `--copper` | `#C2410C` | `#FB923C` | Öncü molekül, kovalent bozma, NRF2 peptidi, ana vurgu |
+| `--cobalt` | `#1D4ED8` | `#60A5FA` | In silico, docking, ADMET, atomik yapı |
+| `--ochre` | `#B45309` | `#FBBF24` | Ferroptoz, lipit peroksidasyonu, H₂S, hipoksik çekirdek |
+| `--wine` | `#9D174D` | `#F472B6` | İmmüno-onkoloji, 3D TNBC, mikroglia NLRP3, glioma |
 
 Kurallar:
-- Bir ekranda en fazla iki aksan. Üçüncüsü girdiyse bir şey yanlıştır.
-- Aksan, bilgi taşıdığı yerde kullanılır (hangi araştırma hattı, hangi durum),
-  süs olarak değil.
-- Degrade yoktur. Tek istisna: hero'nun arkasındaki boyanmış yıkama dokusu
-  (aşağıda), o da radyal ve çok soluktur.
-- Saf siyah (`#000`) ve saf beyaz (`#FFF`) metin veya zemin olarak kullanılmaz.
-
----
+- Bir ekranda ya da bir şemada en fazla iki aksan.
+- Renk bilgi taşır (hangi eksen, hangi hücre katmanı, hangi durum); süs değildir.
+  Şema gri tonlamada da okunabilmeli: etiket, şekil ya da çizgi stili ile.
+- Gökkuşağı / jet renk haritası yok.
 
 ## 3. Tipografi
 
-- Başlıklar: **Newsreader Variable** (serif), `font-weight: 400`,
-  `letter-spacing: -0.012em`, `text-wrap: balance`. Başlıklar kalın değildir.
-- Gövde ve arayüz: **Albert Sans Variable**, 17px (`1.0625rem`), satır
-  yüksekliği 1.6.
-- Veri, etiket, ölçü, kod: **IBM Plex Mono** 400/500. Bu yazı tipinin ilerlemesi
-  tam `0.6em`'dir; SVG etiket genişlikleri bu yüzden hesaplanabilir.
-- Ölçek 17px gövdeden 1.25 oranıyla çıkar:
-  `--t-xs .75rem`, `--t-sm .875rem`, `--t-base 1.0625rem`, `--t-lg 1.3125rem`,
-  `--t-xl clamp(1.5rem, 1.2rem + 1vw, 2rem)`,
-  `--t-2xl clamp(2rem, 1.4rem + 2.2vw, 3.25rem)`,
-  `--t-display clamp(2.75rem, 1.6rem + 4.2vw, 5.75rem)`.
-- Satır uzunluğu 80 karakterin altında tutulur.
+- Başlık ve gövde: **Albert Sans Variable**. Başlıklar 600 ağırlık, sıkı
+  harf aralığı (`-0.03em` civarı). Gövde 17px (`--t-base`).
+- **IBM Plex Mono** yalnızca PDB kodları, ölçek işaretleri ve sayısal okumalar
+  için. Her etiketi mono yapmak sayfayı katalog gibi gösterir.
+- Ölçek: `--t-xs .75rem`, `--t-sm .875rem`, `--t-base 1.0625rem`,
+  `--t-lg 1.25rem`, `--t-xl`, `--t-2xl`, `--t-display` (hepsi `global.css`'te).
+- Satır uzunluğu 80 karakterin altında.
 
----
+## 4. Biçim
 
-## 4. Düzen
-
-- Sayfa genişliği `1440px`, kenar boşluğu `clamp(20px, 4vw, 56px)`,
-  sütun arası `clamp(16px, 1.8vw, 28px)`, bölüm arası `clamp(88px, 12vh, 168px)`.
-- Köşe yarıçapı 1px ve 2px'tir (`--radius-xs`, `--radius-sm`). Yuvarlak kart yok.
-- Ayırıcı olarak kutu ve gölge değil, saç teli kalınlığında çizgi kullanılır.
-- Bir şema ailesi (örneğin bulgu şemaları) tek bir `viewBox` ve eşit genişlikte
-  kolonlar kullanır. Farklı genişlikteki kartlara aynı `viewBox`'ı koymak
-  punto ve çizgi kalınlığını kart kart değiştirir; sayfanın amatör görünmesinin
-  en hızlı yolu budur.
-- Şemaların içinde yazı yoktur. Etiketler SVG'nin dışında, HTML olarak, sayfanın
-  kendi yazı tipiyle dizilir. Böyle bir etiket hem çevrilebilir hem de hizalıdır.
-
----
+- Köşe yarıçapları: `--radius-xs 6px`, `--radius-sm 10px`, `--radius-md 16px`,
+  `--radius-lg 22px`, `--radius-pill` (filtreler ve küçük düğmeler için).
+- Sayfa genişliği `1440px`, kenar `clamp(20px, 4vw, 56px)`, sütun arası
+  `clamp(16px, 1.8vw, 28px)`.
+- Üst menü yarı saydam: koyuda `rgba(11,14,20,.72)`, açıkta
+  `rgba(248,249,250,.84)`, arkasında bulanıklık.
+- Gölge tek bir token'dan gelir (`--elevated-shadow`); kart kart farklı gölge
+  uydurulmaz.
 
 ## 5. Hareket
 
-Hareket, bir şeyin değiştiğini göstermek içindir; dekor değildir.
+- Easing: `--ease-out-quart` (varsayılan), `--ease-back` (yerine oturan
+  açılışlar), `--ease-in-out-quint` (iki durum arası).
+- Arayüz geçişi 160–300 ms, bölüm açılışı 400–900 ms.
+- Ekran dışındaki her WebGL ve Canvas sahnesi durur (`useSceneVisibility`,
+  `IntersectionObserver`).
+- `prefers-reduced-motion: reduce` altında her şey son hâlinde durur; sahneler
+  sabit bir kareye düşer.
 
-- Yumuşak kaydırma: Lenis, `lerp: 0.11`, `smoothWheel: true`.
-- Easing'ler: `--ease-out-quart: cubic-bezier(.25,1,.5,1)` (varsayılan),
-  `--ease-back: cubic-bezier(.34,1.32,.52,1)` (yerine oturan açılışlar),
-  `--ease-in-out-quint: cubic-bezier(.83,0,.17,1)` (iki durum arası geçiş).
-- Süreler: arayüz geçişi 160–300 ms, bölüm açılışı 400–900 ms, çizgi çizilmesi
-  1.1–1.4 s. Bundan uzun hiçbir şey kendiliğinden oynamaz.
-- Kendiliğinden oynayan hareket sayfada tek bir yerde toplanır. Her bölüme
-  "aşağıdan yukarı belirme" eklenmez; her kartın üstüne hover büyümesi konmaz.
-- `prefers-reduced-motion: reduce` altında her şey son hâlinde durur: döngüler
-  durur, belirmeler anında olur, 3B sahne `frameloop="demand"`e düşer.
+## 6. 3B ve şemalar
 
----
+- Hero modeli gerçek yapıdır: `public/models/hero.glb` (PDB 3WN7). Bir
+  sahnenin gösterdiği yapı, anlattığı hedefle aynı olmalı; 3WN7 ilgisiz
+  bölümlerde tekrar kullanılmaz. Atomik ölçekte diğer hedefler (1PIN, 7ALV,
+  4UND) Mol* ile açılır.
+- Hücre, sferoid ve ksenograft ölçeği için `SpheroidScene3D` ve
+  `ModelSystems3D` gölgelendiricileri kullanılır.
+- WebGL / R3F / Mol* adaları `client:only="react"` ile yüklenir; sunucu
+  tarafında Three.js çalışmaz.
+- Şemalardaki sayılar yalnızca yayımlanmış değerlerden (`src/data/findings.ts`)
+  gelir. Gösterim amaçlı simülasyonlar bunu ekranda açıkça söyler.
 
-## 6. 3B sahne
+### Aralık 2026 eleştirisinden kalan kurallar
 
-Sahnenin kuralı şu: bu bir ürün fotoğrafıdır. Stüdyo, kâğıt zemin, lake cila.
+- Bölüm başlıklarının üstüne küçük etiket (kicker / eyebrow) konmaz.
+- Yuvarlak köşeli kartın bir kenarına renkli şerit çekilmez. Eksenin rengi küçük bir nokta olarak görünür; etiket metni mürekkep rengindedir.
+- KPI kutusu, başında sıfır olan sayı ("04") ve sayaç animasyonu kullanılmaz.
+- Bulgular levhalarındaki kaydırıcı yalnızca okuma adımlarında durur; levhada yalnızca yayımlanmış değer yazar ve şema "Şema" diye etiketlenir.
+- İletişim menüde, mobil menüde ve komut paletinde ("Yürütücüye e-posta gönderin") bulunur. `#join` bölümü öğrenci, iş birlikçi ve basın için konu satırı dolu birer `mailto` verir.
 
-**Kamera ve render**
-- `fov: 30` (uzun lens; geniş açı perspektifi bozar), `near .1`, `far 50`,
-  pozisyon `[0,0,6]`.
-- `dpr={[1, 1.75]}`, `antialias: false` (SMAA post'ta), `ACESFilmicToneMapping`,
-  `toneMappingExposure: 1.0`.
-- Canvas zemini kâğıt rengi. Nesnenin arkasında, yalnızca hero'da, bir kez
-  çizilen `CanvasTexture`: teal, ochre, clay, plum ve sage radyal yıkamaları,
-  opaklık 0.08–0.26. Bu doku hareket etmez, parlamaz.
-- Model çerçevenin sağ %46'sına `camera.setViewOffset` ile kaydırılır; nesne
-  ortalanmaz, metin solda kalır.
+## 7. Dar ekran
 
-**Işık** (drei `Environment` + `Lightformer`, `frames={1}`)
-- Anahtar: büyük `rect`, `intensity 3.2`, beyaz, sol üst `[-4,4.5,3]`.
-- Kontur: ince dikey `rect`, `intensity 2.4`, `#FFF6EC`, sağ arka `[4.5,1,-3.5]`.
-- Alçak dolgu: geniş `rect`, `intensity 0.9`, ön alt `[0,-2.5,5]`.
-- Üst halka: `ring`, `intensity 1.6`, `[0,6,0]`.
-- **Negatif dolgu:** iki koyu panel (`#181818`, `intensity 1`) sağda ve solda.
-  Lake yüzeyin keskin kenar yansımasını bunlar verir. Bunlar çıkarılırsa nesne
-  plastikleşir.
-- Nokta ışık, spot, renkli ışık yoktur.
+Telefonda (≤959px) uyulacaklar. Bunlar v6'da bulunup düzeltilen hatalardan
+çıkarıldı:
+- Izgara kullanan her kart `grid-template-columns: minmax(0, 1fr)` taşır.
+  Yoksa sütun içeriğe göre genişler ve sayfa yana kayar.
+- Hero'daki 3B iğne etiketleri piksel konumludur; dar ekranda gizlenir, yerine
+  modelin altındaki statik anahtar (`.protein-key`) görünür.
+- Üst menüde ≤540px'te yalnızca "TBT" ve arama ikonu kalır. Klavye kısayolu
+  (`Ctrl K`) dokunmatik ekranda gösterilmez.
+- 360px ve 390px genişlikte `document.documentElement.scrollWidth` ekran
+  genişliğine eşit olmalı.
 
-**Malzeme** (hepsi `MeshPhysicalMaterial`)
-- Protein gövdesi: `roughness .2`, `metalness 0`, `clearcoat 1`,
-  `clearcoatRoughness .05`, `envMapIntensity 1.45`, `vertexColors: true`.
-- Bağlanan peptit: `color #A64B2C`, `roughness .22`, `metalness .3`,
-  `clearcoat .9`, `emissive #7A2A10`, `emissiveIntensity .28–.44` arasında çok
-  yavaş nefes alır. Sahnedeki tek `emissive` budur ve amacı arayüzü işaret etmektir.
-- Hücre içi yapılar aynı mantıkla: zar `clearcoat 1 / roughness .18`, çekirdek
-  `roughness .5` + `bumpMap` (kromatin), mitokondri `roughness .38` + `sheen .4`,
-  lipid damlası `roughness .12 / clearcoat 1`.
-- Renk nesnenin içinden gelir: Kelch kanatları, propeller ekseni etrafındaki
-  açıya göre altı soluk pigmentten birini alır
-  (`#2E7F7A #6F9A5B #D2A653 #C8713E #9C5A86 #4E6E9E`), dikişlerde yumuşak
-  karışır ve merkeze doğru `#EFE9DD`'ye açılır. Doku haritası, çıkartma, logo yok.
-- Yüzeyin 0.045 yarıçap dışında, seyrek noktalı bir kabuğu var:
-  `PointsMaterial`, `size .026`, `opacity .34–.52` arasında yavaşça nefes alır.
+## 8. İçerik ve gizlilik
 
-**Post-process** (sırası önemli)
-- `N8AO`: `aoRadius .35–.6`, `intensity 1.8–2.2`, `color #2a2622`. Derinliği bu
-  verir; cilanın asıl işi buradadır.
-- `Bloom`: `luminanceThreshold .92`, `intensity .12`. Yani neredeyse kapalı.
-  Bloom'u yükseltmek bu sayfadaki en tipik bozma hatasıdır.
-- `SMAA`.
-- `ContactShadows`: `opacity .28`, `blur 2.6`, `color #3b342c`. Sert gölge yok.
+- Metin grubun eski sitesinden ve grubun kendi beyanlarından gelir; hiçbir şey
+  uydurulmaz.
+- Bütçeler, taslak/kabul edilmemiş projeler, iç envanterler ve yayımlanmamış
+  bileşik kodları sitede yer almaz.
+- Dergi çeyrekleri (Q1–Q4) Clarivate JCR ile doğrulanmadı ve gizli
+  (`SHOW_QUARTILES = false`). Değerleri grup doğrulamadan açılmaz.
+- EN/TR çevirisi (`src/i18n/dict.ts`), `MolstarDrawer`, `llms.txt`,
+  `img/og-card.jpg` ve `sitemap.xml` korunur.
 
-**Etkileşim**
-- Sürükleme 0.0075 rad/px; bırakınca atalet `exp(-dt*3.2)` ile sönümlenir.
-- 2600 ms dokunulmazsa saniyede 0.11 radyan sürüklenme başlar. Daha hızlısı
-  "dönen logo" olur.
-- Fare sayfanın neresindeyse nesne oraya hafifçe bakar (yaw 0.22, pitch 0.14).
-- Pitch `±0.7` ile sınırlıdır; nesne hiçbir zaman ters dönmez.
-- Hero kaydırılıp çıkarken nesne 1.1 radyan döner, 0.55 yükselir, 1.4 geri çekilir.
-- Ok tuşlarıyla da döner; `role="img"` ve bir `aria-label` taşır.
+## 9. Kabul kontrolü
 
----
-
-## 7. Etiketler ve iğneler
-
-3B nesnenin üstündeki etiketler drei `Html` ile konur, modele değil sahnedeki
-sabit noktalara bağlanır: `pointer-events: none`, mono yazı tipi, küçük punto,
-etiketten nesneye tek bir saç teli çizgi. Kutu, balon, ok ucu, gölge yok.
-
----
-
-## 8. Performans ve erişilebilirlik
-
-- Görüş alanından çıkan canvas `frameloop="never"`e düşer.
-- WebGL yoksa metin bir yedek bloka düşer ve yapıyı PDB'de açan bir bağlantı verir.
-- Klavyeyle gezilebilir: her sekme listesi `role="tablist"`, ok tuşları, `Home`,
-  `End`; dokunma hedefleri en az 48px.
-- Kontrast WCAG AA. Soluk mürekkep (`#575550`) kâğıt üzerinde en küçük punto için
-  bile geçer; daha açık bir gri kullanılmaz.
-
----
-
-## 9. Kabul kriterleri
-
-Bir cila denemesini kabul etmeden önce:
-
-1. Ekran görüntüsünü gri tonlamaya çevir. Kompozisyon hâlâ okunuyor mu? Renk
-   olmadan çöküyorsa renge yaslanmış demektir.
-2. Sahnede parlayan tek şey bağlanan peptit mi?
-3. Zemin hâlâ kâğıt rengi mi, nesnenin altında yansıma var mı?
-4. Hiçbir yüzey metalik ya da camsı görünüyor mu?
-5. Hiç kimse dokunmazken sayfada kaç şey oynuyor? Cevap ikiden fazlaysa fazla.
-6. `prefers-reduced-motion` açıkken sayfa durağan ve eksiksiz mi?
-7. Şemaların içinde yazı kaldı mı? Kalmamalı.
-8. Yeni bir renk, yeni bir yazı tipi, yeni bir köşe yarıçapı eklendi mi?
-   Eklendiyse gerekçesi nedir?
+Bir değişikliği kabul etmeden önce:
+1. `npm run build` 0 hata veriyor mu?
+2. 1440, 820, 390 ve 360px genişlikte yana taşma var mı?
+3. Bir ekranda ikiden fazla aksan var mı?
+4. Yeni bir renk, yazı tipi ya da köşe yarıçapı token'ların dışından mı geldi?
+5. `prefers-reduced-motion` açıkken sayfa durağan ve eksiksiz mi?
+6. Şemadaki her sayının yayımlanmış bir kaynağı var mı?

@@ -19,14 +19,14 @@ export const findingSteps: Record<Finding['id'], [string, string][]> = {
     ['Less IL-1β', 'Every analogue tested reduced IL-1β release.'],
   ],
   h2s: [
-    ['ADT-OH', 'The dashed curve represents the reference compound, ADT-OH.'],
-    ['New series', 'The new compounds release hydrogen sulfide slowly.'],
-    ['Compare', 'The series releases more hydrogen sulfide than ADT-OH.'],
+    ['H₂S', 'The researchers studied how compounds release hydrogen sulfide.'],
+    ['H₂S release', 'The new series released H₂S slowly and in greater amounts than ADT-OH.'],
+    ['MCF-7', 'The methionine derivative was the most active in MCF-7 cells.'],
   ],
   cox: [
-    ['Reference', 'An index of 1 means equal activity against both enzymes.'],
-    ['Log scale', 'Each major tick marks a tenfold increase in selectivity.'],
-    ['COX-2', 'The highest COX-2 selectivity index was 2611.'],
+    ['Enzymes', 'COX-1 and COX-2 are two forms of the same enzyme.'],
+    ['Inhibition', 'The compounds inhibited COX-2 more strongly than COX-1.'],
+    ['Selectivity', 'The highest COX-2 selectivity index was 2611.'],
   ],
   glioma: [
     ['Cell cycle', 'Cells normally move from G1 into S phase to copy their DNA.'],

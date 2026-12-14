@@ -2,11 +2,10 @@
 import { featured, memories, news } from '../../data/news';
 ---
 
-<section class="section news" id="news" aria-labelledby="news-title">
+<section class="section news band-light" id="news" aria-labelledby="news-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">News</p>
-      <h2 id="news-title" class="h2">From the lab</h2>
+      <h2 id="news-title" class="h2">News from the lab</h2>
     </div>
 
     <div class="features">
@@ -16,7 +15,7 @@ import { featured, memories, news } from '../../data/news';
             <div class="feature-photo">
               <img src={f.image} width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />
             </div>
-            <p class="kicker">
+            <p class="feature-date">
               <time datetime={f.date}>{f.label}</time>
             </p>
             <h3 class="feature-title">{f.title}</h3>
@@ -28,9 +27,9 @@ import { featured, memories, news } from '../../data/news';
 
     <ol class="news-list">
       {
-        news.map((n) => (
+        news.slice(0, 4).map((n) => (
           <li class="news-item">
-            <time class="mono num" datetime={n.date}>
+            <time class="num" datetime={n.date}>
               {n.label}
             </time>
             <h3 class="news-title">{n.title}</h3>
@@ -39,16 +38,27 @@ import { featured, memories, news } from '../../data/news';
         ))
       }
     </ol>
+    {news.length > 4 && (
+      <details class="news-more">
+        <summary>Earlier news <span class="num">({news.length - 4})</span></summary>
+        <ol class="news-list">
+          {news.slice(4).map((n) => (
+            <li class="news-item">
+              <time class="num" datetime={n.date}>{n.label}</time>
+              <h3 class="news-title">{n.title}</h3>
+              <p class="news-text">{n.text}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )}
   </div>
 </section>
 
-<section class="section memories" id="memories" aria-labelledby="memories-title">
+<section class="section memories band-light" id="memories" aria-labelledby="memories-title">
   <div class="wrap">
     <div class="section-head section-head-row">
-      <div>
-        <p class="kicker">Memories</p>
-        <h2 id="memories-title" class="h2">Years together</h2>
-      </div>
+      <h2 id="memories-title" class="h2">Years together</h2>
       <p class="lead">{memories.caption}</p>
     </div>
     <figure class="memories-photo">

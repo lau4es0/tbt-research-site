@@ -88,12 +88,12 @@ export const researchAreas: ResearchArea[] = [
 
 export const nav = [
   { href: '#platform', label: 'Platform' },
-  { href: '/methods/', label: 'Methods' },
   { href: '#findings', label: 'Findings' },
-  { href: '#funding', label: 'Funding' },
-  { href: '#leader', label: 'Leader' },
-  { href: '#people', label: 'People' },
   { href: '#work', label: 'Publications' },
-  { href: '#news', label: 'News' },
+  { href: '#people', label: 'Team' },
+  { href: '/methods/', label: 'Methods' },
   { href: '#contact', label: 'Contact' },
 ] as const;
+
+/** A prefilled mailto per audience, so the PI can sort what arrives. */
+export const mailto = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;

@@ -1,119 +1,47 @@
-// The Discovery Engine: scales, the closed-loop circuit and the four research tracks.
-// Wording follows the group's own description (December 2026).
+import { grants } from './grants';
+import { publications, type Track } from './publications';
+import { methods } from './methods';
+import { structures } from './structures';
 
-import type { Track } from './publications';
-
-export type ScaleStop = { exponent: number; label: string; title: string; items: string[] };
-
-export const scaleStops: ScaleStop[] = [
-  {
-    exponent: -10,
-    label: '10⁻¹⁰ m',
-    title: 'Small molecules',
-    items: ['Natural product-derived and synthetic small molecules', 'ADMET prediction'],
-  },
-  {
-    exponent: -9,
-    label: '10⁻⁹ m',
-    title: 'Protein–protein interactions',
-    items: ['KEAP1–NRF2 and PIN1–NRF2 interfaces', 'Molecular docking and molecular dynamics'],
-  },
-  {
-    exponent: -6,
-    label: '10⁻⁶ m',
-    title: 'Cell states',
-    items: ['Ferroptosis: GPX4/GSH and lipid ROS', 'Microglial NLRP3 activation', 'Endothelial senescence'],
-  },
-  {
-    exponent: -3,
-    label: '10⁻³ m',
-    title: 'Tissue models',
-    items: ['TNBC and CRPC 3D spheroids', 'T-cell and anti-PD-1 bioassays', 'Xenograft and fermentation models'],
-  },
+export const tracks: {id:Track;label:string;chapter:string}[] = [
+  {id:'ferroptosis',label:'Cancer & ferroptosis',chapter:'mechanism'},
+  {id:'immuno',label:'Immuno-oncology & 3D spheroids',chapter:'validation'},
+  {id:'neuro',label:'Neuroinflammation & NLRP3',chapter:'mechanism'},
+  {id:'vascular',label:'Vascular ageing & PPI',chapter:'target'},
 ];
 
-export type NodeId =
-  | 'ppi'
-  | 'dock'
-  | 'admet'
-  | 'omics'
-  | 'spheroid'
-  | 'assay'
-  | 'flow'
-  | 'preclinical';
-
-export type CircuitNode = { id: NodeId; rail: 'silico' | 'wet'; label: string; lines: [string, string?] };
-
-export const circuitNodes: CircuitNode[] = [
-  { id: 'ppi', rail: 'silico', label: 'PPI & target mapping', lines: ['PPI & target', 'mapping'] },
-  { id: 'dock', rail: 'silico', label: 'Docking & MD', lines: ['Docking', '& MD'] },
-  { id: 'admet', rail: 'silico', label: 'ADMET & repositioning', lines: ['ADMET &', 'repositioning'] },
-  { id: 'omics', rail: 'silico', label: 'Transcriptomics', lines: ['Transcriptomics'] },
-  { id: 'spheroid', rail: 'wet', label: '2D/3D spheroids & co-culture', lines: ['2D/3D spheroids', '& co-culture'] },
-  { id: 'assay', rail: 'wet', label: 'Ferroptosis & NLRP3 assays', lines: ['Ferroptosis &', 'NLRP3 assays'] },
-  { id: 'flow', rail: 'wet', label: 'Flow cytometry & biophysics', lines: ['Flow cytometry', '& biophysics'] },
-  { id: 'preclinical', rail: 'wet', label: 'Preclinical & fermentation', lines: ['Preclinical &', 'fermentation'] },
-];
-
-/** Feedback loops between the rails: each pairs an in silico step with a wet-lab step. */
-export const loops: { id: string; from: NodeId; to: NodeId }[] = [
-  { id: 'l1', from: 'dock', to: 'spheroid' },
-  { id: 'l2', from: 'admet', to: 'assay' },
-  { id: 'l3', from: 'omics', to: 'flow' },
-  { id: 'l4', from: 'preclinical', to: 'ppi' },
-];
-
-export type TrackDef = {
-  id: Track;
-  label: string;
-  summary: string;
-  nodes: NodeId[];
-  loops: string[];
-  plots: PlotId[];
+type Chapter = {
+  id: string; title: string; tech: string; body: string; mode: string; start: number;
+  grant: string; method?: string; paper?: string; pdb: string;
 };
 
-export type PlotId = 'rmsd' | 'dose' | 'ros' | 'penetration';
-
-export const tracks: TrackDef[] = [
+const narrative: Chapter[] = [
   {
-    id: 'ferroptosis',
-    label: 'Cancer & ferroptosis',
-    summary:
-      'Lead compounds against prostate cancer and its castration-resistant forms, including ferroptosis-inducing leads and dual PARP-1/PDE4D2 inhibitors.',
-    nodes: ['dock', 'admet', 'spheroid', 'assay', 'flow', 'preclinical'],
-    loops: ['l1', 'l2'],
-    plots: ['dose', 'ros'],
+    id:'target', title:'Mapping the contact between proteins', tech:'Target and protein–protein interaction (PPI) architecture', mode:'Overview', start:0,
+    body:'Where do two proteins meet? We map the non-covalent contacts between KEAP1 and NRF2, and between PIN1 and NRF2. Atomic structures also show us where small molecules bind to NLRP3 and PARP-1.',
+    grant:'tubitak-1001', paper:'tumer2025pin1nrf2', pdb:'3WN7',
   },
   {
-    id: 'immuno',
-    label: 'Immuno-oncology & 3D spheroids',
-    summary: 'PIN1 inhibition with anti-PD-1 in 3D triple-negative breast cancer spheroids, and PIN1 in T-cell activation and exhaustion.',
-    nodes: ['ppi', 'dock', 'spheroid', 'flow', 'preclinical'],
-    loops: ['l1', 'l4'],
-    plots: ['penetration'],
+    id:'design', title:'Finding molecules that fit', tech:'Rational lead design and in silico screening', mode:'Pocket focus', start:.28,
+    body:'Which molecules fit the pocket and stay there? We use docking and molecular dynamics to compare natural products, synthetic compounds and existing drugs. ADMET predictions help us decide which candidates to study further.',
+    grant:'tuseb-b', method:'docking', pdb:'4UND',
   },
   {
-    id: 'neuro',
-    label: 'Neuroinflammation & NLRP3',
-    summary:
-      'Microglial NLRP3 inflammasome activation, nitrosative stress and NRF2 responses, with KEAP1–NRF2 modulation by drug repositioning in multiple sclerosis.',
-    nodes: ['ppi', 'dock', 'admet', 'assay', 'omics'],
-    loops: ['l2', 'l3'],
-    plots: ['dose'],
+    id:'mechanism', title:'What changes inside the cell', tech:'Interface dissection and mechanism', mode:'Cross-section', start:.56,
+    body:'A cross-section reveals buried pockets that can change shape as proteins move. We ask how these interactions affect the GPX4/GSH defence against ferroptosis, ageing in blood vessels and NLRP3 activation in microglia.',
+    grant:'tubitak-1002', paper:'tumer2024strigolactones', pdb:'7ALV',
   },
   {
-    id: 'vascular',
-    label: 'Vascular aging & PPI',
-    summary: 'PIN1 and the NRF2/KEAP1 axis in endothelial senescence, and protein–protein interactions as drug targets.',
-    nodes: ['ppi', 'dock', 'omics', 'flow'],
-    loops: ['l3', 'l4'],
-    plots: ['rmsd'],
+    id:'validation', title:'Testing in 3D tumour models', tech:'3D tumour spheroids and translational validation', mode:'Peptide isolation', start:.82,
+    body:'Does a molecular effect persist in a three-dimensional tumour? We study triple-negative breast cancer and castration-resistant prostate cancer in spheroids. Immune co-cultures, anti-PD-1 assays, flow cytometry and preclinical models help us assess the response.',
+    grant:'tubitak-3501', method:'spheroid', pdb:'1PIN',
   },
 ];
 
-export const plots: { id: PlotId; title: string; x: string; y: string }[] = [
-  { id: 'rmsd', title: 'MD trajectory RMSD', x: 'Simulation time', y: 'RMSD' },
-  { id: 'dose', title: 'Dose–response, IC₅₀', x: 'log [compound]', y: 'Response' },
-  { id: 'ros', title: 'Lipid ROS histogram', x: 'Probe intensity', y: 'Events' },
-  { id: 'penetration', title: 'Spheroid penetration profile', x: 'Distance from rim', y: 'Signal' },
-];
+export const chapters = narrative.map(({grant, paper, method, pdb, ...chapter}) => ({
+  ...chapter,
+  grant:grants.find(g=>g.id===grant)!,
+  paper:publications.find(p=>p.key===paper),
+  method:methods.find(m=>m.id===method),
+  structure:structures.find(s=>s.id===pdb)!,
+}));

@@ -1,14 +1,21 @@
 ---
 import HeroScene from '../HeroScene';
 import { site } from '../../data/site';
+import { structures } from '../../data/structures';
 
-// The preview build can point at a different model file; Cloudflare uses the default.
 const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
+const axes = ['copper', 'wine', 'ochre', 'cobalt'] as const;
+const shortNames: Record<string, string> = {
+  '3WN7': 'KEAP1–NRF2',
+  '1PIN': 'PIN1',
+  '7ALV': 'NLRP3',
+  '4UND': 'PARP-1',
+};
 ---
 
-<section class="hero" id="top" aria-labelledby="hero-title">
+<section class="hero band-dark" id="top" aria-labelledby="hero-title">
   <div class="hero-stage">
-    <img class="hero-poster" src="/models/hero.webp" width="1250" height="1250" fetchpriority="high" alt="KEAP1–NRF2, PDB 3WN7" />
+    <div class="hero-halo" aria-hidden="true"></div>
     <HeroScene client:only="react" modelUrl={modelUrl} />
     <ul class="protein-key" role="list">
       <li>KEAP1 β-propeller</li>
@@ -17,12 +24,36 @@ const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
   </div>
 
   <div class="wrap hero-copy">
-    <p class="kicker hero-kicker">{site.department}, {site.university}</p>
     <h1 id="hero-title" class="hero-title">{site.heroTitle}</h1>
     <p class="hero-lead">{site.lead}</p>
     <div class="hero-actions">
-      <a class="btn btn-solid" href="#platform" data-scroll>See how we work</a>
-      <button type="button" class="btn" data-inspect="3WN7">Inspect 3D (Mol*)</button>
+      <a class="btn btn-solid" href="#join" data-scroll>Work with us</a>
+      <a class="btn" href="#work" data-scroll>Read the publications</a>
+    </div>
+
+    <div class="hero-targets" role="group" aria-labelledby="heroTargetsLabel">
+      <p class="hero-targets-label" id="heroTargetsLabel">Open one of our four protein structures in 3D</p>
+      <div class="hero-target-row">
+        {structures.map((s, idx) => (
+          <button
+            type="button"
+            class:list={['hero-target', { 'is-featured is-active': idx === 0 }]}
+            data-axis={axes[idx]}
+            data-inspect={s.id}
+            data-res={s.resolution}
+            data-role={s.why}
+          >
+            <span class="hero-swatch" aria-hidden="true" />
+            <span class="num mono">{s.id}</span>
+            <span class="hero-target-name">{shortNames[s.id] ?? s.id}</span>
+          </button>
+        ))}
+      </div>
+      <p class="hero-target-brief" id="heroTargetBrief" aria-live="polite">
+        <span class="num mono" data-brief-res>{structures[0].resolution}</span>
+        {' · '}
+        <span data-brief-role>{structures[0].why}</span>
+      </p>
     </div>
   </div>
 
@@ -30,17 +61,37 @@ const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
     <p class="hero-caption">
       <span class="mono">PDB 3WN7</span>
       <span class="mono">1.57 Å</span>
-      <span>Mouse Keap1 Kelch domain with the Nrf2 DLGex peptide. Drag to turn.</span>
+      <span>KEAP1–NRF2 complex, the lab's lead target. Drag to turn.</span>
     </p>
-    <p class="hero-caption hero-caption-right">
-      <span class="mono">{site.motto}</span>
-    </p>
+    <div class="hero-caption hero-caption-right">
+      <span class="hero-affil">{site.department}, {site.university}</span>
+      <a class="hero-descent" href="#platform" data-scroll>
+        <span>From 1.57 Å to 15 mm</span>
+        <span class="hero-descent-line" aria-hidden="true"></span>
+      </a>
+    </div>
   </div>
 </section>
 
 <script>
-  import { openInspector } from '../../lib/events';
-  document.querySelectorAll<HTMLButtonElement>('[data-inspect]').forEach((b) =>
-    b.addEventListener('click', () => openInspector(b.dataset.inspect)),
-  );
+  import { pulseHero } from '../../lib/events';
+
+  const row = document.querySelector<HTMLElement>('.hero-target-row');
+  const briefRes = document.querySelector<HTMLElement>('[data-brief-res]');
+  const briefRole = document.querySelector<HTMLElement>('[data-brief-role]');
+
+  if (row && briefRes && briefRole) {
+    const btns = [...row.querySelectorAll<HTMLButtonElement>('.hero-target')];
+    const activate = (btn: HTMLButtonElement) => {
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      briefRes.textContent = btn.dataset.res ?? '';
+      briefRole.textContent = btn.dataset.role ?? '';
+      (window as unknown as { __tbtTranslate?: (el: HTMLElement) => void }).__tbtTranslate?.(briefRole);
+      pulseHero(btn.dataset.inspect);
+    };
+    btns.forEach((btn) => {
+      btn.addEventListener('mouseenter', () => activate(btn));
+      btn.addEventListener('focus', () => activate(btn));
+    });
+  }
 </script>

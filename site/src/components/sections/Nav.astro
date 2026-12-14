@@ -1,21 +1,27 @@
 ---
 import { nav, site } from '../../data/site';
 const home = Astro.url.pathname === '/' ? '' : '/';
-const section = (href: string) => href.startsWith('#') ? home + href : href;
+const section = (href: string) => (href.startsWith('#') ? home + href : href);
+const initialTone = Astro.url.pathname === '/' ? 'dark' : 'light';
 ---
 
-<header class="site-nav" id="nav">
+<header class="site-nav" id="nav" data-nav-tone={initialTone}>
   <div class="wrap nav-row">
-    <a class="brand" href={section("#top")} aria-label={`${site.name}, ${site.universityShort}, back to top`}>
+    <a class="brand" href={section('#top')} aria-label={`${site.name}, ${site.universityShort}, back to top`}>
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
-        <circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+        <rect x="1.25" y="1.25" width="29.5" height="29.5" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+        <circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
         <circle cx="16" cy="16" r="3.4" fill="var(--copper)"></circle>
-        <line x1="16" y1="0.75" x2="16" y2="7" stroke="currentColor" stroke-width="1.2"></line>
+        <line x1="16" y1="1.25" x2="16" y2="7.5" stroke="currentColor" stroke-width="1.2"></line>
       </svg>
-      <span class="brand-name">{site.name}</span>
+      <span class="brand-name">{site.name.split(' ')[0]}<span class="brand-rest"> {site.name.split(' ').slice(1).join(' ')}</span></span>
       <span class="brand-inst">{site.universityShort}</span>
     </a>
+
+    <div class="nav-scale" id="navScale" aria-live="off" data-axis="copper">
+      <span class="nav-scale-dot" aria-hidden="true"></span>
+      <span class="nav-scale-txt">1.57 Å · KEAP1–NRF2</span>
+    </div>
 
     <nav class="nav-links" aria-label="Primary">
       <ul>
@@ -32,6 +38,7 @@ const section = (href: string) => href.startsWith('#') ? home + href : href;
         <button type="button" data-lang-btn="tr" aria-pressed="false" aria-label="Türkçe" title="Türkçe">TR</button>
       </div>
       <button type="button" class="nav-search" data-open-palette aria-label="Search papers, targets, grants and people" aria-keyshortcuts="Control+K Meta+K">
+        <svg class="nav-search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="10.6" y1="10.6" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></line></svg>
         <span>Search</span>
         <kbd class="mono" data-kbd>Ctrl K</kbd>
       </button>
@@ -87,12 +94,32 @@ const section = (href: string) => href.startsWith('#') ? home + href : href;
     document.querySelectorAll('[data-kbd]').forEach((k) => (k.textContent = '⌘K'));
   }
 
-  // A hairline under the bar once the page has scrolled.
-  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
-  onScroll();
+  // Adaptive dark/light bar polarity + subtle backdrop elevation on scroll.
+  const bands = [...document.querySelectorAll<HTMLElement>('.band-dark, .band-light')];
+  let raf = 0;
+  const syncTone = () => {
+    raf = 0;
+    nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (!bands.length) return;
+    const probeY = 32;
+    let tone = nav.dataset.navTone || 'light';
+    for (const band of bands) {
+      const r = band.getBoundingClientRect();
+      if (r.top <= probeY && r.bottom >= probeY) {
+        tone = band.classList.contains('band-dark') ? 'dark' : 'light';
+        break;
+      }
+    }
+    if (nav.dataset.navTone !== tone) nav.dataset.navTone = tone;
+  };
+  const onScroll = () => {
+    if (!raf) raf = requestAnimationFrame(syncTone);
+  };
+  syncTone();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 
-  // Mark the section in view.
+  // Highlight active section in desktop nav.
   const links = new Map<string, HTMLAnchorElement>();
   document.querySelectorAll<HTMLAnchorElement>('.nav-links a').forEach((a) => {
     if (a.hash) links.set(a.hash.slice(1), a);

@@ -1,76 +1,102 @@
-export const models = [
+export type ModelSpecimen = {
+  id: string;
+  index: string;
+  name: string;
+  modality: string;
+  scale: string;
+  question: string;
+  readouts: [string, string, string];
+  grantId?: string;
+  grantLabel?: string;
+  methodId?: string;
+  methodLabel?: string;
+  findingId?: string;
+  findingLabel?: string;
+  chapterId?: string;
+  chapterLabel?: string;
+  pdb?: string;
+};
+
+export const models: ModelSpecimen[] = [
   {
     id: 'tnbc',
-    spots: [
-      { name: 'Immune cell', x: 333, y: 136, ink: 'clay' },
-      { name: 'Outer layer', x: 298, y: 232, ink: 'teal' },
-      { name: 'Core', x: 213, y: 170, ink: 'plum' },
-    ],
-    alt: 'A breast cancer spheroid in section with immune cells at the rim.',
+    index: '01',
     name: 'Triple-negative breast cancer spheroids',
+    modality: '3D spheroid co-culture',
+    scale: '~300–500 µm',
     question: 'Does PIN1 inhibition strengthen anti-PD-1 treatment in 3D tumours?',
-    accent: 'var(--teal)',
+    readouts: ['Immune rim', 'Proliferating outer layer', 'Hypoxic core'],
+    grantId: 'tubitak-3501',
+    grantLabel: 'TÜBİTAK ARDEB 3501',
+    methodId: 'spheroid',
+    methodLabel: '3D tumour spheroids',
+    pdb: '1PIN',
   },
   {
     id: 'crpc',
-    spots: [
-      { name: 'Inner layer', x: 254, y: 172, ink: 'ochre' },
-      { name: 'Centre', x: 213, y: 170, ink: 'ochre' },
-      { name: 'Outer layer', x: 140, y: 105, ink: 'sage' },
-    ],
-    alt: 'Section through a prostate tumour spheroid showing its outer and inner cell layers.',
+    index: '02',
     name: 'Castration-resistant prostate cancer spheroids',
+    modality: '3D spheroid model',
+    scale: '~300–500 µm',
     question: 'Do new leads, including dual PARP-1/PDE4D2 inhibitors, stop resistant prostate cancer?',
-    accent: 'var(--sage)',
+    readouts: ['Outer proliferative shell', 'Quiescent inner layer', 'Core penetration'],
+    grantId: 'tuseb-b',
+    grantLabel: 'TÜSEB B',
+    methodId: 'spheroid',
+    methodLabel: '3D tumour spheroids',
+    pdb: '4UND',
   },
   {
     id: 'tcell',
-    spots: [
-      { name: 'Cell contact', x: 213, y: 170, ink: 'ochre' },
-      { name: 'T cell', x: 128, y: 172, ink: 'clay' },
-      { name: 'Tumour cell', x: 299, y: 164, ink: 'plum' },
-    ],
-    alt: 'A T cell with fine surface projections in contact with a larger tumour cell.',
+    index: '03',
     name: 'T cells',
+    modality: 'Immune co-culture',
+    scale: '~10 µm',
     question: 'How does PIN1 shape T-cell activation and exhaustion?',
-    accent: 'var(--clay)',
+    readouts: ['T-cell activation', 'Exhaustion markers', 'Tumour–T-cell contact'],
+    grantId: 'tuseb-a4',
+    grantLabel: 'TÜSEB A4',
+    methodId: 'cytometry',
+    methodLabel: 'Flow cytometry',
+    pdb: '1PIN',
   },
   {
     id: 'microglia',
-    spots: [
-      { name: 'Cell body', x: 218, y: 166, ink: 'plum' },
-      { name: 'Branch point', x: 289, y: 173, ink: 'plum' },
-      { name: 'Fine processes', x: 112, y: 111, ink: 'plum' },
-    ],
-    alt: 'A microglial cell with branching processes extending from the cell body.',
+    index: '04',
     name: 'Microglia',
+    modality: 'Neuroinflammation model',
+    scale: '~20–50 µm',
     question: 'Can small molecules calm NLRP3 inflammasome activation and nitrosative stress?',
-    accent: 'var(--plum)',
+    readouts: ['NLRP3 inflammasome', 'IL-1β secretion', 'Nitrosative stress'],
+    grantId: 'tubitak-1002',
+    grantLabel: 'TÜBİTAK 1002',
+    findingId: 'nlrp3',
+    findingLabel: 'NLRP3 finding',
+    pdb: '7ALV',
   },
   {
     id: 'endothelium',
-    spots: [
-      { name: 'Enlarged cell', x: 292, y: 108, ink: 'ochre' },
-      { name: 'Vessel wall', x: 159, y: 229, ink: 'teal' },
-      { name: 'Flow', x: 221, y: 169, ink: 'teal' },
-    ],
-    alt: 'Vessel wall with an enlarged endothelial cell and a detail of the cell layer.',
+    index: '05',
     name: 'Endothelial cells',
+    modality: 'Vascular senescence model',
+    scale: '~30–60 µm',
     question: 'How do PIN1 and the NRF2/KEAP1 axis drive endothelial senescence?',
-    accent: 'var(--ochre)',
+    readouts: ['Senescent morphology', 'PIN1–NRF2–KEAP1 axis', 'Antioxidant response'],
+    grantId: 'tubitak-2515',
+    grantLabel: 'TÜBİTAK COST 2515',
+    pdb: '3WN7',
   },
   {
     id: 'xenograft',
-    spots: [
-      { name: 'Graft edge', x: 276, y: 144, ink: 'ochre' },
-      { name: 'Graft centre', x: 218, y: 170, ink: 'clay' },
-      { name: 'Calliper', x: 357, y: 173, ink: 'copper' },
-    ],
-    alt: 'A graft in cross-section between the jaws of a calliper.',
+    index: '06',
     name: 'Xenograft models',
+    modality: 'In vivo preclinical',
+    scale: '~5–15 mm',
     question: 'Do the effects seen in cells hold up in a living organism?',
-    accent: 'var(--copper)',
+    readouts: ['Tumour volume kinetics', 'Systemic tolerability', 'In vivo validation'],
+    chapterId: 'validation',
+    chapterLabel: 'Translational validation',
   },
-] as const;
+];
 
-export type Model = typeof models[number];
+export type Model = ModelSpecimen;

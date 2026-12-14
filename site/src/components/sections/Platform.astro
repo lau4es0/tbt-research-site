@@ -1,19 +1,17 @@
 ---
-import DiscoveryEngine from '../DiscoveryEngine';
-import ModelStrip from './ModelStrip.astro';
+import PlatformScrolly from '../PlatformScrolly';
+import { chapters } from '../../data/platform';
 const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
 ---
-
-<section class="section platform" id="platform" aria-labelledby="platform-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Platform</p>
-      <h2 id="platform-title" class="h2">Discovery Engine</h2>
-      <p class="lead">
-        From the size of a molecule to the size of a spheroid: computation proposes, the bench tests, and every result feeds the next round.
-      </p>
+<section class="platform band-dark" id="platform" aria-label="Platform">
+  <PlatformScrolly client:only="react" modelUrl={modelUrl}>
+    <div slot="fallback" class="platform-loading wrap">
+      {chapters.map(c=><article id={`chapter-${c.id}`}>
+        <h2>{c.title}</h2>
+        <p class="chapter-tech">{c.tech}</p>
+        <p>{c.body}</p>
+        <a class="text-link" href={`https://www.rcsb.org/structure/${c.structure.id}`}>PDB {c.structure.id}</a>
+      </article>)}
     </div>
-    <DiscoveryEngine client:visible modelUrl={modelUrl} />
-    <ModelStrip />
-  </div>
+  </PlatformScrolly>
 </section>

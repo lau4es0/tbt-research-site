@@ -5,8 +5,8 @@ import { site } from '../data/site';
 import { members } from '../data/people';
 import { publications } from '../data/publications';
 import Lang from '../components/Lang.astro';
-// The Latin subset of the display serif, so the h1 (the LCP element) paints in its own face.
-import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+// Preload the Latin variable sans font so the display LCP heading paints immediately.
+import albertSansLatin from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
 
 const modelUrl = import.meta.env.PUBLIC_MODEL_URL || '/models/hero.glb';
 
@@ -160,8 +160,8 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F5F3EE" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0B0E14" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="robots"
       content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
@@ -186,7 +186,7 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content="Members of the TBT Research Group after an M.Sc. thesis defense" />
 
-    <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={albertSansLatin} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {Astro.url.pathname === '/' && <link rel="preload" href={modelUrl} as="fetch" crossorigin="anonymous" />}
 
