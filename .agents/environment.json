@@ -1,0 +1,3 @@
+{
+  "install": "npm --prefix site ci --no-audit --no-fund && if [ -f prototype/package-lock.json ]; then npm --prefix prototype ci --no-audit --no-fund; fi"
+}
