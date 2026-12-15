@@ -1,0 +1,51 @@
+export const members = [
+  {
+    name: "Tuğba Boyuneğmez Tümer",
+    role: "faculty",
+    photo: "/img/tumer.webp",
+    width: 720,
+    height: 900,
+  },
+  {
+    name: "Seda Kulabaş",
+    role: "faculty",
+    photo: "/img/kulabas.webp",
+    width: 480,
+    height: 480,
+  },
+  {
+    name: "Arzu Dalyancı",
+    role: "phd",
+    photo: "/img/dalyanci.webp",
+    width: 480,
+    height: 480,
+  },
+  {
+    name: "Eren Metiner",
+    role: "msc",
+    photo: "/img/metiner.webp",
+    width: 480,
+    height: 480,
+  },
+  {
+    name: "Harun Efe Bozaslan",
+    role: "msc",
+    photo: "/img/bozaslan.webp",
+    width: 480,
+    height: 480,
+  },
+  {
+    name: "Erol Kestek",
+    role: "msc",
+    photo: "/img/kestek.webp",
+    width: 480,
+    height: 480,
+  },
+  {
+    name: "Zeynep Çapraz",
+    role: "msc",
+    photo: "/img/capraz.webp",
+    width: 480,
+    height: 480,
+  },
+] as const;

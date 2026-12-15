@@ -1,0 +1,39 @@
+---
+import Text from './Text.astro';
+import {copy} from '../i18n/dict';
+const source = 'https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg';
+---
+<section id="in-vivo" aria-labelledby="living-models">
+  <div class="tissue-story">
+    <p class="chapter" lang="la">In vivo</p>
+    <h2 id="living-models"><Text id="animal1"/> <em><Text id="animal2"/></em></h2>
+    <p class="prose"><Text id="animalResult"/></p>
+    <button class="tissue-credit text-button" type="button" aria-haspopup="dialog" aria-controls="figtissue" data-figure="tissue">
+      <Text id="tissueLabel"/> <span aria-hidden="true" class="plus">+</span>
+    </button>
+  </div>
+  <div class="tissue-art">
+    <img src="/art/prostate.webp" alt={copy.tissueAlt[0]} data-alt="tissueAlt" width="1448" height="1086" loading="lazy" decoding="async"/>
+  </div>
+  <dialog id="figtissue" aria-labelledby="title-tissue">
+    <header>
+      <h3 id="title-tissue"><Text id="tissueTitle"/></h3>
+      <button class="magnify" type="button" aria-controls="micrograph" aria-pressed="false">
+        <span><Text id="magnify"/></span><span><Text id="fit"/></span>
+      </button>
+      <form method="dialog"><button aria-label="Kapat / Close" class="close" autofocus>×</button></form>
+    </header>
+    <div class="scroll">
+      <div class="tissue-views" role="group" aria-labelledby="title-tissue">
+        <button type="button" aria-controls="micrograph" aria-pressed="true"><Text id="tissuePainting"/></button>
+        <button type="button" aria-controls="micrograph" aria-pressed="false"><Text id="tissueOriginal"/></button>
+      </div>
+      <div class="sheet" id="micrograph" tabindex="0">
+        <img src="/art/prostate-he.jpg" alt={copy.tissueOriginalAlt[0]} data-alt="tissueOriginalAlt" width="2048" height="1532" loading="lazy" hidden/>
+      </div>
+      <p><Text id="tissueInfo"/></p>
+      <p class="credit"><Text id="tissueCredit"/></p>
+      <p class="credit"><a href={source} target="_blank" rel="noopener"><Text id="tissueSource"/> · Mikael Häggström</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></p>
+    </div>
+  </dialog>
+</section>

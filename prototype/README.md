@@ -1,0 +1,81 @@
+# TBT Research Group
+
+## İki dilli araştırma prototipi
+
+Ana sayfa ve ayrı `/methods/` sayfası bu paketin içindedir. TR ve EN metinleri Astro tarafından oluşturulur. Depo kopyasında [ana devir notu](../handoff.md) ve ekran görüntüleri de bulunur.
+
+Öncelik *in vitro*, ardından *in silico* ve *in vivo*. İlk tasarımdaki %50, %40 ve %10 ağırlıkları anlatımdaki önceliği gösteriyor. Son düzenlemede histoloji büyütüldü. Bölüm yükseklikleri bu yüzdelere sabitlenmiyor. Hücre göçü suluboyası ve koyu zemindeki moleküler yüzey arasına normal prostat kesitinden uyarlanan suluboya yerleştirildi. Ölçüler `src/styles/main.css` içinde `#findings`, `--measure` ve `#in-vivo` üzerinden ayarlanır.
+
+Açılıştaki molekül görselleri bir projeyle ilişkilendirilmez. Yöntemler dört genel soruyla özetlenir. Üç seçili yayının bulgusu ilk bakışta görünür. Başlıklarına basınca özgün makale adı ve DOI bağlantısı açılır. Diğer yayınları listeye eklemek için “Diğer yayınları göster” düğmesini kullanın. Yayın arşivi Google Scholar'a gider. Konfokal inceleme dosyaları pakete dahil edilmedi.
+
+Arama motoru indekslemesi kapalı bir prototiptir. Canlı sitedeki eski sayfaları değiştirmez. Yayın öncesinde kurumsal gereklilikleri ve mevcut yönlendirmeleri ayrıca gözden geçirin.
+
+## Geliştirme
+
+Node.js 24 ve npm 11 ile doğrulandı.
+
+```sh
+npm ci
+npm run dev
+```
+
+## Derleme
+
+```sh
+npm run build
+npm run portable
+```
+
+- İlk komut Astro denetimini ve statik derlemeyi çalıştırır. `dist/` içeriği bir web sunucusunun kökünde çalışır. Yerel sunucuda görmek için `npm run preview` kullanılabilir.
+- İkinci komut son derlemeyi `portable/TBT.html` dosyasında toplar. Bu dosyanın yazı tipleri, 3B modelleri, animasyonu ve yayın şekilleri gömülüdür. Taşınabilir sürümde yöntemler aynı dosyanın `#methods` görünümünde açılır. Makale ve site bağlantıları internet erişimi gerektirir.
+- Kaynak kod paketine `node_modules`, `dist`, `.astro` ve `portable` dahil edilmedi.
+
+Sayfa yapıları `src/pages/index.astro` ve `src/pages/methods.astro`, çeviriler `src/i18n/dict.ts`, ekip ve yayın bilgileri `src/data/` altındadır. Sayfa Türkçe açılır ve ziyaretçinin son seçtiği dili tarayıcıda saklar.
+
+## Açılış ve etkileşim
+
+İki şerit görünümü açılışta 12 saniyede bir yumuşak geçişle birbirinin yerini alır. İlk görünümde protein adları, kodları ve açıklamaları yer almaz. Kaynaklar aşağıda verilmiştir. Geçişler ve oynatma denetimleri `src/lib/behaviour.js` içinde tanımlanır.
+
+Masaüstünde imleci yapının üzerine getirin veya Tab tuşuyla odaklanın. Ok simgesi diğer yapıyı gösterir. Oynatma düğmesi geçişleri ve kamera hareketini durdurur ya da başlatır. Çizime tıklayınca veya telefonda dokununca tam renkli 3B görünüm ve kontroller açılır. Çarpı simgesiyle tekrar arka plan görünümüne dönebilirsiniz.
+
+Elle seçim veya 3B inceleme otomatik geçişleri durdurur. Sayfa gizlendiğinde, görsel ekrandan çıktığında veya bir kaynak penceresi açıkken hareket durur. Hareketi azaltma veya veri tasarrufu etkinse otomatik oynatma kapalı başlar. Görsellerdeki hareket yalnızca bakış açısı veya kadraj değişimidir.
+
+3B incelemede sürükleyerek veya yön tuşlarıyla modeli döndürebilirsiniz. Yakınlaştırma için + ve −, başlangıç açısı için Home, çıkış için Esc kullanılabilir. Tek bir WebGL 2 tuvali üç görünüm arasında paylaşılır. `src/components/Spatial.tsx` yalnızca tarayıcıda yüklenir. Web sürümünde sıkıştırılmış geometri dosyaları ilk etkileşimde istenir. WebGL yalnızca bakış açısı veya ekran değiştiğinde kare çizer. Etkileşimli görünüm desteklenmiyorsa temel görseller korunur.
+
+## Görseller ve kaynaklar
+
+### 3WN7 · KEAP1–NRF2
+
+Fukutomi ve arkadaşları, *Molecular and Cellular Biology*, 2014. [PDB 3WN7](https://www.rcsb.org/structure/3WN7) · [Makale](https://doi.org/10.1128/MCB.01191-13)
+
+Kristal yapının A ve B zincirleri kullanıldı. Koyu şerit KEAP1’in Kelch bölgesini, bakır şerit NRF2’nin bağlanan peptidini gösterir. Şerit geometrisi PDB koordinatlarından PyMOL ile çıkarıldı. Etkileşimli görünüm için ağ sadeleştirilip sıkıştırıldı. Kısa kamera hareketi önceden hesaplandı.
+
+### 1PIN ve PIN1–NRF2 çalışması
+
+Ozleyen ve arkadaşları, *Scientific Reports*, 2025. [Makale](https://doi.org/10.1038/s41598-025-89342-0) · [Şekil 2](https://www.nature.com/articles/s41598-025-89342-0/figures/2) · [Şekil 5](https://www.nature.com/articles/s41598-025-89342-0/figures/5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Açılıştaki ikinci yapı 1PIN’in A zinciridir. Hem kamera hareketi hem de etkileşimli şerit görünümü aynı yapıya dayanır. Bakır renk WW bölgesini vurgular. Kristalde çözülmemiş kalıntılar eklenmedi.
+
+In silico bölümündeki “Şekil 2c” düğmesi yayındaki hesaplamalı PIN1–NRF2 bağlanma modelinin özgün panelini gösterir. “Tüm şekil” ile orijinal şekil bütünüyle görüntülenebilir. Şekil 5 aynı bölümde bulunur. Araştırmacılar hesaplamalarında AlphaFold AF-Q13526-F1 modelini kullandı.
+
+Ranganathan ve arkadaşları, *Cell*, 1997. [PDB 1PIN](https://www.rcsb.org/structure/1PIN) · [Makale](https://doi.org/10.1016/S0092-8674%2800%2980273-1)
+
+Koyu zeminli araştırma bölümünde Şekil 5a’da bildirilen yedi ortak temas kalıntısının konumları 1PIN yüzeyinde bakır renkle gösterildi. Bunlar Ser16, Arg17, Ser18, Tyr23, Ser32, Gln33 ve Trp34. PIN1 geometrileri PyMOL ile A zincirinden çıkarıldı. Sabit yüzey görünümü Blender Cycles ile hazırlandı. “3B incele” ile açılan görünümde “Temaslar” düğmesi bakır vurguyu açıp kapatır. Molekülün geometrisi aynı kalır.
+
+### Hücre göçü
+
+Dönmez ve arkadaşları, *ACS Bio & Med Chem Au*, 2024. [Makale](https://doi.org/10.1021/acsbiomedchemau.4c00027) · [Şekil 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC11342340/#fig3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Hücre göçünü gösteren suluboya, yapay zekâ ile oluşturulmuş temsili bir illüstrasyondur. Masaüstünde sağ kenar boyunca bölümün tamamını kaplar. Dar ekranlarda metnin altında özgün en boy oranıyla tam genişlikte gösterilir. %58 değeri makaledeki 48. saat karşılaştırmasından alınmıştır. “Şekil 3’ü aç” düğmesiyle mikroskop görüntüleri ve sonuçlar yayımlandığı biçimiyle incelenebilir.
+
+### Histoloji ve In vivo
+
+Mikael Häggström, M.D., 4 Ocak 2024. [Histology of normal prostate](https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg), Wikimedia Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Özgün H&E mikrografının 2048 × 1532 piksel boyutundaki JPEG dosyası `public/art/prostate-he.jpg` olarak aynen saklandı. SHA-1 özeti `93f4ff9acbe23ba580d764a15c7cb3d386b216aa`.
+
+`public/art/prostate.webp` bu kesitin yerleşimini izleyen, yapay zekâ ile hazırlanmış 1448 × 1086 piksellik bir suluboyadır. Depodaki tam çözünürlüklü PNG çizim `docs/sanat/prostat-suluboya.png` yolundadır. Bezlerin kıvrımları ve pembe stroma kompozisyona yön verir. Hücresel ayrıntılar yorum içerir. Suluboya uzman doğrulaması almadı. Görseller TBT verisi, prostat kanseri kesiti ya da bir hayvan deneyinden elde edilen sonuç olarak sunulmamalıdır.
+
+Görsele veya “Prostat dokusu · H&E suluboyası” düğmesine basınca karşılaştırma penceresi açılır. “Suluboya” ve “Özgün H&E kesiti” arasında geçerken büyütme ve kaydırma konumu korunur. İki görüntü piksel düzeyinde eşleştirilmedi. Mikrograf, web sürümünde pencere açılana kadar yüklenmez.
+
+### Diğer içerik
+
+In vivo alanı grubun mevcut model sistemleri açıklamasını özetler. Burada herhangi bir bileşik için hayvan çalışması sonucu ileri sürülmez. Ekip fotoğrafları ve yayın listesi mevcut site kaynaklarından alınmıştır. Albert Sans ve Newsreader yazı tiplerinin SIL Open Font License belgeleri `public/fonts/` içinde ve taşınabilir HTML dosyasının sonunda yer alır.

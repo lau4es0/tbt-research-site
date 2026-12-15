@@ -1,0 +1,44 @@
+<dialog id="viewer" aria-labelledby="vt">
+ <div class="viewerHead">
+  <h2 id="vt">Optik <em>kesitler.</em></h2>
+  <button type="button" id="back">Kapat <span aria-hidden="true">×</span></button>
+ </div>
+ <div class="viewerBody">
+  <div class="controls">
+   <label for="series">Görüntü serisi</label>
+   <select id="series" autofocus></select>
+   <details id="identity"><summary>Dosya adını göster</summary><p id="filename"></p></details>
+   <fieldset id="viewTools" disabled>
+    <div class="zHead"><label for="depth">Derinlik</label><output id="position" for="depth"></output></div>
+    <input id="depth" type="range" min="1" step="1">
+    <div class="zNav">
+      <button id="prev" aria-label="Önceki kesit">←</button>
+      <button id="play" type="button">Oynat</button>
+      <button id="next" aria-label="Sonraki kesit">→</button>
+    </div>
+    <div class="channels" role="group" aria-label="Kanal görünümü">
+      <button data-c="0" aria-pressed="true">C1</button>
+      <button data-c="1" aria-pressed="false">C2</button>
+      <button data-c="2" aria-pressed="false">C3</button>
+      <button data-c="3" aria-pressed="false">Birlikte</button>
+    </div>
+    <p class="viewerNote" id="channelNote"></p>
+    <div class="tune">
+     <label>Parlaklık<select id="gain"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+     <label>Kadraj<select id="zoom"><option value="1">Tümü</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+    </div>
+    <button id="check">Seriyi kontrol et</button>
+    <p id="checkText" role="status" class="viewerNote">Sayfaların okunabildiğini kontrol eder ve tüm pikselleri sıfır olanları sayar. Netlik ve hizayı gözle değerlendir.</p>
+    <button id="copyOne" hidden>Kontrol sonucunu kopyala</button>
+   </fieldset>
+   <p id="fatal" role="alert" hidden></p>
+  </div>
+  <div class="picture">
+   <div id="window">
+    <canvas id="image" width="1" height="1" aria-label="Seçilen optik kesit"></canvas>
+    <p id="waiting" role="status"></p>
+   </div>
+   <div class="pictureCaption"><span id="caption"></span><span id="tip">Yalnızca bu cihazda</span></div>
+  </div>
+ </div>
+</dialog>

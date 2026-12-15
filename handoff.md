@@ -1,0 +1,90 @@
+# TBT Research Group · çalışma devri
+
+**Yeni sohbette işe buradan başlayın.** Bu repo kopyasındaki güncel site `prototype/` klasöründedir. Önce [üç araştırma bölümüne birlikte bakın](docs/gorunumler/hesaplama.jpg), [açılışı](docs/gorunumler/acilis.jpg) ve [mobil dokuyu](docs/gorunumler/doku-mobil.jpg) inceleyin. Ardından [prototip notlarını ve görsel kaynaklarını](prototype/README.md) okuyun. Kullanıcıyla Türkçe konuşun. Çalışma bir sanat yönetimi prototipidir. Canlı tbtresearch.org değiştirilmedi.
+
+## Nerede kaldık?
+
+Kullanıcı, hücre göçü suluboyasındaki kadar güçlü bir kompozisyon ve bir doku uzmanının tanıyabileceği prostat mimarisi istedi. Son sürümde eski retina şeridi kaldırıldı. **Normal prostat H&E kesitinden uyarlanan suluboya** büyütüldü. Bu bölümde yeni bir deney sonucu açıklanmıyor. Son tasarım henüz kullanıcı veya histoloji uzmanı tarafından onaylanmadı.
+
+- [Suluboya](docs/gorunumler/doku-suluboya.jpg) ve [özgün kesit](docs/gorunumler/doku-kesit.jpg) aynı pencerede karşılaştırılır. Sayfada görsele dokunun. “Büyüt” ile yakınlaşıp iki seçenek arasında geçin. Esc pencereyi kapatır.
+- Özgün mikrograf [Mikael Häggström, Histology of normal prostate, 2024](https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Dosyası [prostate-he.jpg](prototype/public/art/prostate-he.jpg). Yayımlanmış kaynak, TBT deneylerinden bağımsızdır. *In vitro* başlığındaki prostat kanseri hücreleriyle, bir tümör kesitiyle veya bir hayvan çalışmasının sonucuyla karıştırmayın.
+- [Çizimin PNG aslı](docs/sanat/prostat-suluboya.png) ve [web sürümü](prototype/public/art/prostate.webp) yapay zekâ ile hazırlandı. Gerçek kesitteki soldan giren bez, üst sağdaki dallanan yapı, orta sol alttaki küçük profil ve pembe fibromüsküler stroma kompozisyonu belirledi. Hücre göçündeki [mavi suluboya](prototype/public/art/cells.webp) kâğıt ve boya referansı oldu. Açık alanlar, ince gül kurusu fırça izleri ve mor çekirdekler korunmalı. Çekirdekler ve lümen sınırları birebir kopyalanmadı. Çizimi ölçüm veya tanı için kullanmayın.
+- Sıradaki tasarım değerlendirmesi, bu iki suluboyanın birlikte nasıl okunduğu ve H&E kadrajının bilimsel güvenilirliği. Kullanıcı isterse histoloji uzmanının geri bildirimiyle, aynı gerçek referansa dönerek düzenleyin. Yeni bir hayalî bez dokusu üretmeyin. Kullanıcı sonraki adımı belirtmediyse önce mevcut görünümü gösterin. Büyük bir tasarım değişikliğini veya yayını kendiliğinizden başlatmayın.
+
+## Yeni hesaba aktarma
+
+**TBT-Devir.zip** açıldığında bu dosyanın yanında `prototype/`, `site/`, `public/`, `docs/` ve `studies/` görünür. ZIP, deponun okunabilir dosyalarını içerir. GitHub bağlantısı veya eski sohbet gerekmez. Kod düzenleme için ZIP yeterlidir. Yalnızca HTML veya ekran görüntüsü yüklenirse kaynak kod eksik kalır.
+
+Git geçmişi istenirse ayrıca verilen **TBT-Devir.bundle** dosyasını ZIP’in dışındaki boş bir çalışma dizininde açın.
+
+```sh
+git clone --branch suluboya TBT-Devir.bundle tbt
+cd tbt
+git status --short --branch
+```
+
+Özel [lau4es0/tbt-research-site](https://github.com/lau4es0/tbt-research-site) deposunun `main` dalındaki `7889626` temel alındı. Bu teslimdeki `suluboya` yerel bir dal. GitHub’a gönderilmedi. Çevrimiçi `main` tek başına güncel prototipi vermez. Yeni ChatGPT hesabına GitHub yetkileri otomatik taşınmaz. Özel depoya güncel erişim gerekirse yeni hesapta yetkili GitHub hesabının bu depo için bağlanması gerekir. Bundle ile klonlama sonrasında `origin` bir yerel dosyadır. Özel kaynakları ve geçmişi kamuya açmayın.
+
+## Yerel çalıştırma
+
+Depo kökünden Node.js 24 ve npm 11 ile çalışın. Kilit dosyası `prototype/package-lock.json` içindedir.
+
+```sh
+cd prototype
+npm ci
+npm run dev
+```
+
+Ana sayfa `/`, yöntemler `/methods/`. Değişikliklerden sonra aynı klasörde çalıştırın.
+
+```sh
+npm run build
+npm run portable
+```
+
+İlk komut Astro denetimini ve iki statik sayfanın derlemesini yapar. İkincisi çevrimdışı açılabilen `portable/TBT.html` dosyasını üretir. Bu sürümde yöntemler `#methods` ile açılır. ZIP’te `node_modules`, `dist`, `.astro` ve `portable` yoktur. Geliştirme ve derleme `prototype/` içinde yapılır.
+
+## Repo haritası
+
+| Yol | İşlev |
+|---|---|
+| `prototype/src/pages/index.astro` | Açılış, araştırma bölümleri, yayın seçkisi, ekip ve iletişim. |
+| `prototype/src/pages/methods.astro` | [Ayrı yöntemler sayfası](docs/gorunumler/yontemler.jpg). Dört soru ve kısa yanıtlar. |
+| `prototype/src/components/Tissue.astro` | H&E metni, görseli, kaynak ve karşılaştırma penceresi. |
+| `prototype/src/components/Diagram.astro` | Yayımlanmış Şekil 3, 2c ve 5. |
+| `prototype/src/styles/main.css` | Tipografi, renk değişkenleri, `#in-vivo`, `.tissue-art`, `#micrograph`, azaltılmış hareket ve mobil düzen. |
+| `prototype/src/i18n/dict.ts`, `components/Text.astro` | Türkçe ve İngilizce içerik. Yeni görsel açıklamaları için ilgili sayfadaki `window.pairs` ve `data-alt` eşleşmesini de kontrol edin. |
+| `prototype/src/lib/behaviour.js`, `navigation.js` | Şekiller, büyütme, doku karşılaştırması, atlas, menü ve dil seçimi. |
+| `prototype/src/components/Protein.astro`, `Spatial.tsx`, `prototype/src/lib/viewer.js` | Yapısal görseller, WebGL etkileşimi ve sahne yönetimi. |
+| `prototype/scripts/portable.mjs` | Çevrimdışı HTML üretimi. Yeni dosya türü veya yol eklenirse gömme işlemini sınayın. |
+| `site/`, kökteki `public/`, `wrangler.jsonc` | Önceki V6 kaynakları, eski derlenmiş site ve dağıtım ayarları. Bu çalışmada korunuyor. |
+| `docs/v6-handoff.md`, `site/DESIGN.md`, `PRODUCT.md`, `GEMINI.md` | Önceki sürümün bağlamı. Eski tasarım notlarıyla yeni tercihleri karıştırmayın. |
+
+## Sanat yönetimi ve içerik kararları
+
+- Öncelikli ziyaretçi araştırmayı ve bulguları anlamak istiyor. TBT bir deneysel araştırma grubu. *In vitro*, *in silico* ve *in vivo* aynı laboratuvarda bir arada. PIN1 güncel bir araştırma konusu, grubun tek kimliği değil.
+- Kullanıcının verdiği yaklaşık ağırlıklar *in vitro* %50, *in silico* %40, *in vivo* %10. Sonrasında doku bölümünün büyütülmesini istedi. Bu yüzden oranlar artık sabit yükseklikler değil. 1440 × 900 ekranda doku yaklaşık 662 × 403 piksel alan kaplıyor. 700 piksel ve altında metnin altına, tam genişliğe geçiyor.
+- Üç satırlık [açılışta](docs/gorunumler/acilis.jpg) *In vitro* bakır, italik ve alt çizgisiz. Üniversite adını açılışa taşımayın. Newsreader ve Albert Sans, açık kâğıt, koyu mürekkep ve bakır tonu korunuyor. [İkinci protein](docs/gorunumler/acilis-ikinci.jpg) yumuşak geçişle geliyor. Açılışta ad, kod, kaynak satırı ve sürekli görünen denetim paneli yok.
+- 3WN7, KEAP1’in ilgili bölgesini ve NRF2 peptidini içeriyor. 1PIN tek başına PIN1. PIN1–NRF2 için yayımlanmış hesaplama Şekil 2c’de. Koyu bölümdeki 1PIN yüzeyinde bakır temas vurgusu açılıp kapanır. Biyolojik yapıları rastgele geometrilerle taklit etmeyin. Aynı anda tek WebGL tuvali çalışır. Azaltılmış hareket ve görünüm dışında durma korunmalı.
+- [Hücre göçü](docs/gorunumler/hucre-gocu.jpg) sağ yarıyı üstten alta dolduruyor. [Telefonda](docs/gorunumler/hucre-gocu-mobil.jpg) metnin altında tam genişlikte. Suluboya temsili. Mikroskop görüntüleri “Şekil 3’ü aç” düğmesinde. %58 sonucu yalnızca yayındaki 48. saat karşılaştırmasına ait.
+- Tekrarlanan kartlar, hazır bilim ikonları, göstermelik grafikler ve gereksiz hareket eklemeyin. Bir illüstrasyondan sonra bir makaledeki özgün veriyi incelemek mümkün olsun. Sferoid illüstrasyonu ertelendi.
+- Ana sayfada [üç yayın özeti](docs/gorunumler/yayinlar.jpg) ve DOI bağlantıları var. Yöntemleri ayrı tutun. Proje aşamaları, yöntemlerle eşleştirilmiş araştırma planları, iç envanter, bütçeler, taslak başvurular ve yayımlanmamış bileşik kodları sitede yer almamalı. Kullanıcı özellikle gruba ait ayrıntıları azaltmak istedi. Doğrulanmamış dergi çeyreklerini eklemeyin.
+
+## Konfokal görüntüler ve doku
+
+Kültürdeki endotel hücreleri *in vitro* kapsamına giriyor. Yayımlanmamış görüntüler, bunlardan alınan kesitler ve sonuçlar projenin dışında tutuluyor. Kullanıcı bunları inceleme için paylaşsa bile depoya eklemeyin veya yayımlamayın. Ana sayfadaki hücre göçü bulgusunun kaynak görseli korunuyor. *In vivo* bölümündeki H&E kesiti için kaynak, lisans ve kullanım bilgisi `prototype/README.md` dosyasında bulunuyor.
+
+Kökte `node studies/pack.mjs` komutu, tarayıcıda yerel kadraj ve renk karşılaştırması için `studies/Konfokal.html` dosyasını oluşturur. Bu araç Astro derlemesinin dışında tutuluyor. H&E renkleri yalnızca görsel referans olarak gösteriliyor. Araç seçilen PNG, JPEG veya WebP dosyasını kaydetmiyor, ağ üzerinden göndermiyor ve renklendirmiyor.
+
+Kökte `node studies/pack.mjs --folder` çalıştırmak `studies/Klasor.html` üretir. Bu ayrı çevrimdışı araç, seçilen klasördeki LIF dosyalarının konumunu kullanıcıya gösterir. TIFF ve BigTIFF dizinleri ile OME ve ImageJ üst verilerinde Z, C, T bilgilerini arar. Ayrı dosyalardaki Z numaralarını tahmin olarak işaretler. İlk taramada görüntüleri çözmez. Derinlik etiketleri, verilerin eksiksiz veya net olduğunu kanıtlamaz. Yalnızca kullanıcının gözden geçirdiği isimsiz teknik özet paylaşılabilir. Her iki araç da ana siteden ayrı kalmalı.
+
+“Kesitleri incele” düğmesi, Z ve C bilgisi bulunan uyumlu 8 bit, üç kanallı, tek zaman noktalı ImageJ TIFF dosyalarını yalnızca yerel tarayıcıda açar. Bir kerede tek derinliğe ait kanallar tutulur. Tek kanallar gri tonlarda, birlikte gösterim C1 kırmızı, C2 yeşil, C3 mavi olacak şekilde yapay renklerle gösterilir. Bu renkler özgün boya bilgisi değildir. “Seriyi kontrol et” yalnızca seçilen seride okunamayan veya tamamı sıfır olan sayfaları denetler. Görsel kaliteyi doğrulamaz. Klasör sonuçlarındaki toplu kontrol düğmesi bütün uyumlu serileri kullanıcı isteğiyle dosya dosya tarar. Tekil ve toplu kontrollerin kendi “Kontrol sonucunu kopyala” düğmesi bulunur. Klasör özeti ayrı kalır. Dosya adları ve görüntüler kopyalanmaz. Sonuçlar siteye gönderilmez.
+
+Kökte `node studies/pack.mjs --review` ile `studies/Inceleme.html` üretilir. Bu araçta kullanıcı kendi cihazında uygun ImageJ Z serilerinin üç kanalına ait küçük gri tonlu önizlemeler ile merkezi ayrıntıları oluşturup ZIP olarak indirebilir. ZIP, görüntü verisi içerir. Kendiliğinden gönderilmez. İsimler ve kaynak üst verileri pakete girmez, piksellere gömülmüş etiketler kalabilir. Kullanıcı özel bir inceleme için önizlemeleri sohbetle paylaşsa bile bunları repoya veya siteye eklemeyin.
+
+## Son kontrol ve yayın
+
+- Astro denetimi 19 dosyada 0 hata, 0 uyarı ve 0 ipucu verdi. TR ve EN için Chromium’da 320–2560 piksel arasında 16 ekran boyutu denendi. Gerçek cihaz ve Safari denetimi yapılmadı.
+- Tekrar denerken ana sayfada taşma, telefonda menü, dil geçişi, yöntemler sayfasından geri dönüş, yayın açma, Şekil 3/2c/5 ve H&E pencerelerini kontrol edin. Doku büyütülmüşken iki görünüm aynı kaydırma konumunda kalmalı. Esc odağı açan düğmeye döndürmeli.
+- Çevrimdışı sürümü de sınayın. 3B görüntünün açılması ve kapanması, “Temaslar”, ekrandan çıkan animasyonların durması ve azaltılmış hareket önemli. DOI ve dış kaynak bağlantıları internet gerektirir.
+- Prototipte `noindex` açık. Canlıya geçiş ayrı bir karar. Kökteki `public/` üzerine prototipi doğrudan kopyalamayın. Mevcut rotalar, yönlendirmeler, dil seçimi, zorunlu fon atıfları, arama, sosyal paylaşım bilgileri ve indeksleme yayın öncesinde gözden geçirilmeli.

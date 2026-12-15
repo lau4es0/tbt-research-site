@@ -1,0 +1,165 @@
+---
+import '../styles/main.css';
+import Masthead from '../components/Masthead.astro';
+import navigation from '../lib/navigation.js?raw';
+import Tissue from '../components/Tissue.astro';
+import Spatial from '../components/Spatial';
+import Protein from '../components/Protein.astro';
+import Text from '../components/Text.astro';
+import Diagram from '../components/Diagram.astro';
+import {site} from '../data/site';
+import {members} from '../data/people';
+import {publications} from '../data/publications';
+import {copy} from '../i18n/dict';
+import behaviour from '../lib/behaviour.js?raw';
+const scale = [
+ ['silico','In silico','#in-silico'],
+ ['vitro','In vitro','#in-vitro'],
+ ['vivo','In vivo','#in-vivo']
+] as const;
+const pin=publications.find(p=>p.key==='tumer2025pin1nrf2')!;
+const sel=publications.find(p=>p.key==='tumer2024selb1')!;
+const microglia=publications.find(p=>p.key==='tumer2024strigolactones')!;
+const chosen=[sel,pin,microglia];
+const findings=['migrationFinding','bindingFinding','inflammationFinding'] as const;
+const archive=publications.filter(p=>!chosen.includes(p));
+---
+<!doctype html>
+<html lang="tr">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="theme-color" content="#f1f0ef"/>
+  <meta name="description" content={copy.lead[0]}/>
+  <link rel="icon" href="data:,"/>
+  <title>{site.name}</title>
+  <script is:inline>
+   try { const choice=localStorage.getItem('tbt-concept-lang'); if(choice==='en'||choice==='tr') document.documentElement.lang=choice; } catch {}
+  </script>
+ </head>
+ <body id="top">
+  <a href="#main" class="skip"><Text id="skip"/></a>
+  <Masthead/>
+  <main id="main">
+   <div class="hero-frame">
+   <div class="hero span">
+    <div class="intro">
+     <h1 class="approaches" lang="la">{scale.map(([id,label,target])=>
+        <a class={id} href={target}>{label}<span>.</span></a>
+      )}</h1>
+     <p class="lead"><Text id="lead"/></p>
+     <a class="explore" href="#in-vitro"><span class="arrow down" aria-hidden="true"></span><Text id="explore"/></a>
+    </div>
+    <div class="atlas">
+      <div class="atlas-stage">
+        <div class="sheet-model"><Protein model="keap"/></div>
+        <div class="sheet-model" hidden><Protein model="fold"/></div>
+      </div>
+      <div class="atlas-controls" hidden>
+        <button type="button" class="next-model">
+          <span class="arrow" aria-hidden="true"></span>
+          <span class="sr"><Text id="nextModel"/></span>
+        </button>
+        <button type="button" class="playback">
+          <i aria-hidden="true"></i>
+          <span class="sr"><Text id="playTurn"/></span><span class="sr"><Text id="pauseTurn"/></span>
+        </button>
+      </div>
+    </div>
+   </div>
+   </div>
+   <div id="findings">
+    <section id="in-vitro" class="feature" aria-labelledby="finding-topo">
+      <div class="story">
+       <p class="chapter">In vitro</p>
+       <h2 id="finding-topo"><Text id="cellQuestion"/><br/><em><Text id="cellQuestion2"/></em></h2>
+       <p class="prose"><Text id="cellResult"/></p>
+       <div class="cell-result"><strong><Text id="resultValue"/></strong><p><Text id="cellMore"/></p></div>
+       <div class="source-row">
+        <a class="text-button" href={'https://doi.org/'+sel.doi} target="_blank" rel="noopener">{sel.journal}, {sel.year}<span class="arrow up-right" aria-hidden="true"></span></a>
+        <Diagram/>
+       </div>
+      </div>
+      <figure class="watercolour">
+        <img width="1536" height="1024" data-alt="cellAlt" alt={copy.cellAlt[0]} src="/art/cells.webp" loading="lazy" decoding="async"/>
+      </figure>
+    </section>
+    <Tissue/>
+    <section id="in-silico" class="dark" aria-labelledby="finding-pin1">
+     <div class="span feature">
+      <div class="story">
+       <p class="chapter">In silico</p>
+       <h2 id="finding-pin1"><Text id="pinQuestion"/><br/><em><Text id="pinQuestion2"/></em></h2>
+       <p class="prose"><Text id="pinResult"/></p>
+       <div class="source-row">
+        <a class="text-button" href={'https://doi.org/'+pin.doi} target="_blank" rel="noopener">{pin.journal}, {pin.year}<span class="arrow up-right" aria-hidden="true"></span></a>
+        <Diagram pose/>
+        <Diagram pin/>
+       </div>
+      </div>
+      <div class="visual">
+       <Protein model="contact"/>
+      </div>
+     </div>
+    </section>
+   </div>
+   <section id="publications">
+    <div class="span works">
+     <div class="works-head">
+      <h2><Text id="selected"/></h2>
+      <a class="text-button" href={site.profiles[0].href} target="_blank" rel="noopener"><Text id="allpub"/><span class="arrow up-right" aria-hidden="true"></span></a>
+     </div>
+     <div id="publist">
+      {chosen.map((paper,i)=>
+        <details class="paper featured-paper">
+         <summary>
+          <span class="year">{paper.year}</span>
+          <div><h3><Text id={findings[i]}/></h3><span class="journal">{paper.journal}</span></div>
+          <span class="plus" aria-hidden="true">+</span>
+         </summary>
+         <div class="citation">
+          <cite lang="en">{paper.title}</cite>
+          <a class="text-button" href={'https://doi.org/'+paper.doi} target="_blank" rel="noopener"><Text id="readPaper"/><span class="arrow up-right" aria-hidden="true"></span></a>
+         </div>
+        </details>
+      )}
+      {archive.map((paper)=>
+       <a href={'https://doi.org/'+paper.doi} class="paper archive-paper" target="_blank" rel="noopener" hidden>
+        <span class="year">{paper.year}</span>
+        <div><h3>{paper.title}</h3><span class="journal">{paper.journal}</span></div>
+        <span class="arrow up-right" aria-hidden="true"></span>
+       </a>)}
+     </div>
+     <button class="text-button more" aria-expanded="false" aria-controls="publist" hidden><span class="plus" aria-hidden="true">+</span><span><Text id="morepub"/></span><span><Text id="lesspub"/></span></button>
+    </div>
+   </section>
+   <section class="span team" id="team">
+    <h2><Text id="team"/></h2>
+    <div class="people">
+     {members.map((m,i)=>
+      <figure>
+       <img loading="lazy" width={m.width} height={m.height} src={m.photo} alt=""/>
+       <figcaption><b>{i===0?'Prof. Dr. ':''}{m.name}</b><span><Text id={i===0?'pi':m.role}/></span></figcaption>
+      </figure>
+     )}
+    </div>
+   </section>
+  </main>
+  <footer class="dark" id="contact">
+   <div class="span">
+    <div class="end">
+     <a href={'mailto:'+site.email}>{site.email}<span class="arrow up-right" aria-hidden="true"></span></a>
+     <div><b>TBT Research Group</b><p><Text id="dept"/></p><p><Text id="university"/></p><p><Text id="address"/></p></div>
+    </div>
+    <div class="last"><nav>{[site.profiles[0],site.profiles[1]].map(item=><a href={item.href} rel="noopener" target="_blank">{item.label}</a>)}<a href={site.instagram} rel="noopener" target="_blank">Instagram</a></nav>
+     <a href="#top"><Text id="return"/><span class="arrow up" aria-hidden="true"></span></a>
+    </div>
+   </div>
+  </footer>
+  <script is:inline define:vars={{labels:{caption2:copy.caption2,caption5:copy.caption5,caption3:copy.caption3,cellAlt:copy.cellAlt,tissueAlt:copy.tissueAlt,tissueOriginalAlt:copy.tissueOriginalAlt,lead:copy.lead}}}>window.pairs = labels;</script>
+  <script is:inline set:html={navigation}></script>
+  <script is:inline set:html={behaviour}></script>
+  <div class="sr" id="rotation-instructions"><Text id="hint"/></div><div id="engine" hidden><Spatial client:only="react"/></div>
+ </body>
+</html>

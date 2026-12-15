@@ -1,0 +1,6 @@
+---
+import {copy,type Key} from '../i18n/dict';
+interface Props { id: Key }
+const pair=copy[Astro.props.id];
+---
+<span lang="tr">{pair[0]}</span><span lang="en">{pair[1]}</span>

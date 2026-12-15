@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Kesit önizlemeleri · TBT</title>
+<style>
+/* FONTS */
+/* BASE */
+main{gap:6vw;grid-template-columns: .91fr 1.09fr}
+h1{font-size:clamp(58px,6.6vw,110px)}
+.intro{max-width:29em}
+#grid{width:100%;display:block;background:var(--ink)}
+#ready{align-self:start}
+select{width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--rule);font:inherit;color:var(--ink);background:none;margin:6px 0 16px;border-radius:0}
+#save{display:inline-block;text-decoration:none;font-weight:600}
+label{font-size:14px;color:var(--muted)}
+#clear{margin-left:0}
+#summary{margin-bottom:20px}
+#empty{padding-top:12px}
+#progress{margin:14px 0 0;accent-color:var(--copper);width:100%;height:8px}
+#instructions{margin-top:18px;color:var(--ink)}
+@media(max-width:920px){main{grid-template-columns:1fr}h1{font-size:clamp(43px,10.7vw,83px)}}
+</style>
+</head>
+<body>
+<header><div class="logo"><b>TBT</b>Research<br>Group</div><span>Özel inceleme · Yalnızca bu cihazda</span></header>
+<main>
+ <article>
+   <p class="topic">Konfokal mikroskopi</p>
+   <h1>Kesitleri<br> <em>bir araya getir.</em></h1>
+   <p class="intro">Klasörü seç. Tarayıcın her serinin optik kesitlerini ve merkezden alınan ayrıntıları tek bir ZIP dosyasında toplasın.</p>
+   <div class="row actions">
+    <input type="file" multiple webkitdirectory id="directory" hidden autocomplete="off">
+    <input type="file" multiple accept=".tif,.tiff,.btf,.tf2,.tf8" id="files" hidden autocomplete="off">
+    <button id="choose" class="primary">Klasör seç <b aria-hidden="true">+</b></button>
+    <button id="pick">Dosya seç</button>
+    <a class="primary" id="save" hidden download="Kesitler.zip">ZIP’i indir</a>
+    <button id="clear" hidden>Temizle</button>
+   </div>
+   <p id="notice" role="status"></p>
+   <progress hidden id="progress" aria-label="İşlem ilerlemesi"></progress>
+   <p id="instructions" hidden>ZIP’i paylaşmak istersen önce sağdaki görüntüleri kontrol et. Dosyayı sohbete kendin ekleyene kadar içeriği Codex göremez.</p>
+   <p class="help">Tarayıcı “Yükle” diyebilir. Araç verileri bu cihazda işler, sunucuya göndermez. Sayfa açılınca internet bağlantını kesebilirsin.</p>
+ </article>
+ <section>
+  <div id="empty">
+   <div class="entry"><h3>Tek klasör, tek dosya</h3><p>Z bilgisi olan üç kanallı 8 bit ImageJ serileri için her kanalı ayrı bir sayfada görürsün. Ortadaki üç kesitten ayrıca aynı bölgenin yakın planı alınır.</p></div>
+   <div class="entry"><h3>Görüntüler ZIP’e girer</h3><p>ZIP, yayımlanmamış görüntülerinin küçültülmüş kopyalarını ve merkezden kesilen parçaları içerir. Orijinal TIFF’ler, dosya adları, yollar ve TIFF açıklamaları eklenmez.</p></div>
+   <div class="entry"><h3>Paylaşım senin elinde</h3><p>Görüntülerin üzerine yazılmış kimlikler veya etiketler görünebilir. Yalnızca paylaşma iznin olan görüntüleri seç.</p></div>
+  </div>
+  <div id="ready" hidden>
+    <p id="summary"></p>
+    <label for="list">ZIP içeriğini gözden geçir</label>
+    <select id="list"></select>
+    <img id="grid" alt="Seçilen kesitlerin karşılaştırma sayfası">
+    <p class="help">Gri tonlu JPEG önizlemeler görsel değerlendirme içindir. Tek tek kesitlere farklı parlaklık ayarı uygulanmaz.</p>
+  </div>
+ </section>
+</main>
+<footer><span>ImageJ · 8 bit · 3 kanal</span><span>Orijinal kayıtlar değişmez.</span></footer>
+<script>
+'use strict';
+/* REVIEW */
+</script>
+</body>
+</html>

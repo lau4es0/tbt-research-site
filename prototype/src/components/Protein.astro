@@ -1,0 +1,36 @@
+---
+import Text from './Text.astro';
+interface Props { model: 'keap'|'fold'|'contact'; }
+const {model} = Astro.props;
+const surface = model === 'contact';
+const structure = model === 'keap' ? '3WN7' : '1PIN';
+---
+<figure class:list={['protein',surface?'surface':model]} data-model={model}>
+  <div class="plate">
+    <div class="image-space">
+      <img class="molecule" src={'/art/'+model+'.webp'} alt="" width="1092" height="840" loading={surface?'lazy':'eager'} fetchpriority={model==='keap'?'high':'auto'} />
+      {!surface && <video class="turn" data-src={'/art/'+model+'.mp4'} muted playsinline loop preload="none" aria-hidden="true"></video>}
+      <span class="sr">{surface ? <Text id="surfaceAlt"/> : <Text id="ribbonAlt"/>}</span>
+    </div>
+    <div class="canvas-holder"></div>
+    <span class="drag-hint"><Text id="gesture"/></span>
+    <div class="zoom" hidden>
+      <button type="button" data-action="out">−<span class="sr"><Text id="smaller"/></span></button>
+      <button type="button" data-action="origin"><Text id="reset"/></button>
+      <button type="button" data-action="in">+<span class="sr"><Text id="larger"/></span></button>
+    </div>
+  </div>
+  <figcaption class="plate-caption">
+    {surface && <a href={'https://www.rcsb.org/structure/'+structure} rel="noopener" target="_blank">PIN1 · PDB {structure} <span class="arrow up-right" aria-hidden="true"></span></a>}
+    {surface && <button type="button" class="highlight" aria-pressed="true">
+      <Text id="contactLabel"/>
+    </button>}
+    <button type="button" class="toggle3d" hidden aria-pressed="false">
+      <i aria-hidden="true"></i>
+      <span class:list={['start', {sr:!surface}]}><Text id="open3d"/></span>
+      <span class:list={['stop', {sr:!surface}]}><Text id="close3d"/></span>
+      <span class:list={['loading', {sr:!surface}]}><Text id="wait"/></span>
+    </button>
+  </figcaption>
+  <div class="notice" role="status" hidden><Text id="fallback"/></div>
+</figure>

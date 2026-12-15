@@ -1,3 +1,11 @@
+# TBT · Suluboya tasarım çalışması
+
+**[Güncel devir notu](handoff.md)** · [Prototip ve kaynaklar](prototype/README.md)
+
+Ana sayfa tasarımına `prototype/` dizininde devam edin. Aşağıdaki eski yayınlama notları V6 sitesine aittir. Bu dalın ana sayfa prototipi ayrı tutuluyor.
+
+---
+
 # TBT Research Group — site
 
 Bu depo iki şey tutar: sitenin **kaynağını** `site/` klasöründe ve

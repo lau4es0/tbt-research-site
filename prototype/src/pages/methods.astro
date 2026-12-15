@@ -1,0 +1,45 @@
+---
+import '../styles/main.css';
+import Masthead from '../components/Masthead.astro';
+import Text from '../components/Text.astro';
+import navigation from '../lib/navigation.js?raw';
+import {copy} from '../i18n/dict';
+import {site} from '../data/site';
+const techniques = ['cytometry','blot','spheroid','docking'] as const;
+---
+<!doctype html>
+<html lang="tr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="description" content={copy.methodsIntro[0]}/>
+  <link rel="icon" href="data:,"/>
+  <title>{copy.methods[0]} · {site.name}</title>
+  <script is:inline>
+   try { if(localStorage.getItem('tbt-concept-lang')==='en') document.documentElement.lang='en'; } catch {}
+  </script>
+ </head>
+ <body id="top">
+  <a href="#main" class="skip"><Text id="skip"/></a>
+  <Masthead prefix="/"/>
+  <main id="main">
+   <section id="methods" class="span" aria-labelledby="methods-title">
+    <header>
+     <h1 id="methods-title"><Text id="methods"/></h1>
+     <p class="prose"><Text id="methodsIntro"/></p>
+    </header>
+    {techniques.map((key)=>
+     <article>
+      <p class="chapter"><Text id={key}/></p>
+      <h2><Text id={`${key}Q` as const}/></h2>
+      <p class="prose"><Text id={`${key}A` as const}/></p>
+     </article>
+    )}
+    <a class="text-button" href="/#top"><span class="arrow" aria-hidden="true"></span><Text id="home"/></a>
+   </section>
+  </main>
+  <script is:inline define:vars={{lead:copy.methodsIntro,methods:copy.methods}}>window.pairs={lead,methods};</script>
+  <script is:inline set:html={navigation}></script>
+ </body>
+</html>

@@ -1,0 +1,20 @@
+---
+import Text from './Text.astro';
+import {site} from '../data/site';
+interface Props { prefix?:string }
+const {prefix=''}=Astro.props;
+---
+  <header class="topline span">
+   <a href={prefix+'#top'} class="brand" aria-label={site.name}><b>TBT</b><span>Research<br/>Group</span></a>
+   <nav id="site-nav" aria-label="Ana menü / Navigation">
+    <a href={prefix+'#findings'}><Text id="research"/></a>
+    <a href={prefix+'#publications'}><Text id="papers"/></a>
+    <a href={prefix+'#team'}><Text id="lab"/></a>
+    <a href="/methods/"><Text id="methods"/></a>
+    <a href={prefix+'#contact'}><Text id="contact"/></a>
+   </nav>
+   <div class="bar-actions">
+    <div class="language"><button type="button" aria-label="Türkçe" data-lang="tr" aria-pressed="true">TR</button><i></i><button type="button" aria-label="English" data-lang="en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menubtn" aria-expanded="false" aria-controls="site-nav"><span><Text id="menu"/></span><span><Text id="close"/></span><i></i></button>
+   </div>
+  </header>

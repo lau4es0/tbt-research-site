@@ -1,0 +1,191 @@
+(() => {
+  const all = (s) => document.querySelectorAll(s);
+  const $ = (s) => document.querySelector(s);
+  // Reuse the page illustration in the viewer, including in the single-file edition.
+  const micrograph = $("#micrograph");
+  const original = micrograph.querySelector("img");
+  const painting = $(".tissue-art img").cloneNode();
+  micrograph.prepend(painting);
+  const views = all(".tissue-views button");
+  function showTissue(index) {
+    painting.hidden = index !== 0;
+    original.hidden = index !== 1;
+    views.forEach((button, i) =>
+      button.setAttribute("aria-pressed", String(i === index)),
+    );
+  }
+  views.forEach((button, i) => (button.onclick = () => showTissue(i)));
+  all("[data-figure]").forEach((trigger) => {
+    const dialog = $("#fig" + trigger.dataset.figure);
+    const zoom = dialog.querySelector(".magnify");
+    const sheet = dialog.querySelector(".sheet");
+    function enlarge(state) {
+      sheet.classList.toggle("enlarged", state);
+      zoom.setAttribute("aria-pressed", String(state));
+      sheet.scrollLeft = 0;
+      if (sheet === micrograph) {
+        sheet.scrollLeft = (sheet.scrollWidth - sheet.clientWidth) / 2;
+        sheet.scrollTop = (sheet.scrollHeight - sheet.clientHeight) / 3;
+      }
+    }
+    zoom.onclick = () => enlarge(!sheet.classList.contains("enlarged"));
+    trigger.onclick = () => {
+      if (sheet === micrograph) {
+        showTissue(0);
+        original.loading = "eager";
+      }
+      enlarge(false);
+      dialog.showModal();
+      dialog.querySelector(".scroll").scrollTop = 0;
+    };
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () =>
+      trigger.focus({ preventScroll: true }),
+    );
+  });
+  const more = $(".more");
+  more.hidden = false;
+  more.onclick = () => {
+    const expand = more.getAttribute("aria-expanded") === "false";
+    more.setAttribute("aria-expanded", String(expand));
+    all(".archive-paper").forEach((p) => (p.hidden = !expand));
+    if (!expand) $("#publications").scrollIntoView({ block: "start" });
+  };
+})();
+
+// One atlas, with a single timed change at a time. No rendering when off screen.
+(() => {
+  const atlas = document.querySelector(".atlas");
+  const controls = atlas.querySelector(".atlas-controls");
+  const panels = [...atlas.querySelectorAll(".sheet-model")];
+  const next = controls.querySelector(".next-model");
+  const pause = controls.querySelector(".playback");
+  const clips = panels.map((p) => p.querySelector(".turn"));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0,
+    inView = false,
+    timer,
+    switching = false;
+  let playing = !reduced.matches && !navigator.connection?.saveData;
+  controls.hidden = false;
+  const active = () =>
+    !!document.querySelector(".protein.is-live,.protein.is-loading");
+  function reconcile() {
+    clearTimeout(timer);
+    const ready =
+      playing &&
+      inView &&
+      !document.hidden &&
+      !active() &&
+      !document.querySelector("dialog[open]");
+    pause.classList.toggle("running", playing);
+    clips.forEach((v, i) => {
+      if (!ready || i !== current) {
+        v.pause();
+        return;
+      }
+      if (!v.hasAttribute("src") && v.canPlayType("video/mp4"))
+        v.src = v.dataset.src;
+      v.muted = true;
+      if (v.hasAttribute("src"))
+        v.play().catch(() => {
+          /* keep the still art */
+        });
+    });
+    if (ready)
+      timer = setTimeout(() => {
+        if (!atlas.querySelector(".atlas-stage :focus") && !switching)
+          select(1 - current, false);
+        else reconcile();
+      }, 12000);
+  }
+  function select(i, user) {
+    if (user) playing = false;
+    if (i === current) {
+      reconcile();
+      return;
+    }
+    const wasLive = active();
+    const previous = panels[current];
+    previous.querySelector("[aria-pressed=true], [aria-busy=true]")?.click();
+    current = i;
+    const fade = !wasLive && !reduced.matches && panels[i].animate;
+    panels.forEach((sheet, k) => {
+      sheet.getAnimations?.().forEach((a) => a.cancel());
+      sheet.hidden = k !== i && !fade;
+      sheet.inert = k !== i;
+      sheet.classList.toggle("outgoing", k !== i && !!fade);
+    });
+    if (fade) {
+      const duration = user ? 650 : 1400;
+      const out = previous.animate(
+        [{ opacity: 1 }, { opacity: 0, offset: 0.62 }, { opacity: 0 }],
+        { duration, easing: "ease-in-out" },
+      );
+      out.onfinish = () => {
+        if (previous !== panels[current]) {
+          previous.hidden = true;
+          previous.classList.remove("outgoing");
+        }
+      };
+      panels[i].animate(
+        [{ opacity: 0 }, { opacity: 0, offset: 0.22 }, { opacity: 1 }],
+        { duration, easing: "ease-in-out" },
+      );
+    }
+    reconcile();
+  }
+  next.onclick = () => {
+    next.focus({ preventScroll: true });
+    select(1 - current, true);
+  };
+  pause.onclick = () => {
+    if (!playing && active())
+      document
+        .querySelector(
+          ".protein [aria-pressed=true], .protein [aria-busy=true]",
+        )
+        ?.click();
+    playing = !playing;
+    reconcile();
+  };
+  for (const v of clips) {
+    v.onplaying = () => v.classList.add("ready");
+    v.onerror = () => v.classList.remove("ready");
+  }
+  const watch = new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.12;
+      reconcile();
+    },
+    { threshold: [0, 0.12] },
+  );
+  watch.observe(atlas);
+  const mutation = new MutationObserver(() => {
+    if (atlas.querySelector(".protein.is-loading,.protein.is-live"))
+      playing = false;
+    reconcile();
+  });
+  for (const el of document.querySelectorAll(".protein,dialog"))
+    mutation.observe(el, {
+      attributes: true,
+      attributeFilter: ["class", "open"],
+    });
+  document.addEventListener("visibilitychange", reconcile);
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) playing = false;
+    reconcile();
+  });
+  atlas.addEventListener("pointerdown", () => {
+    switching = true;
+  });
+  window.addEventListener("pointerup", () => {
+    switching = false;
+  });
+  window.addEventListener("pointercancel", () => {
+    switching = false;
+  });
+  reconcile();
+})();
