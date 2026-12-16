@@ -6,7 +6,7 @@ Ana sayfa ve ayrı `/methods/` sayfası bu paketin içindedir. TR ve EN metinler
 
 Öncelik *in vitro*, ardından *in silico* ve *in vivo*. İlk tasarımdaki %50, %40 ve %10 ağırlıkları anlatımdaki önceliği gösteriyor. Son düzenlemede histoloji büyütüldü. Bölüm yükseklikleri bu yüzdelere sabitlenmiyor. Hücre göçü suluboyası ve koyu zemindeki moleküler yüzey arasına normal prostat kesitinden uyarlanan suluboya yerleştirildi. Ölçüler `src/styles/main.css` içinde `#findings`, `--measure` ve `#in-vivo` üzerinden ayarlanır.
 
-Açılıştaki molekül görselleri bir projeyle ilişkilendirilmez. Yöntemler dört genel soruyla özetlenir. Üç seçili yayının bulgusu ilk bakışta görünür. Başlıklarına basınca özgün makale adı ve DOI bağlantısı açılır. Diğer yayınları listeye eklemek için “Diğer yayınları göster” düğmesini kullanın. Yayın arşivi Google Scholar'a gider. Konfokal inceleme dosyaları pakete dahil edilmedi.
+Açılıştaki molekül görselleri bir projeyle ilişkilendirilmez. Yöntemler dört genel soruyla özetlenir. Üç seçili yayının bulgusu ilk bakışta görünür. Başlıkları açınca kısa bir okuma ipucu, özgün makale adı ve DOI bağlantısı görünür. İlk iki yayından doğrudan Şekil 3A’daki hücre görüntülerine ve Şekil 5a’daki temas karşılaştırmasına geçilebilir. Mikroglia çalışmasının özetinde makalenin 2B paneline atıf yapılır. Diğer yayınları listeye eklemek için “Diğer yayınları göster” düğmesini kullanın. Yayın arşivi Google Scholar'a gider. Konfokal inceleme dosyaları pakete dahil edilmedi.
 
 Arama motoru indekslemesi kapalı bir prototiptir. Canlı sitedeki eski sayfaları değiştirmez. Yayın öncesinde kurumsal gereklilikleri ve mevcut yönlendirmeleri ayrıca gözden geçirin.
 
@@ -60,7 +60,7 @@ Ozleyen ve arkadaşları, *Scientific Reports*, 2025. [Makale](https://doi.org/1
 
 Açılıştaki ikinci yapı 1PIN’in A zinciridir. Hem kamera hareketi hem de etkileşimli şerit görünümü aynı yapıya dayanır. Bakır renk WW bölgesini vurgular. Kristalde çözülmemiş kalıntılar eklenmedi.
 
-In silico bölümündeki “Şekil 2c” düğmesi yayındaki hesaplamalı PIN1–NRF2 bağlanma modelinin özgün panelini gösterir. “Tüm şekil” ile orijinal şekil bütünüyle görüntülenebilir. Şekil 5 aynı bölümde bulunur. Araştırmacılar hesaplamalarında AlphaFold AF-Q13526-F1 modelini kullandı.
+In silico bölümündeki “Şekil 2c” düğmesi yayındaki hesaplamalı PIN1–NRF2 bağlanma modelinin özgün panelini gösterir. “Tüm şekil” ile orijinal şekil bütünüyle görüntülenebilir. Şekil 5a’da soldaki peptit seçimi değişirken ortak temaslar sağda sabit kalır. Görünümler, 1768 × 2363 piksellik özgün şeklin aynı ölçekteki kesitleridir. Kaynak dosya değişirse `main.css` içindeki `.pin-field` kadrajlarını denetleyin. “Tüm şekil” ile makaledeki diğer panellere de ulaşılır. Araştırmacılar hesaplamalarında AlphaFold AF-Q13526-F1 modelini kullandı.
 
 Ranganathan ve arkadaşları, *Cell*, 1997. [PDB 1PIN](https://www.rcsb.org/structure/1PIN) · [Makale](https://doi.org/10.1016/S0092-8674%2800%2980273-1)
 

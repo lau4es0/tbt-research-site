@@ -21,9 +21,14 @@ const scale = [
 const pin=publications.find(p=>p.key==='tumer2025pin1nrf2')!;
 const sel=publications.find(p=>p.key==='tumer2024selb1')!;
 const microglia=publications.find(p=>p.key==='tumer2024strigolactones')!;
-const chosen=[sel,pin,microglia];
-const findings=['migrationFinding','bindingFinding','inflammationFinding'] as const;
-const archive=publications.filter(p=>!chosen.includes(p));
+const features = [
+  { paper: sel, id: 'topo', finding: 'migrationFinding', guide: 'readMigration',
+    action: { figure: '3', entry: 'cell-pair', label: 'compareCells' } },
+  { paper: pin, id: 'pin1', finding: 'bindingFinding', guide: 'readBinding',
+    action: { figure: '5', entry: 'pin-pair', label: 'compareContacts' } },
+  { paper: microglia, id: 'nlrp3', finding: 'inflammationFinding', guide: 'readInflammation', action: null },
+] as const;
+const archive = publications.filter(p => !features.some(({paper}) => paper.key === p.key));
 ---
 <!doctype html>
 <html lang="tr">
@@ -112,23 +117,29 @@ const archive=publications.filter(p=>!chosen.includes(p));
       <a class="text-button" href={site.profiles[0].href} target="_blank" rel="noopener"><Text id="allpub"/><span class="arrow up-right" aria-hidden="true"></span></a>
      </div>
      <div id="publist">
-      {chosen.map((paper,i)=>
-        <details class="paper featured-paper">
+      {features.map(({paper,id,finding,guide,action})=>
+        <details class="paper featured-paper" id={'paper-'+id}>
          <summary>
           <span class="year">{paper.year}</span>
-          <div><h3><Text id={findings[i]}/></h3><span class="journal">{paper.journal}</span></div>
+          <div><h3><Text id={finding}/></h3><span class="journal">{paper.journal}</span></div>
           <span class="plus" aria-hidden="true">+</span>
          </summary>
          <div class="citation">
+          <p><Text id={guide}/></p>
           <cite lang="en">{paper.title}</cite>
-          <a class="text-button" href={'https://doi.org/'+paper.doi} target="_blank" rel="noopener"><Text id="readPaper"/><span class="arrow up-right" aria-hidden="true"></span></a>
+          <div class="paper-actions">
+           {action && <button type="button" class="text-button" data-figure={action.figure} data-entry={action.entry} aria-controls={'fig'+action.figure} aria-haspopup="dialog">
+             <Text id={action.label}/><span class="plus" aria-hidden="true">+</span>
+           </button>}
+           <a class="text-button" href={'https://doi.org/'+paper.doi} target="_blank" rel="noopener"><Text id="readPaper"/><span class="arrow up-right" aria-hidden="true"></span></a>
+          </div>
          </div>
         </details>
       )}
       {archive.map((paper)=>
        <a href={'https://doi.org/'+paper.doi} class="paper archive-paper" target="_blank" rel="noopener" hidden>
         <span class="year">{paper.year}</span>
-        <div><h3>{paper.title}</h3><span class="journal">{paper.journal}</span></div>
+        <div><h3 lang="en">{paper.title}</h3><span class="journal">{paper.journal}</span></div>
         <span class="arrow up-right" aria-hidden="true"></span>
        </a>)}
      </div>

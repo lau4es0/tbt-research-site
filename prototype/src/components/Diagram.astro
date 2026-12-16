@@ -1,5 +1,9 @@
 ---
 import Text from './Text.astro';
+import {copy} from '../i18n/dict';
+const fragments = [
+  ['fragmentOne','pinFirst'], ['fragmentTwo','pinSecond'], ['fragmentThree','pinThird']
+] as const;
 interface Props { pose?:boolean }
 const { pose = false } = Astro.props;
 const n = pose ? '2' : '5';
@@ -7,7 +11,7 @@ const fig = 'https://www.nature.com/articles/s41598-025-89342-0/figures/'+n;
 const label = pose?'view2':'view5';
 const desc = pose?'caption2':'caption5';
 ---
-<button class="text-button" type="button" data-figure={n} aria-haspopup="dialog">
+<button class="text-button" type="button" data-figure={n} data-entry={pose ? undefined : 'pin-pair'} aria-controls={'fig'+n} aria-haspopup="dialog">
  <Text id={label}/><span class="plus" aria-hidden="true">+</span>
 </button>
 <dialog id={'fig'+n} aria-labelledby={'title'+n}>
@@ -16,13 +20,47 @@ const desc = pose?'caption2':'caption5';
    <button class="magnify" type="button" aria-controls={'source'+n} aria-pressed="false">
      <span><Text id={pose?"fullFigure":"magnify"}/></span><span><Text id={pose?"showPanel":"fit"}/></span>
    </button>
-   <form method="dialog"><button aria-label="Kapat / Close" class="close" autofocus>×</button></form>
+   <form method="dialog"><button class="close" autofocus><span aria-hidden="true">×</span><span class="sr"><Text id="close"/></span></button></form>
  </header>
  <div class="scroll">
+   {!pose && (
+     <div class="pin-views" role="group" aria-labelledby="title5">
+       <button type="button" aria-pressed="true" aria-controls="pin-pair"><Text id="fig5a"/></button>
+       <button type="button" aria-pressed="false" aria-controls="pin-whole"><Text id="fullFigure"/></button>
+     </div>
+   )}
+   {!pose && (
+     <div id="pin-pair" hidden>
+       <fieldset>
+         <legend class="sr"><Text id="choosePeptide"/></legend>
+         {fragments.map(([labelKey], i) =>
+           <label>
+             <input type="radio" class="sr" name="peptide" value={i} checked={i === 0}/>
+             <Text id={labelKey}/>
+           </label>
+         )}
+       </fieldset>
+       <div class="pin-fields">
+         <figure>
+           <div class="pin-field" aria-hidden="true"></div>
+           <figcaption aria-live="polite" aria-atomic="true">{fragments.map(([,colour], i) =>
+             <span data-fragment={i}><Text id={colour}/></span>
+           )}</figcaption>
+         </figure>
+         <figure>
+           <div class="pin-field shared" aria-hidden="true"></div>
+           <figcaption><Text id="sharedContacts"/></figcaption>
+         </figure>
+       </div>
+       <p><Text id="pinGuide"/></p>
+     </div>
+   )}
+   <div id={pose ? 'pin-model' : 'pin-whole'}>
    <p><Text id={desc}/></p>
    {!pose && <p><Text id="pinCaption"/></p>}
-   <div class="sheet" id={'source'+n} tabindex="0"><img src={pose?'/art/fig2.png':'/art/fig5.png'} data-alt={desc} alt="" loading="lazy"/></div>
-   <p class="credit">Ozleyen et al., Scientific Reports (2025) · <Text id={pose?"detail":"origin"}/> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+   <div class="sheet" id={'source'+n} tabindex="0"><img src={pose?'/art/fig2.png':'/art/fig5.png'} data-alt={desc} alt={copy[desc][0]} loading="lazy"/></div>
+   </div>
+   <p class="credit">Ozleyen et al., Scientific Reports (2025) · {pose ? <Text id="detail"/> : <><span class="pin-detail"><Text id="pinCrop"/></span><span class="pin-original"><Text id="origin"/></span></>} · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
    <a href={fig} target="_blank" rel="noopener" class="text-button"><Text id="link"/><span class="arrow up-right" aria-hidden="true"></span></a>
  </div>
 </dialog>

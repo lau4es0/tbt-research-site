@@ -17,18 +17,30 @@
   views.forEach((button, i) => (button.onclick = () => showTissue(i)));
   const cells = $("#fig3");
   const source = $("#source3 img");
-  const cellViews = all(".cell-views button");
+  const pin = $("#fig5");
   $("#cell-art .sheet").append($(".watercolour img").cloneNode());
-  function showCells(id) {
-    cellViews.forEach((button) => {
+  function selectPanel(dialog, id) {
+    dialog.querySelectorAll(".cell-views button, .pin-views button").forEach((button) => {
       const panel = document.getElementById(button.getAttribute("aria-controls"));
       panel.hidden = panel.id !== id;
       button.setAttribute("aria-pressed", String(!panel.hidden));
     });
-    const comparing = id === "cell-pair";
-    const zoom = cells.querySelector(".magnify");
-    zoom.hidden = comparing;
+    const zoom = dialog.querySelector(".magnify");
+    zoom.hidden = !document.getElementById(id).querySelector(".sheet");
     zoom.setAttribute("aria-controls", id);
+    if (dialog === pin) {
+      if (id === "pin-pair") {
+        pin.querySelectorAll(".pin-field:empty").forEach((field) => {
+          const image = $("#source5 img").cloneNode();
+          image.removeAttribute("data-alt");
+          image.alt = "";
+          image.loading = "eager";
+          field.append(image);
+        });
+      }
+      return;
+    }
+    const comparing = id === "cell-pair";
     $(".cell-credit").hidden = id === "cell-art";
     $(".crop-note").hidden = !comparing;
     $(".full-note").hidden = comparing;
@@ -92,8 +104,8 @@
     }
     function setView(id) {
       enlarge(false);
-      if (dialog === cells) {
-        showCells(id);
+      if (dialog === cells || dialog === pin) {
+        selectPanel(dialog, id);
         sheet = document.getElementById(id).querySelector(".sheet");
       } else if (sheet === micrograph) {
         showTissue(0);
@@ -101,13 +113,11 @@
       }
       scroller.scrollTop = 0;
     }
-    if (dialog === cells) {
-      cellViews.forEach((button) => {
-        button.onclick = () => setView(button.getAttribute("aria-controls"));
-      });
-    }
+    dialog.querySelectorAll(".cell-views button, .pin-views button").forEach((button) => {
+      button.onclick = () => setView(button.getAttribute("aria-controls"));
+    });
     dialog.querySelectorAll("#micrograph, #cell-art .sheet").forEach((art) => inspect(art, enlarge));
-    zoom.onclick = () => enlarge(!sheet.classList.contains("enlarged"));
+    zoom.onclick = () => { if (sheet) enlarge(!sheet.classList.contains("enlarged")); };
     all('[data-figure="' + dialog.id.slice(3) + '"]').forEach((trigger) => {
       trigger.onclick = () => {
         opener = trigger;
