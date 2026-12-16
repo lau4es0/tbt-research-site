@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>TBT · Özgün görseller</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#152532;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:1150px;padding:clamp(16px,5vw,68px)}
+header{font:36px Georgia,serif;letter-spacing:-2px;padding-bottom:14px;border-bottom:1px solid #15253236}
+h1{font:normal clamp(38px,6vw,72px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:32px 0 16px}
+em{color:#9a4a2e}p{max-width:58ch;margin:0 0 18px}
+button,input{font:inherit;accent-color:#9a4a2e}button,::file-selector-button{border:none;border-radius:0;padding:10px 14px;font:inherit;color:#faf9f6;background:#152532;cursor:pointer}
+::file-selector-button{margin-right:14px}#file{max-width:100%;color:#575550}button:disabled{opacity:.55;cursor:auto}
+#status{margin:22px 0 8px;color:#575550}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-block:1px solid #15253236}
+#export{background:#9a4a2e;margin-left:auto}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 18px;margin-top:24px}
+label{cursor:pointer;display:block}img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;display:block;margin-bottom:9px;background:#f5f3ee}
+label:has(input:checked) img{outline:1px solid #9a4a2e;outline-offset:3px}
+input[type=checkbox]{width:1.2em;height:1.2em;vertical-align:middle;margin:0 9px 2px 0}
+small{display:block;margin:4px 0 0 28px;color:#575550}button:focus-visible,input:focus-visible{outline:2px solid #9a4a2e;outline-offset:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>TBT</header>
+<h1>Özgün <em>görseller</em></h1>
+<p>Eski TBT.html dosyasını seç. Araç, doku bölümünde bulduğu görselleri işaretler. Kaydetmek istediklerini seçip ZIP olarak indirebilirsin.</p>
+<p>Dosya cihazında kalır. Görsellerin boyutları ve dosya biçimleri korunur.</p>
+<input id="file" type="file" accept=".html,.htm,text/html" aria-label="TBT.html dosyasını seç">
+<p id="status" role="status"></p>
+<div id="controls" class="controls" hidden>
+<button id="tissues" type="button">Doku</button>
+<button id="clear" type="button">Seçimi kaldır</button>
+<button id="export" type="button" disabled>ZIP indir</button>
+</div>
+<div id="list"></div>
+</main>
+<script>
+// Treat the HTML as text. Do not load its scripts, frames or linked resources.
+function embeddedPictures(source) {
+  const marker = /data:image\/(webp|png|jpe?g|gif|avif);base64,/gi;
+  const seen = new Set(), images = [];
+  const from = source.search(/<section\b[^>]*\bid\s*=\s*["']?in-vivo\b/i);
+  const end = from < 0 ? -1 : source.indexOf('</section>', from);
+  const digits = /[A-Za-z0-9+/]+={0,2}/y;
+  let match;
+  while ((match = marker.exec(source))) {
+    digits.lastIndex = marker.lastIndex;
+    const chunk = digits.exec(source);
+    if (!chunk) continue;
+    marker.lastIndex = digits.lastIndex;
+    const encoded = chunk[0];
+    const ext = match[1].toLowerCase().replace('jpeg', 'jpg');
+    if (seen.has(encoded) || encoded.length % 4 === 1) continue;
+    const wanted = from !== -1 && match.index >= from && (end < 0 || match.index < end);
+    const label = 'tbt-' + (wanted ? 'doku-' : '') + String(images.length + 1).padStart(2, '0') + '.' + ext;
+    seen.add(encoded);
+    images.push({label, encoded, wanted, url: match[0] + encoded});
+  }
+  return images;
+}
+function unpack(source) {
+  const s = atob(source);
+  const bytes = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+  return bytes;
+}
+
+// Reuse studies/zip.js so this copy can also run offline by itself.
+function archive(items) {
+  const table=Uint32Array.from({length:256},(_,index)=>{
+    for(let j=0;j<8;j++)index=(index&1)?(0xedb88320^(index>>>1)):index>>>1;
+    return index;
+  });
+  const body=[],directory=[];
+  let at=0, size=0;
+  function field(n){return new DataView(new ArrayBuffer(n))}
+  for(const {name,data} of items) {
+    const file=new TextEncoder().encode(name);
+    let crc=0xffffffff;
+    for(let i=0;i<data.length;i++)crc=(crc>>>8)^table[(crc^data[i])&255];
+    const header=field(30);
+    header.setUint32(0,0x04034b50,true);header.setUint16(4,20,true);
+    header.setUint16(12,33,true);header.setUint32(14,crc^0xffffffff,true);
+    header.setUint32(18,data.length,true);header.setUint32(22,data.length,true);
+    header.setUint16(26,file.length,true);
+    body.push(header,file,data);
+    const entry=field(46);entry.setUint32(0,0x02014b50,true);entry.setUint16(4,20,true);
+    new Uint8Array(entry.buffer,6,26).set(new Uint8Array(header.buffer,4,26));
+    entry.setUint32(42,at,true);directory.push(entry,file);
+    size+=46+file.length;at+=30+file.length+data.length;
+  }
+  const end=field(22);
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,items.length,true);end.setUint16(10,items.length,true);
+  end.setUint32(12,size,true);end.setUint32(16,at,true);
+  return new Blob([...body,...directory,end],{type:'application/zip'});
+}
+
+const byId = id => document.getElementById(id);
+const input = byId('file'), list = byId('list'), message = byId('status'), save = byId('export');
+let items = [], request = 0;
+function update() {
+  const n = items.filter(item => item.check.checked).length;
+  save.disabled = n === 0;
+  save.textContent = n ? 'ZIP indir (' + n + ')' : 'ZIP indir';
+}
+function selectTissues(active) {
+  for (const item of items) item.check.checked = active && item.wanted && !item.check.disabled;
+  update();
+}
+byId('tissues').onclick = () => selectTissues(true);
+byId('clear').onclick = () => selectTissues(false);
+input.onchange = async () => {
+  const run = ++request, file = input.files[0];
+  items = [];
+  list.replaceChildren();
+  byId('controls').hidden = true;
+  message.textContent = '';
+  if (!file) return;
+  if (file.size > 120 * 1024 ** 2) {message.textContent = '120 MB veya daha küçük bir HTML seç.'; return}
+  message.textContent = 'Görseller aranıyor…';
+  try {
+    const source = await file.text();
+    if (run !== request) return;
+    items = embeddedPictures(source);
+    if (!items.length) {message.textContent = 'Gömülü görsel bulunamadı. Çevrimdışı TBT.html dosyasını seç.'; return}
+    let valid = 0, pending = items.length;
+    const render = () => {
+      message.textContent = pending ? 'Görseller denetleniyor…' :
+        valid + ' görsel açıldı.' + (valid < items.length ? ' Açılamayan görsel sayısı ' + (items.length - valid) + '.' : '') +
+        (items.some(i => i.wanted && !i.check.disabled) ? ' Doku bölümündeki görseller önceden seçildi.' : ' Kaydetmek istediğin görselleri işaretle.');
+      if (!pending) {
+        byId('tissues').hidden = !items.some(i => i.wanted && !i.check.disabled);
+        byId('controls').hidden = !valid;
+      }
+      update();
+    };
+    for (const item of items) {
+      const label = document.createElement('label'), check = document.createElement('input'), details = document.createElement('small');
+      const photo = new Image();
+      item.check = check;
+      check.type = 'checkbox';
+      check.disabled = true;
+      check.onchange = update;
+      photo.alt = '';
+      photo.onload = () => {
+        if (run !== request) return;
+        valid++; pending--;
+        details.textContent = photo.naturalWidth + ' × ' + photo.naturalHeight + ' px';
+        check.disabled = false;
+        check.checked = item.wanted;
+        render();
+      };
+      photo.onerror = () => {
+        if (run !== request) return;
+        pending--;
+        label.hidden = true;
+        render();
+      };
+      label.append(photo, check, item.label, details);
+      list.append(label);
+      photo.src = item.url;
+    }
+  } catch {
+    if (run === request) message.textContent = 'Dosya okunamadı. HTML dosyasını tekrar seç.';
+  }
+};
+save.onclick = () => {
+  const entries = items.filter(i => i.check.checked && !i.check.disabled);
+  if (!entries.length) return;
+  try {
+    const packed = archive(entries.map(i => ({name:i.label, data:unpack(i.encoded)})));
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(packed);
+    link.download = 'TBT-gorseller.zip';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  } catch {message.textContent = 'ZIP oluşturulamadı. Daha az görsel seçerek tekrar dene.'}
+};
+</script>
+</body>
+</html>

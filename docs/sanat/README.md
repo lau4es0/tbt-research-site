@@ -1,4 +1,7 @@
-# Dokudan üç ayrıntı
+# Doku yakın planları · Alternatif çizimler
+
+**Tasarım kararı**  
+Kullanıcı eski `TBT.html` sürümündeki görselleri seçti. Aşağıdaki üç çalışma yalnızca alternatif olarak saklanıyor. Prototipte eski sürümün çizimlerini ve kadrajlarını koruyun. [Görsel aktarım notu](../../handoff.md#özgün-görseller)
 
 Hücre göçü çizimindeki boşluk, gözün hücrelerin kenarında dolaşmasına izin veriyordu. Bu dizide aynı etkiyi bir bezin kıvrımında, damar duvarında ve beyincik korteksindeki iki tabakanın sınırında aradık.
 

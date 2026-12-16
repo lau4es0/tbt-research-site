@@ -2,13 +2,19 @@
 
 **Yeni sohbette işe buradan başlayın.** Bu repo kopyasındaki güncel site `prototype/` klasöründedir. Önce [üç araştırma bölümüne birlikte bakın](docs/gorunumler/hesaplama.jpg), [açılışı](docs/gorunumler/acilis.jpg) ve [mobil dokuyu](docs/gorunumler/doku-mobil.jpg) inceleyin. Ardından [prototip notlarını ve görsel kaynaklarını](prototype/README.md) okuyun. Kullanıcıyla Türkçe konuşun. Çalışma bir sanat yönetimi prototipidir. Canlı tbtresearch.org değiştirilmedi.
 
+## Özgün görseller
+
+Kullanıcı, kendi paylaştığı çevrimdışı `TBT.html` sürümünün görsellerini tercih etti. Sonradan üretilen üç JPEG yalnızca taslak. Görselleri yeniden üretmeyin. Önceki HTML içindeki özgün dosyaları ve kadrajları kullanın. Güncel ekip bölümünü ve hücre göçü karşılaştırmasını koruyun.
+
+Bu seçim kaydedildiğinde sohbetteki ek henüz okunamamıştı. Aktarımın tamamlandığını doğrulamak için prototipin görselleriyle kaynak HTML içindeki görsellerin dosya içeriklerini karşılaştırın. Kaynak HTML’yi çalıştırmadan, gömülü görselleri doğrudan ayıklayın. Dosyalar gerektiğinde [TBT-Gorseller.html](studies/TBT-Gorseller.html) ile de yerel olarak alınabilir. Aracı indirip tarayıcıda açın ve eski HTML’yi seçin. Araç, `#in-vivo` içindeki görselleri işaretler. Önizlemeleri kontrol edip gerekirse diğerlerini seçin. ZIP, seçilen görsellerin gömülü dosya biçimini korur. Görsellerin açıklamalarını, sırasını ve kaynaklarını asıl HTML üzerinden doğrulayın.
+
 ## Kurtarma dalı
 
 Bu sürüm, `suluboya` dalının `953500ce` kaydından oluşturulan `kurtarma-ekip` dalında bulunuyor. Ana tasarımın bakır ve kırık beyaz renkleri korunuyor. Eski ekran görüntüleri, ekibin ve hücre göçü penceresinin yeni hâlinden önce çekildi.
 
 - **Ekip** bölümünde Prof. Dr. Tuğba Boyuneğmez Tümer’in eğitim geçmişi Türkçe ve İngilizce olarak iki cümlede özetleniyor. İsimle birlikte bir yöneticilik etiketi kullanmayın. Bir portreye dokunarak özgün rengi ve kadrajı görebilirsiniz.
 - **Hücre göçü** bölümünde çizime basınca suluboya açılır. “Karşılaştır” seçeneği Şekil 3A’daki kontrol ve SelB‑1 gruplarını başlangıçta ve 48. saatte yan yana gösterir. “Şekil 3’ü aç” özgün şekle gider.
-- **[Doku yakın planları](docs/sanat/README.md)** yeniden çizildi. Prostat, arteriyol ve beyincik için 1536 × 1024 piksellik üç yeni JPEG `docs/sanat/` içinde. Bunlar eski dosyaların birebir kopyası değil. Çizimler henüz prototipe eklenmedi. H&E boyamasından esinlenen bu üç yorumu gerçek bir kesitle bire bir karşılaştırılabilir gibi sunmayın. Bu dalda mevcut genel prostat suluboyası ile H&E mikrografı korunuyor. Önceki özel çalışma ortamındaki `TBT-Hucre-Devir.zip` veya `TBT-Hucre-Devir.bundle` bulunursa önce `docs/sanat/`, `prototype/public/art/`, `Tissue.astro`, `tissues.ts` ve ilgili metin ve etkileşimleri karşılaştırın. Yeni ekip bölümünü koruyun. Çizimler deney verisi değildir.
+- **[Alternatif doku çalışmaları](docs/sanat/README.md)** arşivde duruyor. Prostat, arteriyol ve beyincik için 1536 × 1024 piksellik üç yeni JPEG `docs/sanat/` içinde. Bunlar eski dosyaların birebir kopyası değil. Çizimler henüz prototipe eklenmedi. H&E boyamasından esinlenen bu üç yorumu gerçek bir kesitle bire bir karşılaştırılabilir gibi sunmayın. Bu dalda mevcut genel prostat suluboyası ile H&E mikrografı korunuyor. Önceki özel çalışma ortamındaki `TBT-Hucre-Devir.zip` veya `TBT-Hucre-Devir.bundle` bulunursa önce `docs/sanat/`, `prototype/public/art/`, `Tissue.astro`, `tissues.ts` ve ilgili metin ve etkileşimleri karşılaştırın. Yeni ekip bölümünü koruyun. Çizimler deney verisi değildir.
 
 ## Prostat görseli
 

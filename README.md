@@ -2,7 +2,7 @@
 
 **[Kaynak ZIP’ini indir](https://github.com/lau4es0/tbt-research-site/archive/refs/heads/kurtarma-ekip.zip)** · **[Güncel devir notu](handoff.md)** · [Prototip ve kaynaklar](prototype/README.md)
 
-Bu dalda ekip bölümü ve hücre göçü karşılaştırması yer alır. Doku bölümünde genel prostat suluboyası ve kaynak H&E kesiti vardır. [Yeniden çizilen üç yakın plan](docs/sanat/README.md) tasarım incelemesi için arşive eklendi.
+Bu dalda ekip bölümü ve hücre göçü karşılaştırması yer alır. Doku bölümünde genel prostat suluboyası ve kaynak H&E kesiti vardır. Görsel seçiminde kullanıcının `TBT.html` sürümü esas alınacak. [Üç yeni çizim](docs/sanat/README.md) yalnızca arşivde tutuluyor.
 
 Ana sayfa tasarımına `prototype/` dizininde devam edin. Aşağıdaki eski yayınlama notları V6 sitesine aittir. Bu dalın ana sayfa prototipi ayrı tutuluyor.
 
