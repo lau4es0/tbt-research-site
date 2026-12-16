@@ -8,7 +8,7 @@ Bu sürüm, `suluboya` dalının `953500ce` kaydından oluşturulan `kurtarma-ek
 
 - **Ekip** bölümünde Prof. Dr. Tuğba Boyuneğmez Tümer’in eğitim geçmişi Türkçe ve İngilizce olarak iki cümlede özetleniyor. İsimle birlikte bir yöneticilik etiketi kullanmayın. Bir portreye dokunarak özgün rengi ve kadrajı görebilirsiniz.
 - **Hücre göçü** bölümünde çizime basınca suluboya açılır. “Karşılaştır” seçeneği Şekil 3A’daki kontrol ve SelB‑1 gruplarını başlangıçta ve 48. saatte yan yana gösterir. “Şekil 3’ü aç” özgün şekle gider.
-- **Geri alınamayan görseller** arasında arteriyol, prostat ve beyincik yakın planları var. Bu dalda mevcut genel prostat suluboyası ile H&E mikrografı korunuyor. Önceki özel çalışma ortamındaki `TBT-Hucre-Devir.zip` veya `TBT-Hucre-Devir.bundle` bulunursa önce `docs/sanat/`, `prototype/public/art/`, `Tissue.astro`, `tissues.ts` ve ilgili metin ve etkileşimleri karşılaştırın. Yeni ekip bölümünü koruyun. Çizimler deney verisi değildir.
+- **[Doku yakın planları](docs/sanat/README.md)** yeniden çizildi. Prostat, arteriyol ve beyincik için 1536 × 1024 piksellik üç yeni JPEG `docs/sanat/` içinde. Bunlar eski dosyaların birebir kopyası değil. Çizimler henüz prototipe eklenmedi. H&E boyamasından esinlenen bu üç yorumu gerçek bir kesitle bire bir karşılaştırılabilir gibi sunmayın. Bu dalda mevcut genel prostat suluboyası ile H&E mikrografı korunuyor. Önceki özel çalışma ortamındaki `TBT-Hucre-Devir.zip` veya `TBT-Hucre-Devir.bundle` bulunursa önce `docs/sanat/`, `prototype/public/art/`, `Tissue.astro`, `tissues.ts` ve ilgili metin ve etkileşimleri karşılaştırın. Yeni ekip bölümünü koruyun. Çizimler deney verisi değildir.
 
 ## Prostat görseli
 
