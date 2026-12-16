@@ -2,7 +2,15 @@
 
 **Yeni sohbette işe buradan başlayın.** Bu repo kopyasındaki güncel site `prototype/` klasöründedir. Önce [üç araştırma bölümüne birlikte bakın](docs/gorunumler/hesaplama.jpg), [açılışı](docs/gorunumler/acilis.jpg) ve [mobil dokuyu](docs/gorunumler/doku-mobil.jpg) inceleyin. Ardından [prototip notlarını ve görsel kaynaklarını](prototype/README.md) okuyun. Kullanıcıyla Türkçe konuşun. Çalışma bir sanat yönetimi prototipidir. Canlı tbtresearch.org değiştirilmedi.
 
-## Nerede kaldık?
+## Kurtarma dalı
+
+Bu sürüm, `suluboya` dalının `953500ce` kaydından oluşturulan `kurtarma-ekip` dalında bulunuyor. Ana tasarımın bakır ve kırık beyaz renkleri korunuyor. Eski ekran görüntüleri, ekibin ve hücre göçü penceresinin yeni hâlinden önce çekildi.
+
+- **Ekip** bölümünde Prof. Dr. Tuğba Boyuneğmez Tümer’in eğitim geçmişi Türkçe ve İngilizce olarak iki cümlede özetleniyor. İsimle birlikte bir yöneticilik etiketi kullanmayın. Bir portreye dokunarak özgün rengi ve kadrajı görebilirsiniz.
+- **Hücre göçü** bölümünde çizime basınca suluboya açılır. “Karşılaştır” seçeneği Şekil 3A’daki kontrol ve SelB‑1 gruplarını başlangıçta ve 48. saatte yan yana gösterir. “Şekil 3’ü aç” özgün şekle gider.
+- **Geri alınamayan görseller** arasında arteriyol, prostat ve beyincik yakın planları var. Bu dalda mevcut genel prostat suluboyası ile H&E mikrografı korunuyor. Önceki özel çalışma ortamındaki `TBT-Hucre-Devir.zip` veya `TBT-Hucre-Devir.bundle` bulunursa önce `docs/sanat/`, `prototype/public/art/`, `Tissue.astro`, `tissues.ts` ve ilgili metin ve etkileşimleri karşılaştırın. Yeni ekip bölümünü koruyun. Çizimler deney verisi değildir.
+
+## Prostat görseli
 
 Kullanıcı, hücre göçü suluboyasındaki kadar güçlü bir kompozisyon ve bir doku uzmanının tanıyabileceği prostat mimarisi istedi. Son sürümde eski retina şeridi kaldırıldı. **Normal prostat H&E kesitinden uyarlanan suluboya** büyütüldü. Bu bölümde yeni bir deney sonucu açıklanmıyor. Son tasarım henüz kullanıcı veya histoloji uzmanı tarafından onaylanmadı.
 
@@ -13,17 +21,15 @@ Kullanıcı, hücre göçü suluboyasındaki kadar güçlü bir kompozisyon ve b
 
 ## Yeni hesaba aktarma
 
-**TBT-Devir.zip** açıldığında bu dosyanın yanında `prototype/`, `site/`, `public/`, `docs/` ve `studies/` görünür. ZIP, deponun okunabilir dosyalarını içerir. GitHub bağlantısı veya eski sohbet gerekmez. Kod düzenleme için ZIP yeterlidir. Yalnızca HTML veya ekran görüntüsü yüklenirse kaynak kod eksik kalır.
+[Kaynak ZIP’ini indir](https://github.com/lau4es0/tbt-research-site/archive/refs/heads/kurtarma-ekip.zip). Özel depoya erişimi olan GitHub hesabında oturum açmak gerekir. ZIP’i açtığınızda kökteki `handoff.md` ve `prototype/` klasörüyle devam edin. Özel kodu ve geçmişi herkese açık paylaşmayın.
 
-Git geçmişi istenirse ayrıca verilen **TBT-Devir.bundle** dosyasını ZIP’in dışındaki boş bir çalışma dizininde açın.
+Git geçmişi için depoyu yeni bir klasöre klonlayabilirsiniz.
 
 ```sh
-git clone --branch suluboya TBT-Devir.bundle tbt
+git clone --branch kurtarma-ekip https://github.com/lau4es0/tbt-research-site.git tbt
 cd tbt
 git status --short --branch
 ```
-
-Özel [lau4es0/tbt-research-site](https://github.com/lau4es0/tbt-research-site) deposunun `main` dalındaki `7889626` temel alındı. Bu teslimdeki `suluboya` yerel bir dal. GitHub’a gönderilmedi. Çevrimiçi `main` tek başına güncel prototipi vermez. Yeni ChatGPT hesabına GitHub yetkileri otomatik taşınmaz. Özel depoya güncel erişim gerekirse yeni hesapta yetkili GitHub hesabının bu depo için bağlanması gerekir. Bundle ile klonlama sonrasında `origin` bir yerel dosyadır. Özel kaynakları ve geçmişi kamuya açmayın.
 
 ## Yerel çalıştırma
 
@@ -51,7 +57,9 @@ npm run portable
 | `prototype/src/pages/index.astro` | Açılış, araştırma bölümleri, yayın seçkisi, ekip ve iletişim. |
 | `prototype/src/pages/methods.astro` | [Ayrı yöntemler sayfası](docs/gorunumler/yontemler.jpg). Dört soru ve kısa yanıtlar. |
 | `prototype/src/components/Tissue.astro` | H&E metni, görseli, kaynak ve karşılaştırma penceresi. |
-| `prototype/src/components/Diagram.astro` | Yayımlanmış Şekil 3, 2c ve 5. |
+| `prototype/src/components/Team.astro` | Portreler, eğitim geçmişi ve akademik profiller. |
+| `prototype/src/components/CellStudy.astro` | Hücre göçü suluboyası, Şekil 3A karşılaştırması ve özgün Şekil 3. |
+| `prototype/src/components/Diagram.astro` | PIN1 makalesinde Şekil 2c ve 5. |
 | `prototype/src/styles/main.css` | Tipografi, renk değişkenleri, `#in-vivo`, `.tissue-art`, `#micrograph`, azaltılmış hareket ve mobil düzen. |
 | `prototype/src/i18n/dict.ts`, `components/Text.astro` | Türkçe ve İngilizce içerik. Yeni görsel açıklamaları için ilgili sayfadaki `window.pairs` ve `data-alt` eşleşmesini de kontrol edin. |
 | `prototype/src/lib/behaviour.js`, `navigation.js` | Şekiller, büyütme, doku karşılaştırması, atlas, menü ve dil seçimi. |
@@ -84,7 +92,7 @@ Kökte `node studies/pack.mjs --review` ile `studies/Inceleme.html` üretilir. B
 
 ## Son kontrol ve yayın
 
-- Astro denetimi 19 dosyada 0 hata, 0 uyarı ve 0 ipucu verdi. TR ve EN için Chromium’da 320–2560 piksel arasında 16 ekran boyutu denendi. Gerçek cihaz ve Safari denetimi yapılmadı.
+- Bu kurtarma sürümünde Astro derlemesi ve tarayıcı testi henüz yapılmadı. Önce `prototype/` içinde `npm ci`, `npm run build` ve `npm run portable` çalıştırın. İki dilde portreleri, çalışma alanında dokunma ve klavye ile büyütmeyi ve Şekil 3’ün iki açılış yolunu sınayın.
 - Tekrar denerken ana sayfada taşma, telefonda menü, dil geçişi, yöntemler sayfasından geri dönüş, yayın açma, Şekil 3/2c/5 ve H&E pencerelerini kontrol edin. Doku büyütülmüşken iki görünüm aynı kaydırma konumunda kalmalı. Esc odağı açan düğmeye döndürmeli.
 - Çevrimdışı sürümü de sınayın. 3B görüntünün açılması ve kapanması, “Temaslar”, ekrandan çıkan animasyonların durması ve azaltılmış hareket önemli. DOI ve dış kaynak bağlantıları internet gerektirir.
 - Prototipte `noindex` açık. Canlıya geçiş ayrı bir karar. Kökteki `public/` üzerine prototipi doğrudan kopyalamayın. Mevcut rotalar, yönlendirmeler, dil seçimi, zorunlu fon atıfları, arama, sosyal paylaşım bilgileri ve indeksleme yayın öncesinde gözden geçirilmeli.

@@ -15,35 +15,111 @@
     );
   }
   views.forEach((button, i) => (button.onclick = () => showTissue(i)));
-  all("[data-figure]").forEach((trigger) => {
-    const dialog = $("#fig" + trigger.dataset.figure);
+  const cells = $("#fig3");
+  const source = $("#source3 img");
+  const cellViews = all(".cell-views button");
+  $("#cell-art .sheet").append($(".watercolour img").cloneNode());
+  function showCells(id) {
+    cellViews.forEach((button) => {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      panel.hidden = panel.id !== id;
+      button.setAttribute("aria-pressed", String(!panel.hidden));
+    });
+    const comparing = id === "cell-pair";
+    const zoom = cells.querySelector(".magnify");
+    zoom.hidden = comparing;
+    zoom.setAttribute("aria-controls", id);
+    $(".cell-credit").hidden = id === "cell-art";
+    $(".crop-note").hidden = !comparing;
+    $(".full-note").hidden = comparing;
+    if (id !== "cell-art" && !source.hasAttribute("src")) {
+      source.src = source.dataset.src;
+    }
+    if (comparing) {
+      all(".cell-field:empty").forEach((field) => {
+        const crop = source.cloneNode();
+        crop.removeAttribute("data-alt");
+        crop.alt = "";
+        field.append(crop);
+      });
+    }
+  }
+  // Touchscreens scroll natively. Mouse dragging pans a magnified sheet.
+  function inspect(sheet, enlarge) {
+    let drag;
+    sheet.addEventListener("dragstart", (event) => event.preventDefault());
+    sheet.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0 ||
+          !sheet.classList.contains("enlarged") || event.target.tagName !== "IMG") return;
+      sheet.setPointerCapture(event.pointerId);
+      drag = { x: event.clientX + sheet.scrollLeft, y: event.clientY + sheet.scrollTop };
+    });
+    sheet.addEventListener("pointermove", (event) => {
+      if (!drag || !sheet.hasPointerCapture(event.pointerId)) return;
+      sheet.scrollLeft = drag.x - event.clientX;
+      sheet.scrollTop = drag.y - event.clientY;
+    });
+    sheet.addEventListener("lostpointercapture", () => { drag = null; });
+    sheet.addEventListener("click", (event) => {
+      if (sheet.classList.contains("enlarged") || event.target.tagName !== "IMG") return;
+      const rect = event.target.getBoundingClientRect();
+      enlarge(true, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+      sheet.focus({preventScroll: true});
+    });
+    sheet.addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (["+", "=", "-"].includes(event.key)) {
+        event.preventDefault();
+        enlarge(event.key !== "-");
+      }
+    });
+  }
+
+  all('dialog[id^="fig"]').forEach((dialog) => {
     const zoom = dialog.querySelector(".magnify");
-    const sheet = dialog.querySelector(".sheet");
-    function enlarge(state) {
-      sheet.classList.toggle("enlarged", state);
+    const scroller = dialog.querySelector(".scroll");
+    let opener;
+    let sheet = dialog.querySelector(".sheet");
+    function enlarge(state, x, y) {
       zoom.setAttribute("aria-pressed", String(state));
-      sheet.scrollLeft = 0;
-      if (sheet === micrograph) {
-        sheet.scrollLeft = (sheet.scrollWidth - sheet.clientWidth) / 2;
-        sheet.scrollTop = (sheet.scrollHeight - sheet.clientHeight) / 3;
+      if (!sheet) return;
+      sheet.classList.toggle("enlarged", state);
+      sheet.scrollLeft = sheet.scrollTop = 0;
+      if (state && (sheet === micrograph || sheet.closest("#cell-art"))) {
+        sheet.scrollLeft = sheet.scrollWidth * (x ?? (sheet === micrograph ? 0.5 : 0.24)) - sheet.clientWidth / 2;
+        sheet.scrollTop = sheet.scrollHeight * (y ?? (sheet === micrograph ? 0.5 : 0.31)) - sheet.clientHeight / 2;
       }
     }
-    zoom.onclick = () => enlarge(!sheet.classList.contains("enlarged"));
-    trigger.onclick = () => {
-      if (sheet === micrograph) {
+    function setView(id) {
+      enlarge(false);
+      if (dialog === cells) {
+        showCells(id);
+        sheet = document.getElementById(id).querySelector(".sheet");
+      } else if (sheet === micrograph) {
         showTissue(0);
         original.loading = "eager";
       }
-      enlarge(false);
-      dialog.showModal();
-      dialog.querySelector(".scroll").scrollTop = 0;
-    };
+      scroller.scrollTop = 0;
+    }
+    if (dialog === cells) {
+      cellViews.forEach((button) => {
+        button.onclick = () => setView(button.getAttribute("aria-controls"));
+      });
+    }
+    dialog.querySelectorAll("#micrograph, #cell-art .sheet").forEach((art) => inspect(art, enlarge));
+    zoom.onclick = () => enlarge(!sheet.classList.contains("enlarged"));
+    all('[data-figure="' + dialog.id.slice(3) + '"]').forEach((trigger) => {
+      trigger.onclick = () => {
+        opener = trigger;
+        setView(trigger.dataset.entry);
+        dialog.showModal();
+        scroller.scrollTop = 0;
+      };
+    });
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
-    dialog.addEventListener("close", () =>
-      trigger.focus({ preventScroll: true }),
-    );
+    dialog.addEventListener("close", () => opener?.focus({preventScroll: true}));
   });
   const more = $(".more");
   more.hidden = false;

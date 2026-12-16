@@ -1,18 +1,18 @@
 ---
 import Text from './Text.astro';
-interface Props { pin?:boolean; pose?:boolean }
-const { pin = false, pose = false } = Astro.props;
-const n = pose ? '2' : pin ? '5' : '3';
-const fig = n==='3'?'https://pmc.ncbi.nlm.nih.gov/articles/PMC11342340/#fig3':'https://www.nature.com/articles/s41598-025-89342-0/figures/'+n;
-const label = pose?'view2':pin?'view5':'view3';
-const desc = pose?'caption2':pin?'caption5':'caption3';
+interface Props { pose?:boolean }
+const { pose = false } = Astro.props;
+const n = pose ? '2' : '5';
+const fig = 'https://www.nature.com/articles/s41598-025-89342-0/figures/'+n;
+const label = pose?'view2':'view5';
+const desc = pose?'caption2':'caption5';
 ---
 <button class="text-button" type="button" data-figure={n} aria-haspopup="dialog">
  <Text id={label}/><span class="plus" aria-hidden="true">+</span>
 </button>
 <dialog id={'fig'+n} aria-labelledby={'title'+n}>
  <header>
-   <h3 id={'title'+n}><Text id={pose?'fig2':pin?'fig5':'fig3'}/></h3>
+   <h3 id={'title'+n}><Text id={pose?'fig2':'fig5'}/></h3>
    <button class="magnify" type="button" aria-controls={'source'+n} aria-pressed="false">
      <span><Text id={pose?"fullFigure":"magnify"}/></span><span><Text id={pose?"showPanel":"fit"}/></span>
    </button>
@@ -20,9 +20,9 @@ const desc = pose?'caption2':pin?'caption5':'caption3';
  </header>
  <div class="scroll">
    <p><Text id={desc}/></p>
-   {pin && <p><Text id="pinCaption"/></p>}
-   <div class="sheet" id={'source'+n} tabindex="0"><img src={pose?'/art/fig2.png':pin?'/art/fig5.png':'/art/pc3.png'} data-alt={desc} alt="" loading="lazy"/></div>
-   <p class="credit">{n!=='3'?'Ozleyen et al., Scientific Reports (2025)':'Dönmez et al., ACS Bio & Med Chem Au (2024)'} · <Text id={pose?"detail":"origin"}/> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+   {!pose && <p><Text id="pinCaption"/></p>}
+   <div class="sheet" id={'source'+n} tabindex="0"><img src={pose?'/art/fig2.png':'/art/fig5.png'} data-alt={desc} alt="" loading="lazy"/></div>
+   <p class="credit">Ozleyen et al., Scientific Reports (2025) · <Text id={pose?"detail":"origin"}/> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
    <a href={fig} target="_blank" rel="noopener" class="text-button"><Text id="link"/><span class="arrow up-right" aria-hidden="true"></span></a>
  </div>
 </dialog>

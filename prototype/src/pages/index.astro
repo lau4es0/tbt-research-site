@@ -2,13 +2,14 @@
 import '../styles/main.css';
 import Masthead from '../components/Masthead.astro';
 import navigation from '../lib/navigation.js?raw';
+import CellStudy from '../components/CellStudy.astro';
 import Tissue from '../components/Tissue.astro';
 import Spatial from '../components/Spatial';
 import Protein from '../components/Protein.astro';
 import Text from '../components/Text.astro';
 import Diagram from '../components/Diagram.astro';
 import {site} from '../data/site';
-import {members} from '../data/people';
+import Team from '../components/Team.astro';
 import {publications} from '../data/publications';
 import {copy} from '../i18n/dict';
 import behaviour from '../lib/behaviour.js?raw';
@@ -78,12 +79,12 @@ const archive=publications.filter(p=>!chosen.includes(p));
        <div class="cell-result"><strong><Text id="resultValue"/></strong><p><Text id="cellMore"/></p></div>
        <div class="source-row">
         <a class="text-button" href={'https://doi.org/'+sel.doi} target="_blank" rel="noopener">{sel.journal}, {sel.year}<span class="arrow up-right" aria-hidden="true"></span></a>
-        <Diagram/>
+        <button class="text-button" type="button" data-figure="3" data-entry="source3" aria-controls="fig3" aria-haspopup="dialog">
+         <Text id="view3"/><span class="plus" aria-hidden="true">+</span>
+        </button>
        </div>
       </div>
-      <figure class="watercolour">
-        <img width="1536" height="1024" data-alt="cellAlt" alt={copy.cellAlt[0]} src="/art/cells.webp" loading="lazy" decoding="async"/>
-      </figure>
+      <CellStudy/>
     </section>
     <Tissue/>
     <section id="in-silico" class="dark" aria-labelledby="finding-pin1">
@@ -95,7 +96,7 @@ const archive=publications.filter(p=>!chosen.includes(p));
        <div class="source-row">
         <a class="text-button" href={'https://doi.org/'+pin.doi} target="_blank" rel="noopener">{pin.journal}, {pin.year}<span class="arrow up-right" aria-hidden="true"></span></a>
         <Diagram pose/>
-        <Diagram pin/>
+        <Diagram/>
        </div>
       </div>
       <div class="visual">
@@ -134,17 +135,7 @@ const archive=publications.filter(p=>!chosen.includes(p));
      <button class="text-button more" aria-expanded="false" aria-controls="publist" hidden><span class="plus" aria-hidden="true">+</span><span><Text id="morepub"/></span><span><Text id="lesspub"/></span></button>
     </div>
    </section>
-   <section class="span team" id="team">
-    <h2><Text id="team"/></h2>
-    <div class="people">
-     {members.map((m,i)=>
-      <figure>
-       <img loading="lazy" width={m.width} height={m.height} src={m.photo} alt=""/>
-       <figcaption><b>{i===0?'Prof. Dr. ':''}{m.name}</b><span><Text id={i===0?'pi':m.role}/></span></figcaption>
-      </figure>
-     )}
-    </div>
-   </section>
+   <Team/>
   </main>
   <footer class="dark" id="contact">
    <div class="span">

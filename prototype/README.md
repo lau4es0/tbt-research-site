@@ -32,6 +32,10 @@ npm run portable
 
 Sayfa yapıları `src/pages/index.astro` ve `src/pages/methods.astro`, çeviriler `src/i18n/dict.ts`, ekip ve yayın bilgileri `src/data/` altındadır. Sayfa Türkçe açılır ve ziyaretçinin son seçtiği dili tarayıcıda saklar.
 
+## Ekip ve portreler
+
+`src/components/Team.astro` mevcut yedi fotoğrafı kullanır. İmleç üzerinde durunca renkler görünür. Dokunarak ya da klavyede boşluk tuşuyla özgün kadraja geçilebilir. Fotoğraf dosyaları değiştirilmedi. Prof. Dr. Tuğba Boyuneğmez Tümer'in eğitim ve araştırma yılları önceki siteye ait `site/src/data/leader.ts` dosyasından alındı.
+
 ## Açılış ve etkileşim
 
 İki şerit görünümü açılışta 12 saniyede bir yumuşak geçişle birbirinin yerini alır. İlk görünümde protein adları, kodları ve açıklamaları yer almaz. Kaynaklar aşağıda verilmiştir. Geçişler ve oynatma denetimleri `src/lib/behaviour.js` içinde tanımlanır.
@@ -67,6 +71,8 @@ Koyu zeminli araştırma bölümünde Şekil 5a’da bildirilen yedi ortak temas
 Dönmez ve arkadaşları, *ACS Bio & Med Chem Au*, 2024. [Makale](https://doi.org/10.1021/acsbiomedchemau.4c00027) · [Şekil 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC11342340/#fig3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Hücre göçünü gösteren suluboya, yapay zekâ ile oluşturulmuş temsili bir illüstrasyondur. Masaüstünde sağ kenar boyunca bölümün tamamını kaplar. Dar ekranlarda metnin altında özgün en boy oranıyla tam genişlikte gösterilir. %58 değeri makaledeki 48. saat karşılaştırmasından alınmıştır. “Şekil 3’ü aç” düğmesiyle mikroskop görüntüleri ve sonuçlar yayımlandığı biçimiyle incelenebilir.
+
+“Karşılaştır” sekmesinde `pc3.png` üzerinde dört eşit 120 × 110 piksellik alan görünür. Görüntüler Şekil 3A’nın kontrol ve 5,9 µM SelB‑1 gruplarından alınmıştır. Sütunlar grupları, satırlar başlangıç ve 48. saat görüntülerini gösterir. Sarı çizgiler özgün şekle aittir. Yüzde, makalenin sonuç metninden gelir. Kadrajlar `src/components/CellStudy.astro` içindedir.
 
 ### Histoloji ve In vivo
 

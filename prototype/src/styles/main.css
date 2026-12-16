@@ -540,8 +540,7 @@ h2 em {
 #publications {
   background: var(--pale);
 }
-.works,
-.team {
+.works {
   padding-block: clamp(62px, 6vw, 108px);
 }
 .works-head,
@@ -553,8 +552,7 @@ h2 em {
   justify-content: space-between;
   align-items: center;
 }
-.works-head,
-.team h2 {
+.works-head {
   margin-bottom: clamp(24px, 3vw, 54px);
 }
 .paper {
@@ -605,33 +603,6 @@ h2 em {
 .more[aria-expanded="true"] > span:nth-child(2),
 .more[aria-expanded="false"] > span:nth-child(3) {
   display: none;
-}
-.people {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 1.65vw;
-}
-.people img {
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-.people figcaption {
-  margin-top: 15px;
-}
-.people b {
-  display: block;
-  line-height: 1.27;
-  font-size: clamp(16px, 1.19vw, 21px);
-  letter-spacing: -0.02em;
-  font-weight: 585;
-}
-.people figcaption > span {
-  display: block;
-  color: var(--soft);
-  font-size: 14px;
-  margin-top: 6px;
 }
 .end {
   padding-block: clamp(42px, 5vw, 97px);
@@ -782,10 +753,6 @@ h2 {
   .surface .plate-caption {
     margin-inline: 0;
   }
-  .people {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 34px 20px;
-  }
 }
 @media (max-width: 960px) {
   :root {
@@ -897,9 +864,6 @@ h2 {
   .toggle3d {
     gap: 7px;
   }
-  .people {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 @media (max-width: 700px) {
   :root {
@@ -929,8 +893,7 @@ h2 {
     font-size: 13px;
   }
   .feature,
-  .works,
-  .team {
+  .works {
     padding-block: 55px;
   }
   #in-silico .story {
@@ -995,20 +958,6 @@ h2 {
   }
   .paper .journal {
     font-size: 14px;
-  }
-  .people {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 14px;
-  }
-  .people b {
-    font-size: 16px;
-  }
-  .people figcaption {
-    margin-top: 10px;
-  }
-  .people figcaption > span {
-    margin-top: 2px;
-    font-size: 13px;
   }
   .end {
     align-items: start;
@@ -1501,24 +1450,24 @@ h2 {
   z-index: 1;
   cursor: zoom-in;
 }
-#figtissue {
+:is(#figtissue, #fig3) {
   width: min(94%, 940px);
   background: var(--pale);
 }
-#figtissue .scroll {
+:is(#figtissue, #fig3) .scroll {
   padding-block: 6px 20px;
 }
-.tissue-views {
+:is(.tissue-views, .cell-views) {
   display: flex;
   justify-content: center;
   gap: clamp(12px, 2.5vw, 36px);
 }
-.tissue-views button {
+:is(.tissue-views, .cell-views) button {
   min-height: 46px;
   font: 440 clamp(17px, 1.6vw, 24px)/1.2 var(--serif);
   border-bottom: 1px solid transparent;
 }
-.tissue-views [aria-pressed="true"] {
+:is(.tissue-views, .cell-views) [aria-pressed="true"] {
   color: var(--metal);
   border-color: currentColor;
 }
@@ -1656,7 +1605,7 @@ h2 {
     width: 100%;
     height: var(--plate-height);
   }
-  #figtissue h3 {
+  :is(#figtissue, #fig3) h3 {
     font-size: clamp(20px, 6vw, 27px);
   }
   .citation {
@@ -1713,6 +1662,140 @@ h2 {
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
+}
+/* The two entry points keep a single copy of the artwork and the source figure. */
+.watercolour {
+  cursor: zoom-in;
+  outline-offset: -5px;
+}
+#cell-art .sheet {
+  margin: 12px auto 16px;
+  width: min(100%, max(51svh, 90svh - 205px) * 1.5);
+  aspect-ratio: 3 / 2;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#cell-art .sheet img {
+  width: 100%;
+}
+#cell-art .sheet.enlarged {
+  aspect-ratio: auto;
+  width: 100%;
+  height: min(112vw, max(51svh, 90svh - 205px), 860px);
+}
+#cell-art .sheet.enlarged img {
+  width: 1536px;
+}
+#micrograph img, #cell-art .sheet img {
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+:is(#micrograph, #cell-art .sheet).enlarged img {
+  cursor: grab;
+}
+:is(#micrograph, #cell-art .sheet).enlarged img:active {
+  cursor: grabbing;
+}
+#cell-art figcaption {
+  text-align: center;
+  text-wrap: balance;
+}
+#cell-pair {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  margin: 24px auto 32px;
+  max-width: 810px;
+}
+#cell-pair table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  font-size: clamp(13px, 1.4vw, 16px);
+}
+#cell-pair th {
+  font-weight: 550;
+  padding: 0 0 6px;
+}
+#cell-pair tr > :first-child {
+  width: 23%;
+  text-align: left;
+}
+#cell-pair td {
+  padding: 4px;
+}
+.cell-field {
+  --w: 120;
+  --h: 110;
+  position: relative;
+  aspect-ratio: var(--w) / var(--h);
+  overflow: hidden;
+}
+.cell-field img {
+  position: absolute;
+  width: calc(100000% / var(--w));
+  max-width: none;
+  left: calc(-100% * var(--x) / var(--w));
+  top: calc(-100% * var(--y) / var(--h));
+}
+.cell-notes p:first-child {
+  font: 420 clamp(23px, 2.4vw, 33px)/1.12 var(--serif);
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+.cell-notes p + p {
+  margin-top: 18px;
+  color: var(--soft);
+}
+#source3 p {
+  margin: 16px auto;
+  max-width: 740px;
+}
+#source3 .sheet {
+  margin-top: 0;
+  max-width: 740px;
+}
+#source3 .sheet.enlarged {
+  max-width: none;
+}
+.cell-credit {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+@media (max-width: 750px) {
+  #cell-pair {
+    grid-template-columns: 1fr;
+    margin: 12px auto 22px;
+    max-width: 420px;
+    gap: 18px;
+  }
+  .cell-notes p + p {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .cell-views {
+    gap: clamp(12px, 4vw, 22px);
+  }
+  .cell-views button {
+    font-size: clamp(15px, 4.4vw, 20px);
+  }
+}
+@media (max-width: 420px) {
+  #cell-pair table {
+    font-size: clamp(11px, 3.3vw, 13px);
+  }
+  #cell-pair td {
+    padding: 2px;
+  }
 }
 .cell-result {
   display: flex;

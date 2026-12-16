@@ -1,0 +1,70 @@
+---
+import Text from './Text.astro';
+import { copy } from '../i18n/dict';
+
+// Four equal 120 × 110 pixel windows into the 1000 × 1019 published Figure 3.
+const rows = [
+  {time: 'cellStart', fields: [[114, 84, 'gapOpen'], [114, 228, 'gapOpen']]},
+  {time: 'cellEnd', fields: [[296, 82, 'gapControl'], [296, 228, 'gapTreated']]},
+] as const;
+const views = [['cell-art', 'tissuePainting'], ['cell-pair', 'cellCompare'], ['source3', 'fig3']] as const;
+---
+<button type="button" class="watercolour" data-figure="3" data-entry="cell-art" aria-haspopup="dialog" aria-controls="fig3">
+  <span class="sr"><Text id="openCells"/></span>
+  <img width="1536" height="1024" data-alt="cellAlt" alt={copy.cellAlt[0]} src="/art/cells.webp" loading="lazy" decoding="async"/>
+</button>
+<dialog id="fig3" aria-labelledby="title3">
+  <header>
+    <h3 id="title3"><Text id="cellStudy"/></h3>
+    <button class="magnify" type="button" aria-controls="cell-art" aria-pressed="false">
+      <span><Text id="magnify"/></span><span><Text id="fit"/></span>
+    </button>
+    <form method="dialog"><button class="close" autofocus><span aria-hidden="true">×</span><span class="sr"><Text id="close"/></span></button></form>
+  </header>
+  <div class="scroll">
+    <div class="cell-views" role="group" aria-labelledby="title3">
+      {views.map(([id,label]) =>
+        <button type="button" aria-controls={id} aria-pressed="false"><Text id={label}/></button>
+      )}
+    </div>
+    <figure id="cell-art" hidden>
+      <div class="sheet" tabindex="0"></div>
+      <figcaption class="credit"><Text id="cellArtNote"/></figcaption>
+    </figure>
+    <div id="cell-pair" hidden>
+      <table>
+        <caption class="sr"><Text id="cellTable"/></caption>
+        <thead>
+          <tr><td></td><th scope="col"><Text id="cellControl"/></th><th scope="col"><Text id="cellGroup"/></th></tr>
+        </thead>
+        <tbody>
+          {rows.map(({time,fields}) =>
+            <tr>
+              <th scope="row"><Text id={time}/></th>
+              {fields.map(([x,y,description]) =>
+                <td>
+                  <span class="sr"><Text id={description}/></span>
+                  <div class="cell-field" aria-hidden="true" style={`--x:${x};--y:${y}`}></div>
+                </td>
+              )}
+            </tr>
+          )}
+        </tbody>
+      </table>
+      <div class="cell-notes">
+        <p><Text id="cellResultNote"/></p>
+        <p><Text id="cellGuide"/></p>
+      </div>
+    </div>
+    <div id="source3" hidden>
+      <p><Text id="caption3"/></p>
+      <div class="sheet" tabindex="0">
+        <img data-src="/art/pc3.png" width="1000" height="1019" data-alt="caption3" alt={copy.caption3[0]}/>
+      </div>
+    </div>
+    <div class="cell-credit" hidden>
+      <p class="credit">Dönmez et al., <i>ACS Bio &amp; Med Chem Au</i> (2024) · <span class="crop-note"><Text id="cellSource"/></span><span class="full-note"><Text id="origin"/></span> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11342340/#fig3" target="_blank" rel="noopener" class="text-button"><Text id="link"/><span class="arrow up-right" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</dialog>
