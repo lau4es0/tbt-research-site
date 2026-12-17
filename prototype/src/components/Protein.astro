@@ -22,9 +22,11 @@ const structure = model === 'keap' ? '3WN7' : '1PIN';
   </div>
   <figcaption class="plate-caption">
     {surface && <a href={'https://www.rcsb.org/structure/'+structure} rel="noopener" target="_blank">PIN1 · PDB {structure} <span class="arrow up-right" aria-hidden="true"></span></a>}
-    {surface && <button type="button" class="highlight" aria-pressed="true">
-      <Text id="contactLabel"/>
-    </button>}
+    {surface && <div class="pin-modes">
+      <button type="button" data-view="surface" aria-pressed="false"><Text id="plainSurface"/><span class="sr"><Text id="pinSurface"/></span></button>
+      <button type="button" data-view="fold" aria-pressed="false"><Text id="ribbonView"/><span class="sr"><Text id="pinRibbon"/></span></button>
+      <button type="button" data-view="contact" aria-pressed="true"><Text id="contactLabel"/><span class="sr"><Text id="surfaceAlt"/></span></button>
+    </div>}
     <button type="button" class="toggle3d" hidden aria-pressed="false">
       <i aria-hidden="true"></i>
       <span class:list={['start', {sr:!surface}]}><Text id="open3d"/></span>

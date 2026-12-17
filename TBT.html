@@ -1386,24 +1386,16 @@ h2 {
   max-width: max(535px, calc(4.2 * var(--measure)));
   margin: auto;
 }
-.highlight {
-  display: none;
+.pin-modes { display: none; }
+.is-live .pin-modes {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  order: 2;
+  width: 100%;
 }
-.is-live .highlight {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 8px;
-}
-.highlight:before {
-  content: "";
-  width: 0.75em;
-  height: 0.75em;
-  border: 1px solid var(--metal);
-}
-.highlight[aria-pressed="true"]:before {
-  background: var(--metal);
-}
+.pin-modes button { min-height: 44px; border-bottom: 1px solid transparent; }
+.pin-modes button[aria-pressed="true"] { border-color: currentColor; }
 .surface .plate-caption {
   flex-wrap: wrap;
   gap: 0 14px;
@@ -2207,7 +2199,7 @@ h2 {
   position: relative;
   background: var(--pale);
 }
-.micro-field > img {
+.micro-print {
   grid-area: 1 / 1 / 2 / -1;
   align-self: start;
   width: 100%;
@@ -2291,6 +2283,53 @@ h2 {
 @media (min-width: 811px) and (max-width: 1050px) {
   .topline nav { gap: 1.55vw; font-size: 14px; }
   .bar-actions { margin-left: 2vw; }
+}
+
+.inspect-print { display: block; width: 100%; cursor: zoom-in; outline-offset: -6px; }
+.micro-print img { width: 100%; }
+.watercolour { overflow: hidden; }
+#figprint { width: min(96%, 1520px); background: var(--pale); }
+#print-frame {
+  margin: 10px auto;
+  width: min(100%, 99svh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: zoom-in;
+}
+#print-frame img { width: 100%; }
+#print-frame.enlarged { height: 66svh; width: 100%; cursor: grab; }
+#print-frame.enlarged img { width: max(175%, 1536px); }
+#print-frame.enlarged:active { cursor: grabbing; }
+#figprint .credit { text-align: center; padding-bottom: 12px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .atlas .image-space, .watercolour img {
+    transition: translate .85s cubic-bezier(.2,.65,.25,1), scale .85s cubic-bezier(.2,.65,.25,1);
+  }
+  .atlas.in-motion .image-space, .watercolour:hover img {
+    translate: var(--drift-x, 0px) var(--drift-y, 0px);
+  }
+  .watercolour:hover img { scale: 1.045; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-frame { view-timeline-name: --departure; }
+    .atlas.in-motion .image-space {
+      animation: departure linear both;
+      animation-timeline: --departure;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes departure { from { scale: 1; } to { scale: 1.12; } }
+    :is(#gap-heading, .spheroid-field header, .works-head, .portrait-intro, .chapter-copy) {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    @keyframes settle {
+      from { opacity: .74; translate: 0 14px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+  }
+  #figprint[open] { animation: reveal-paper .28s ease-out; }
 }
 
 .portrait-team {
@@ -3117,12 +3156,12 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
       </div>
      </header>
      <figure>
-      <div class="rim"><img data-reuse="art/spheroid.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/></div>
+      <button class="rim inspect-print" type="button" data-figure="print" aria-haspopup="dialog" aria-controls="figprint"><img data-reuse="art/spheroid.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/><span class="sr"><span lang="tr">Sferoidin kenarı</span><span lang="en">The edge of a spheroid</span> · <span lang="tr">Büyüt</span><span lang="en">Enlarge</span></span></button>
       <figcaption class="span"><span class="sr"><span lang="tr">Bir hücre kümesinin yay biçimindeki sınırı boyunca pembe dokuda mor çekirdekler görülüyor.</span><span lang="en">Violet nuclei sit in pale pink tissue along the curved edge of a cell cluster.</span></span><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></figcaption>
      </figure>
     </section>
     <section id="microglia" class="micro-field" aria-labelledby="micro-heading">
-     <img data-reuse="art/microglia.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/>
+     <button class="micro-print inspect-print" type="button" data-figure="print" aria-haspopup="dialog" aria-controls="figprint"><img data-reuse="art/microglia.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/><span class="sr"><span lang="tr">Mikroglia</span><span lang="en">Microglia</span> · <span lang="tr">Büyüt</span><span lang="en">Enlarge</span></span></button>
      <span class="sr"><span lang="tr">Koyu mavi, uzun bir çekirdeğin çevresinden çıkan ince uzantılar sağ üst köşeye doğru dallanıyor.</span><span lang="en">Fine processes branch towards the upper right from around an elongated deep blue nucleus.</span></span>
      <div class="micro-note">
       <h2 id="micro-heading"><em><span lang="tr">Mikroglia</span><span lang="en">Microglia</span></em></h2>
@@ -3170,6 +3209,14 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
   </dialog>
 </section>
 
+    <dialog id="figprint" aria-labelledby="print-name">
+     <header>
+      <h3 id="print-name"></h3>
+      <button class="magnify" type="button" aria-controls="print-frame" aria-pressed="false"><span><span lang="tr">Büyüt</span><span lang="en">Enlarge</span></span><span><span lang="tr">Sığdır</span><span lang="en">Fit</span></span></button>
+      <form method="dialog"><button class="close" autofocus><span aria-hidden="true">×</span><span class="sr"><span lang="tr">Kapat</span><span lang="en">Close</span></span></button></form>
+     </header>
+     <div class="scroll"><div class="sheet" id="print-frame" tabindex="0"></div><p class="credit"><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></p></div>
+    </dialog>
     <section id="in-silico" class="dark" aria-labelledby="finding-pin1">
      <div class="span feature">
       <div class="story">
@@ -3288,9 +3335,11 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
   </div>
   <figcaption class="plate-caption">
     <a href="https://www.rcsb.org/structure/1PIN" rel="noopener" target="_blank">PIN1 · PDB 1PIN <span class="arrow up-right" aria-hidden="true"></span></a>
-    <button type="button" class="highlight" aria-pressed="true">
-      <span lang="tr">Temaslar</span><span lang="en">Contacts</span>
-    </button>
+    <div class="pin-modes">
+      <button type="button" data-view="surface" aria-pressed="false"><span lang="tr">Yüzey</span><span lang="en">Surface</span><span class="sr"><span lang="tr">PIN1 proteininin yüzeyi</span><span lang="en">Surface of PIN1</span></span></button>
+      <button type="button" data-view="fold" aria-pressed="false"><span lang="tr">Şerit</span><span lang="en">Ribbon</span><span class="sr"><span lang="tr">PIN1 proteininin şerit görünümü</span><span lang="en">Ribbon view of PIN1</span></span></button>
+      <button type="button" data-view="contact" aria-pressed="true"><span lang="tr">Temaslar</span><span lang="en">Contacts</span><span class="sr"><span lang="tr">PIN1 yüzeyinde üç NRF2 peptidiyle ortak temas kuran yedi amino asit bakır rengiyle vurgulanıyor.</span><span lang="en">Copper marks the seven amino acid residues shared by all three NRF2 peptide interactions on PIN1.</span></span></button>
+    </div>
     <button type="button" class="toggle3d" hidden aria-pressed="false">
       <i aria-hidden="true"></i>
       <span class="start"><span lang="tr">3B incele</span><span lang="en">Explore in 3D</span></span>
@@ -3691,7 +3740,8 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
     document.querySelectorAll(".protein.is-live canvas").forEach((canvas) => {
       const label = canvas
         .closest(".protein")
-        .querySelector('.image-space .sr [lang="' + lang + '"]');
+        .querySelector('[data-view][aria-pressed="true"] .sr [lang="' + lang + '"]') ||
+        canvas.closest(".protein").querySelector('.image-space .sr [lang="' + lang + '"]');
       if (label) canvas.setAttribute("aria-label", label.textContent);
     });
     try {
@@ -3857,9 +3907,9 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
       if (!sheet) return;
       sheet.classList.toggle("enlarged", state);
       sheet.scrollLeft = sheet.scrollTop = 0;
-      if (state && (sheet === micrograph || sheet.closest("#cell-art"))) {
-        sheet.scrollLeft = sheet.scrollWidth * (x ?? (sheet === micrograph ? 0.5 : 0.24)) - sheet.clientWidth / 2;
-        sheet.scrollTop = sheet.scrollHeight * (y ?? (sheet === micrograph ? 0.5 : 0.31)) - sheet.clientHeight / 2;
+      if (state && (sheet === micrograph || sheet.id === "print-frame" || sheet.closest("#cell-art"))) {
+        sheet.scrollLeft = sheet.scrollWidth * (x ?? (!sheet.closest("#cell-art") ? 0.5 : 0.24)) - sheet.clientWidth / 2;
+        sheet.scrollTop = sheet.scrollHeight * (y ?? (!sheet.closest("#cell-art") ? 0.5 : 0.31)) - sheet.clientHeight / 2;
       }
     }
     function setView(id) {
@@ -3876,11 +3926,22 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
     dialog.querySelectorAll(".cell-views button, .pin-views button").forEach((button) => {
       button.onclick = () => setView(button.getAttribute("aria-controls"));
     });
-    dialog.querySelectorAll("#micrograph, #cell-art .sheet").forEach((art) => inspect(art, enlarge));
+    dialog.querySelectorAll("#micrograph, #cell-art .sheet, #print-frame").forEach((art) => inspect(art, enlarge));
     zoom.onclick = () => { if (sheet) enlarge(!sheet.classList.contains("enlarged")); };
     all('[data-figure="' + dialog.id.slice(3) + '"]').forEach((trigger) => {
       trigger.onclick = () => {
         opener = trigger;
+        if (dialog.id === "figprint") {
+          const image = trigger.querySelector("img").cloneNode();
+          image.loading = "eager";
+          image.draggable = false;
+          image.alt = trigger.closest("section").querySelector(
+            'button.inspect-print + .sr [lang="' + document.documentElement.lang + '"], figcaption .sr [lang="' + document.documentElement.lang + '"]'
+          )?.textContent || "";
+          sheet.replaceChildren(image);
+          const title = $("#print-name");
+          title.replaceChildren(...Array.from(trigger.querySelectorAll(".sr > span")).slice(0, 2).map(span => span.cloneNode(true)));
+        }
         setView(trigger.dataset.entry);
         dialog.showModal();
         scroller.scrollTop = 0;
@@ -3926,6 +3987,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
       !document.hidden &&
       !active() &&
       !document.querySelector("dialog[open]");
+    atlas.classList.toggle("in-motion", ready);
     pause.classList.toggle("running", playing);
     clips.forEach((v, i) => {
       if (!ready || i !== current) {
@@ -3935,6 +3997,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
       if (!v.hasAttribute("src") && v.canPlayType("video/mp4"))
         v.src = v.dataset.src;
       v.muted = true;
+      v.playbackRate = 0.72;
       if (v.hasAttribute("src"))
         v.play().catch(() => {
           /* keep the still art */
@@ -3945,7 +4008,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
         if (!atlas.querySelector(".atlas-stage :focus") && !switching)
           select(1 - current, false);
         else reconcile();
-      }, 12000);
+      }, 18000);
   }
   function select(i, user) {
     if (user) playing = false;
@@ -3965,9 +4028,9 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
       sheet.classList.toggle("outgoing", k !== i && !!fade);
     });
     if (fade) {
-      const duration = user ? 650 : 1400;
+      const duration = user ? 750 : 1950;
       const out = previous.animate(
-        [{ opacity: 1 }, { opacity: 0, offset: 0.62 }, { opacity: 0 }],
+        [{ opacity: 1 }, { opacity: 0.5, offset: 0.5 }, { opacity: 0 }],
         { duration, easing: "ease-in-out" },
       );
       out.onfinish = () => {
@@ -3977,7 +4040,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
         }
       };
       panels[i].animate(
-        [{ opacity: 0 }, { opacity: 0, offset: 0.22 }, { opacity: 1 }],
+        [{ opacity: 0 }, { opacity: 0.5, offset: 0.5 }, { opacity: 1 }],
         { duration, easing: "ease-in-out" },
       );
     }
@@ -4034,6 +4097,38 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
     switching = false;
   });
   reconcile();
+})();
+
+// Pointer response is composited. No idle animation loop or scroll listener.
+(() => {
+  const fine = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  for (const el of document.querySelectorAll(".atlas, .watercolour")) {
+    const hero = el.classList.contains("atlas");
+    let pending = 0, x, y;
+    function paint() {
+      pending = 0;
+      const box = el.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const u = Math.min(1, Math.max(0, (x - box.left) / box.width)) - .5;
+      const v = Math.min(1, Math.max(0, (y - box.top) / box.height)) - .5;
+      el.style.setProperty("--drift-x", u * (hero ? 24 : -4) + (hero ? "px" : "%"));
+      el.style.setProperty("--drift-y", v * (hero ? 16 : -4) + (hero ? "px" : "%"));
+    }
+    function clear() {
+      cancelAnimationFrame(pending);
+      pending = 0;
+      el.style.removeProperty("--drift-x");
+      el.style.removeProperty("--drift-y");
+    }
+    el.addEventListener("pointermove", e => {
+      if (!fine.matches || e.pointerType !== "mouse" || (hero && !el.classList.contains("in-motion"))) return;
+      x = e.clientX;
+      y = e.clientY;
+      if (!pending) pending = requestAnimationFrame(paint);
+    });
+    el.addEventListener("pointerleave", clear);
+    fine.addEventListener("change", clear);
+  }
 })();
 </script>
 <script>(() => {
@@ -4201,6 +4296,11 @@ function mount() {
     zoom = 1;
     schedule();
   }
+  function markView(host, mode) {
+    host.querySelectorAll("[data-view]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.view === mode));
+    });
+  }
   function leave() {
     ++token;
     cancelAnimationFrame(frame);
@@ -4210,7 +4310,7 @@ function mount() {
     if (active) {
       active.classList.remove("is-loading", "is-live");
       active.querySelector(".zoom").hidden = true;
-      active.querySelector(".highlight")?.setAttribute("aria-pressed", "true");
+      markView(active, "contact");
       active.querySelector(".toggle3d").setAttribute("aria-pressed", "false");
       active.querySelector(".toggle3d").removeAttribute("aria-busy");
       canvas.remove();
@@ -4391,9 +4491,8 @@ function mount() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const at = (s) => gl.getUniformLocation(program, s);
     gl.uniform1f(at("surface"), +dark);
-    const hideContacts =
-      dark && active.querySelector('.highlight[aria-pressed="false"]');
-    gl.uniform1f(at("highlight"), hideContacts ? 0 : 1);
+    const contacts = active.querySelector('[data-view="contact"][aria-pressed="true"]');
+    gl.uniform1f(at("highlight"), !dark || contacts ? 1 : 0);
     gl.uniform4f(
       at("rotation"),
       Math.cos(angle),
@@ -4415,16 +4514,25 @@ function mount() {
     const toggle = model.querySelector(".toggle3d");
     toggle.hidden = false;
     toggle.addEventListener("click", (e) => enter(model, e.detail === 0), opts);
-    const highlight = model.querySelector(".highlight");
-    highlight?.addEventListener(
-      "click",
-      () => {
-        const selected = highlight.getAttribute("aria-pressed") === "true";
-        highlight.setAttribute("aria-pressed", String(!selected));
-        schedule();
-      },
-      opts,
-    );
+    model.querySelectorAll("[data-view]").forEach(button => {
+      button.addEventListener("click", async () => {
+        if (!live || active !== model) return;
+        const mode = button.dataset.view;
+        const id = mode === "fold" ? "fold" : "contact";
+        const request = ++token;
+        try {
+          if (!loaded[id]) loaded[id] = await readGeometry(id);
+          if (request !== token || active !== model) return;
+          install(id);
+          markView(model, mode);
+          canvas.setAttribute("aria-label",
+            button.querySelector('.sr [lang="' + document.documentElement.lang + '"]').textContent);
+          schedule();
+        } catch {
+          if (request === token) failed(model);
+        }
+      }, opts);
+    });
     const plate = model.querySelector(".plate");
     plate.classList.add("tangible");
     const poster = model.querySelector(".image-space");

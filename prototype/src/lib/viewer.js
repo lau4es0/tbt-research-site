@@ -45,6 +45,11 @@ export function mount() {
     zoom = 1;
     schedule();
   }
+  function markView(host, mode) {
+    host.querySelectorAll("[data-view]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.view === mode));
+    });
+  }
   function leave() {
     ++token;
     cancelAnimationFrame(frame);
@@ -54,7 +59,7 @@ export function mount() {
     if (active) {
       active.classList.remove("is-loading", "is-live");
       active.querySelector(".zoom").hidden = true;
-      active.querySelector(".highlight")?.setAttribute("aria-pressed", "true");
+      markView(active, "contact");
       active.querySelector(".toggle3d").setAttribute("aria-pressed", "false");
       active.querySelector(".toggle3d").removeAttribute("aria-busy");
       canvas.remove();
@@ -238,9 +243,8 @@ export function mount() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const at = (s) => gl.getUniformLocation(program, s);
     gl.uniform1f(at("surface"), +dark);
-    const hideContacts =
-      dark && active.querySelector('.highlight[aria-pressed="false"]');
-    gl.uniform1f(at("highlight"), hideContacts ? 0 : 1);
+    const contacts = active.querySelector('[data-view="contact"][aria-pressed="true"]');
+    gl.uniform1f(at("highlight"), !dark || contacts ? 1 : 0);
     gl.uniform4f(
       at("rotation"),
       Math.cos(angle),
@@ -262,16 +266,25 @@ export function mount() {
     const toggle = model.querySelector(".toggle3d");
     toggle.hidden = false;
     toggle.addEventListener("click", (e) => enter(model, e.detail === 0), opts);
-    const highlight = model.querySelector(".highlight");
-    highlight?.addEventListener(
-      "click",
-      () => {
-        const selected = highlight.getAttribute("aria-pressed") === "true";
-        highlight.setAttribute("aria-pressed", String(!selected));
-        schedule();
-      },
-      opts,
-    );
+    model.querySelectorAll("[data-view]").forEach(button => {
+      button.addEventListener("click", async () => {
+        if (!live || active !== model) return;
+        const mode = button.dataset.view;
+        const id = mode === "fold" ? "fold" : "contact";
+        const request = ++token;
+        try {
+          if (!loaded[id]) loaded[id] = await readGeometry(id);
+          if (request !== token || active !== model) return;
+          install(id);
+          markView(model, mode);
+          canvas.setAttribute("aria-label",
+            button.querySelector('.sr [lang="' + document.documentElement.lang + '"]').textContent);
+          schedule();
+        } catch {
+          if (request === token) failed(model);
+        }
+      }, opts);
+    });
     const plate = model.querySelector(".plate");
     plate.classList.add("tangible");
     const poster = model.querySelector(".image-space");

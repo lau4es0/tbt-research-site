@@ -130,6 +130,10 @@ export const copy = {
     "Simülasyonlarda NRF2’nin üç farklı parçası da PIN1 yüzeyindeki aynı yedi amino asitle temas etti. Modelde bu bölgeyi bakır rengiyle gösterdik.",
     "Three NRF2 fragments contacted the same seven amino acids on PIN1 in our simulations. Copper marks the shared contacts.",
   ],
+  plainSurface: ["Yüzey", "Surface"],
+  ribbonView: ["Şerit", "Ribbon"],
+  pinRibbon: ["PIN1 proteininin şerit görünümü", "Ribbon view of PIN1"],
+  pinSurface: ["PIN1 proteininin yüzeyi", "Surface of PIN1"],
   contactLabel: ["Temaslar", "Contacts"],
   pinCaption: [
     "Bakır renk, makalede bildirilen yedi amino asidin 1PIN üzerindeki yerini gösteriyor. Çalışmanın simülasyonlarında AlphaFold modeli kullanıldı.",

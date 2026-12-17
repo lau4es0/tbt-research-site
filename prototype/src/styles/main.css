@@ -1373,24 +1373,16 @@ h2 {
   max-width: max(535px, calc(4.2 * var(--measure)));
   margin: auto;
 }
-.highlight {
-  display: none;
+.pin-modes { display: none; }
+.is-live .pin-modes {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  order: 2;
+  width: 100%;
 }
-.is-live .highlight {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 8px;
-}
-.highlight:before {
-  content: "";
-  width: 0.75em;
-  height: 0.75em;
-  border: 1px solid var(--metal);
-}
-.highlight[aria-pressed="true"]:before {
-  background: var(--metal);
-}
+.pin-modes button { min-height: 44px; border-bottom: 1px solid transparent; }
+.pin-modes button[aria-pressed="true"] { border-color: currentColor; }
 .surface .plate-caption {
   flex-wrap: wrap;
   gap: 0 14px;
@@ -2194,7 +2186,7 @@ h2 {
   position: relative;
   background: var(--pale);
 }
-.micro-field > img {
+.micro-print {
   grid-area: 1 / 1 / 2 / -1;
   align-self: start;
   width: 100%;
@@ -2278,4 +2270,51 @@ h2 {
 @media (min-width: 811px) and (max-width: 1050px) {
   .topline nav { gap: 1.55vw; font-size: 14px; }
   .bar-actions { margin-left: 2vw; }
+}
+
+.inspect-print { display: block; width: 100%; cursor: zoom-in; outline-offset: -6px; }
+.micro-print img { width: 100%; }
+.watercolour { overflow: hidden; }
+#figprint { width: min(96%, 1520px); background: var(--pale); }
+#print-frame {
+  margin: 10px auto;
+  width: min(100%, 99svh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: zoom-in;
+}
+#print-frame img { width: 100%; }
+#print-frame.enlarged { height: 66svh; width: 100%; cursor: grab; }
+#print-frame.enlarged img { width: max(175%, 1536px); }
+#print-frame.enlarged:active { cursor: grabbing; }
+#figprint .credit { text-align: center; padding-bottom: 12px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .atlas .image-space, .watercolour img {
+    transition: translate .85s cubic-bezier(.2,.65,.25,1), scale .85s cubic-bezier(.2,.65,.25,1);
+  }
+  .atlas.in-motion .image-space, .watercolour:hover img {
+    translate: var(--drift-x, 0px) var(--drift-y, 0px);
+  }
+  .watercolour:hover img { scale: 1.045; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-frame { view-timeline-name: --departure; }
+    .atlas.in-motion .image-space {
+      animation: departure linear both;
+      animation-timeline: --departure;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes departure { from { scale: 1; } to { scale: 1.12; } }
+    :is(#gap-heading, .spheroid-field header, .works-head, .portrait-intro, .chapter-copy) {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    @keyframes settle {
+      from { opacity: .74; translate: 0 14px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+  }
+  #figprint[open] { animation: reveal-paper .28s ease-out; }
 }

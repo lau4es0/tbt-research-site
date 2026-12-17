@@ -99,12 +99,12 @@ const archive = publications.filter(p => !features.some(({paper}) => paper.key =
       </div>
      </header>
      <figure>
-      <div class="rim"><img src="/art/spheroid.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/></div>
+      <button class="rim inspect-print" type="button" data-figure="print" aria-haspopup="dialog" aria-controls="figprint"><img src="/art/spheroid.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/><span class="sr"><Text id="sphereTitle"/> · <Text id="magnify"/></span></button>
       <figcaption class="span"><span class="sr"><Text id="sphereAlt"/></span><Text id="artNote"/></figcaption>
      </figure>
     </section>
     <section id="microglia" class="micro-field" aria-labelledby="micro-heading">
-     <img src="/art/microglia.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/>
+     <button class="micro-print inspect-print" type="button" data-figure="print" aria-haspopup="dialog" aria-controls="figprint"><img src="/art/microglia.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/><span class="sr"><Text id="microTitle"/> · <Text id="magnify"/></span></button>
      <span class="sr"><Text id="microAlt"/></span>
      <div class="micro-note">
       <h2 id="micro-heading"><em><Text id="microTitle"/></em></h2>
@@ -118,6 +118,14 @@ const archive = publications.filter(p => !features.some(({paper}) => paper.key =
      </div>
     </section>
     <Tissue/>
+    <dialog id="figprint" aria-labelledby="print-name">
+     <header>
+      <h3 id="print-name"></h3>
+      <button class="magnify" type="button" aria-controls="print-frame" aria-pressed="false"><span><Text id="magnify"/></span><span><Text id="fit"/></span></button>
+      <form method="dialog"><button class="close" autofocus><span aria-hidden="true">×</span><span class="sr"><Text id="close"/></span></button></form>
+     </header>
+     <div class="scroll"><div class="sheet" id="print-frame" tabindex="0"></div><p class="credit"><Text id="artNote"/></p></div>
+    </dialog>
     <section id="in-silico" class="dark" aria-labelledby="finding-pin1">
      <div class="span feature">
       <div class="story">

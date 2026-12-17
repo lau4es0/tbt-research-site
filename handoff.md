@@ -8,6 +8,12 @@ Depo kökündeki `TBT.html`, bu daldaki prototipin Türkçe ve İngilizce çevri
 
 Bulut bilgisayarı çevrimdışıyken şablonlardan hazırlanmıştır. Astro derlemesi yapılmadı. 3B görüntüleyici bu kopyada doğrudan başlatılır. Yeni çalışmalar için `prototype/src/` kaynaklarını kullanın. Çalışır ortamda `prototype/` içinde `npm ci`, `npm run build`, `npm run portable` ile üretin ve `portable/TBT.html` çıktısını kontrol edin. Kaynak değişince kökteki kopya otomatik güncellenmez.
 
+## Hareket ve inceleme
+
+Açılışta mevcut videolar 0,72 hızda oynar. Otomatik geçiş 18 saniyede bir gerçekleşir. Hareketi azaltma tercihi otomatik oynatmayı ve kaydırma animasyonlarını kapatır. Hücre göçünde imlece bağlı kadraj, sferoid ve mikrogliada ise tıklayıp büyütülebilen ortak bir pencere kullanılır. PIN1 için 3B görünümü açtıktan sonra Yüzey, Şerit ve Temaslar arasında geçiş yapılabilir. Yüzey ve temaslar aynı contact.buf dosyasını kullanır. Şerit fold.buf dosyasından gelir. Farklı temsillerin konumlarının birebir örtüştüğü varsayılmamalıdır.
+
+Bu turda da bulut ortamı başlamadı. Derleme, gerçek cihazda WebGL ve klavye, dokunma, azaltılmış hareket kontrolleri hâlâ bekliyor. Çevrimdışı TBT.html dosyası güncellendi.
+
 ## Ana sayfada yeni akış
 
 Açılış, renkler, yazı tipleri ve özgün suluboyalar korundu. Hücre göçü sorusunun ardından #gap-result bölümünde 48. saat bulgusu yer alıyor. %58, kontrol grubuna göre boşluğun kapanmasındaki azalmayı ifade ediyor. Başlangıç ve 48. saat seçimi, yayımlanmış Şekil 3A'dan eşit ölçekte kesitleri gösteriyor. Hem bu karşılaştırma hem de iletişim kutusu için koordinatlar `prototype/src/data/cellFields.ts` içinde. Sferoidin kenarı yatay kadrajda, mikroglianın tam resmi ise açılır bir bulguyla sunuluyor. Doku görselinin sağdaki alanına tıklamak özgün mikrografı da içeren görüntüleyiciyi açar.

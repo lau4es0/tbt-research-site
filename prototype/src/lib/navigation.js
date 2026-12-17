@@ -18,7 +18,8 @@
     document.querySelectorAll(".protein.is-live canvas").forEach((canvas) => {
       const label = canvas
         .closest(".protein")
-        .querySelector('.image-space .sr [lang="' + lang + '"]');
+        .querySelector('[data-view][aria-pressed="true"] .sr [lang="' + lang + '"]') ||
+        canvas.closest(".protein").querySelector('.image-space .sr [lang="' + lang + '"]');
       if (label) canvas.setAttribute("aria-label", label.textContent);
     });
     try {

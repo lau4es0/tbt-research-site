@@ -105,9 +105,9 @@
       if (!sheet) return;
       sheet.classList.toggle("enlarged", state);
       sheet.scrollLeft = sheet.scrollTop = 0;
-      if (state && (sheet === micrograph || sheet.closest("#cell-art"))) {
-        sheet.scrollLeft = sheet.scrollWidth * (x ?? (sheet === micrograph ? 0.5 : 0.24)) - sheet.clientWidth / 2;
-        sheet.scrollTop = sheet.scrollHeight * (y ?? (sheet === micrograph ? 0.5 : 0.31)) - sheet.clientHeight / 2;
+      if (state && (sheet === micrograph || sheet.id === "print-frame" || sheet.closest("#cell-art"))) {
+        sheet.scrollLeft = sheet.scrollWidth * (x ?? (!sheet.closest("#cell-art") ? 0.5 : 0.24)) - sheet.clientWidth / 2;
+        sheet.scrollTop = sheet.scrollHeight * (y ?? (!sheet.closest("#cell-art") ? 0.5 : 0.31)) - sheet.clientHeight / 2;
       }
     }
     function setView(id) {
@@ -124,11 +124,22 @@
     dialog.querySelectorAll(".cell-views button, .pin-views button").forEach((button) => {
       button.onclick = () => setView(button.getAttribute("aria-controls"));
     });
-    dialog.querySelectorAll("#micrograph, #cell-art .sheet").forEach((art) => inspect(art, enlarge));
+    dialog.querySelectorAll("#micrograph, #cell-art .sheet, #print-frame").forEach((art) => inspect(art, enlarge));
     zoom.onclick = () => { if (sheet) enlarge(!sheet.classList.contains("enlarged")); };
     all('[data-figure="' + dialog.id.slice(3) + '"]').forEach((trigger) => {
       trigger.onclick = () => {
         opener = trigger;
+        if (dialog.id === "figprint") {
+          const image = trigger.querySelector("img").cloneNode();
+          image.loading = "eager";
+          image.draggable = false;
+          image.alt = trigger.closest("section").querySelector(
+            'button.inspect-print + .sr [lang="' + document.documentElement.lang + '"], figcaption .sr [lang="' + document.documentElement.lang + '"]'
+          )?.textContent || "";
+          sheet.replaceChildren(image);
+          const title = $("#print-name");
+          title.replaceChildren(...Array.from(trigger.querySelectorAll(".sr > span")).slice(0, 2).map(span => span.cloneNode(true)));
+        }
         setView(trigger.dataset.entry);
         dialog.showModal();
         scroller.scrollTop = 0;
@@ -174,6 +185,7 @@
       !document.hidden &&
       !active() &&
       !document.querySelector("dialog[open]");
+    atlas.classList.toggle("in-motion", ready);
     pause.classList.toggle("running", playing);
     clips.forEach((v, i) => {
       if (!ready || i !== current) {
@@ -183,6 +195,7 @@
       if (!v.hasAttribute("src") && v.canPlayType("video/mp4"))
         v.src = v.dataset.src;
       v.muted = true;
+      v.playbackRate = 0.72;
       if (v.hasAttribute("src"))
         v.play().catch(() => {
           /* keep the still art */
@@ -193,7 +206,7 @@
         if (!atlas.querySelector(".atlas-stage :focus") && !switching)
           select(1 - current, false);
         else reconcile();
-      }, 12000);
+      }, 18000);
   }
   function select(i, user) {
     if (user) playing = false;
@@ -213,9 +226,9 @@
       sheet.classList.toggle("outgoing", k !== i && !!fade);
     });
     if (fade) {
-      const duration = user ? 650 : 1400;
+      const duration = user ? 750 : 1950;
       const out = previous.animate(
-        [{ opacity: 1 }, { opacity: 0, offset: 0.62 }, { opacity: 0 }],
+        [{ opacity: 1 }, { opacity: 0.5, offset: 0.5 }, { opacity: 0 }],
         { duration, easing: "ease-in-out" },
       );
       out.onfinish = () => {
@@ -225,7 +238,7 @@
         }
       };
       panels[i].animate(
-        [{ opacity: 0 }, { opacity: 0, offset: 0.22 }, { opacity: 1 }],
+        [{ opacity: 0 }, { opacity: 0.5, offset: 0.5 }, { opacity: 1 }],
         { duration, easing: "ease-in-out" },
       );
     }
@@ -282,4 +295,36 @@
     switching = false;
   });
   reconcile();
+})();
+
+// Pointer response is composited. No idle animation loop or scroll listener.
+(() => {
+  const fine = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  for (const el of document.querySelectorAll(".atlas, .watercolour")) {
+    const hero = el.classList.contains("atlas");
+    let pending = 0, x, y;
+    function paint() {
+      pending = 0;
+      const box = el.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const u = Math.min(1, Math.max(0, (x - box.left) / box.width)) - .5;
+      const v = Math.min(1, Math.max(0, (y - box.top) / box.height)) - .5;
+      el.style.setProperty("--drift-x", u * (hero ? 24 : -4) + (hero ? "px" : "%"));
+      el.style.setProperty("--drift-y", v * (hero ? 16 : -4) + (hero ? "px" : "%"));
+    }
+    function clear() {
+      cancelAnimationFrame(pending);
+      pending = 0;
+      el.style.removeProperty("--drift-x");
+      el.style.removeProperty("--drift-y");
+    }
+    el.addEventListener("pointermove", e => {
+      if (!fine.matches || e.pointerType !== "mouse" || (hero && !el.classList.contains("in-motion"))) return;
+      x = e.clientX;
+      y = e.clientY;
+      if (!pending) pending = requestAnimationFrame(paint);
+    });
+    el.addEventListener("pointerleave", clear);
+    fine.addEventListener("change", clear);
+  }
 })();
