@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="description" content="Hücre ve dokulara dört suluboyayla yakından bakın."/>
+  <link rel="icon" href="data:,"/>
+  <title>Gözlem Sanatı · TBT Research Group</title>
+  <script>
+    try {
+      const lang = localStorage.getItem('tbt-concept-lang');
+      if (lang === 'en' || lang === 'tr') document.documentElement.lang = lang;
+    } catch {}
+  </script>
+<style>@font-face {
+  font-family: Albert;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("public/fonts/albert-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+1F00-1FFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Albert;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("public/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: News;
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("public/fonts/newsreader-latin-ext-standard-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+1F00-1FFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: News;
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("public/fonts/newsreader-latin-standard-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: News;
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  src: url("public/fonts/newsreader-latin-ext-standard-italic.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+1F00-1FFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: News;
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  src: url("public/fonts/newsreader-latin-standard-italic.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --masthead: clamp(83px, 7.1vw, 110px);
+  --screen: 100vh;
+  --paper: #f1f0ef;
+  --pale: #fbfaf7;
+  --ink: #152532;
+  --soft: #41505a;
+  --metal: #a5421f;
+  --line: rgba(22, 36, 45, 0.2);
+  --serif: News, Georgia, serif;
+  --gutter: clamp(24px, 5.5vw, 108px);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.55 Albert,
+    Arial,
+    sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+@supports (height: 100dvh) {
+  :root {
+    --screen: 100dvh;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden],
+html[lang="tr"] span[lang="en"],
+html[lang="en"] span[lang="tr"] {
+  display: none !important;
+}
+html {
+  scroll-behavior: smooth;
+}
+:where(h1, h2, h3, figure, body, p, button, dialog, form, nav) {
+  margin: 0;
+  padding: 0;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+button,
+summary {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  text-align: inherit;
+}
+button,
+a,
+summary {
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+:where(a, button, summary):hover {
+  color: var(--metal);
+}
+:focus-visible {
+  outline: 2px solid var(--metal);
+  outline-offset: 5px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3 {
+  font: 410 1em/1 var(--serif);
+  letter-spacing: -0.045em;
+}
+em,
+i {
+  font-family: var(--serif);
+  font-weight: 380;
+}
+h1 em,
+h2 em {
+  color: var(--metal);
+}
+.sr,
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+  height: 1px;
+  width: 1px;
+}
+.skip:focus {
+  position: absolute;
+  inset: 0 auto auto 0;
+  background: white;
+  padding: 14px;
+  z-index: 200;
+}
+.span {
+  width: min(100% - var(--gutter) * 2, 1500px);
+  margin-inline: auto;
+}
+.arrow {
+  position: relative;
+  font-size: 1em;
+  display: inline-block;
+  width: 1.05em;
+  height: 1em;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.arrow:before,
+.arrow:after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  right: 0;
+  display: block;
+}
+.arrow:before {
+  width: 100%;
+  border-top: 1.3px solid currentColor;
+}
+.arrow:after {
+  height: 0.52em;
+  width: 0.52em;
+  border-style: solid;
+  border-width: 1.3px 1.3px 0 0;
+  transform: translate(-0.04em, -46%) rotate(45deg);
+}
+.up-right {
+  transform: rotate(-45deg);
+  font-size: 0.86em;
+}
+.down {
+  transform: rotate(90deg);
+}
+.up {
+  transform: rotate(-90deg);
+}
+.diag {
+  transform: rotate(45deg);
+}
+.topline,
+.bar-actions,
+.brand,
+.topline nav,
+.language,
+.explore,
+.menubtn {
+  display: flex;
+  align-items: center;
+}
+.topline {
+  height: var(--masthead);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 3;
+}
+.brand {
+  gap: 14px;
+}
+.brand b {
+  font: 580 clamp(46px, 3.7vw, 65px)/0.82 var(--serif);
+  letter-spacing: -0.095em;
+  padding: 7px 0.095em 0 0;
+}
+.brand > span {
+  font-weight: 590;
+  font-size: clamp(14px, 1.02vw, 18px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.topline nav {
+  margin-left: auto;
+  gap: clamp(23px, 2.55vw, 52px);
+  font-size: clamp(15px, 1.09vw, 18px);
+  font-weight: 520;
+}
+.topline nav a,
+.language button {
+  padding-block: 12px;
+}
+.topline nav a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.topline nav .arrow {
+  color: var(--metal);
+}
+.bar-actions {
+  margin-left: clamp(30px, 4.2vw, 80px);
+}
+.menubtn {
+  display: none;
+}
+.language {
+  gap: 6px;
+  font-size: 14px;
+}
+.language button {
+  min-width: 28px;
+  font-weight: 490;
+  text-align: center;
+  color: var(--soft);
+}
+.language [aria-pressed="true"],
+.language button:hover {
+  color: var(--metal);
+  font-weight: 720;
+}
+.language i {
+  height: 14px;
+  border-right: 1px solid var(--line);
+  transform: skew(-17deg);
+}
+</style>
+<link rel="stylesheet" href="src/styles/gallery.css"/>
+</head>
+<body>
+  <main id="gallery">
+    <header class="gallery-bar">
+      <div class="gallery-back"><b>TBT</b></div>
+      <h1 id="gallery-name"><span lang="tr">Gözlem Sanatı</span><span lang="en">The Art of Observation</span></h1>
+      <div class="language">
+        <button type="button" aria-label="Türkçe" data-lang="tr" aria-pressed="true">TR</button><i></i>
+        <button type="button" aria-label="English" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+    <div class="gallery-roll" role="region" aria-labelledby="gallery-name" tabindex="0">
+      <figure class="impression" tabindex="-1" aria-labelledby="work-0">
+          <button class="print" type="button" aria-haspopup="dialog" aria-controls="detail-view">
+            <img src="public/art/microglia.jpg" width="1536" height="1024" alt=""
+              style="object-position:30% 56%" loading="eager"/>
+            <span class="sr"><span lang="tr">Büyüt</span><span lang="en">Enlarge</span> · <span class="print-description"><span lang="tr">Koyu mavi, uzun bir çekirdeğin çevresinden çıkan ince uzantılar sağ üst köşeye doğru dallanıyor.</span><span lang="en">Fine processes branch towards the upper right from around an elongated deep blue nucleus.</span></span></span>
+          </button>
+          <figcaption>
+            <div class="print-title">
+              <span aria-hidden="true">01 / 04</span>
+              <h2 id="work-0"><span lang="tr">Mikroglia</span><span lang="en">Microglia</span></h2>
+            </div>
+            <div class="print-note">
+              <p><span lang="tr">Beyindeki mikroglia hücreleri, ince uzantılarını sürekli hareket ettirerek çevrelerindeki değişimleri algılar.</span><span lang="en">In the brain, microglia continually move their fine branches to sense changes around them.</span></p>
+              <small><span lang="tr">Yapay zekâ ile hazırlanan temsili suluboya.</span><span lang="en">An illustrative watercolour made with AI.</span>
+                
+              </small>
+            </div>
+            <div class="print-tools">
+              <button type="button" class="view-print" aria-haspopup="dialog" aria-controls="detail-view"><span lang="tr">Büyüt</span><span lang="en">Enlarge</span> <b aria-hidden="true">+</b></button>
+              <button type="button" data-step="-1" disabled><span class="arrow up" aria-hidden="true"></span><span class="sr"><span lang="tr">Önceki eser</span><span lang="en">Previous work</span></span></button>
+              <button type="button" data-step="1"><span class="arrow down" aria-hidden="true"></span><span class="sr"><span lang="tr">Sonraki eser</span><span lang="en">Next work</span></span></button>
+            </div>
+          </figcaption>
+        </figure>
+<figure class="impression" tabindex="-1" aria-labelledby="work-1">
+          <button class="print" type="button" aria-haspopup="dialog" aria-controls="detail-view">
+            <img src="public/art/cells.webp" width="1536" height="1024" alt=""
+              style="object-position:47% 49%" loading="lazy"/>
+            <span class="sr"><span lang="tr">Büyüt</span><span lang="en">Enlarge</span> · <span class="print-description"><span lang="tr">İki yandan boşluğa doğru uzanan mavi hücrelerin yapay zekâ ile hazırlanmış suluboya illüstrasyonu.</span><span lang="en">An AI-generated watercolour illustration of blue cells extending into a gap from both sides.</span></span></span>
+          </button>
+          <figcaption>
+            <div class="print-title">
+              <span aria-hidden="true">02 / 04</span>
+              <h2 id="work-1"><span lang="tr">Hücre göçü</span><span lang="en">Cell migration</span></h2>
+            </div>
+            <div class="print-note">
+              <p><span lang="tr">Boşluğa bakan hücrelerin kenarları ince bir yelpaze gibi açılıyor. Göç eden hücreler bu uzantılarla önlerindeki yüzeye tutunur.</span><span lang="en">The cells facing the gap spread out like fans. As they migrate, these thin extensions grip the surface ahead.</span></p>
+              <small><span lang="tr">Yapay zekâ ile hazırlanan temsili suluboya.</span><span lang="en">An illustrative watercolour made with AI.</span>
+                
+              </small>
+            </div>
+            <div class="print-tools">
+              <button type="button" class="view-print" aria-haspopup="dialog" aria-controls="detail-view"><span lang="tr">Büyüt</span><span lang="en">Enlarge</span> <b aria-hidden="true">+</b></button>
+              <button type="button" data-step="-1"><span class="arrow up" aria-hidden="true"></span><span class="sr"><span lang="tr">Önceki eser</span><span lang="en">Previous work</span></span></button>
+              <button type="button" data-step="1"><span class="arrow down" aria-hidden="true"></span><span class="sr"><span lang="tr">Sonraki eser</span><span lang="en">Next work</span></span></button>
+            </div>
+          </figcaption>
+        </figure>
+<figure class="impression" tabindex="-1" aria-labelledby="work-2">
+          <button class="print" type="button" aria-haspopup="dialog" aria-controls="detail-view">
+            <img src="public/art/spheroid.jpg" width="1536" height="1024" alt=""
+              style="object-position:42% 42%" loading="lazy"/>
+            <span class="sr"><span lang="tr">Büyüt</span><span lang="en">Enlarge</span> · <span class="print-description"><span lang="tr">Bir hücre kümesinin yay biçimindeki sınırı boyunca pembe dokuda mor çekirdekler görülüyor.</span><span lang="en">Violet nuclei sit in pale pink tissue along the curved edge of a cell cluster.</span></span></span>
+          </button>
+          <figcaption>
+            <div class="print-title">
+              <span aria-hidden="true">03 / 04</span>
+              <h2 id="work-2"><span lang="tr">Sferoidin kenarı</span><span lang="en">The edge of a spheroid</span></h2>
+            </div>
+            <div class="print-note">
+              <p><span lang="tr">Sferoidin yüzeyindeki hücreler besi ortamıyla doğrudan temas eder. İçlere doğru ilerledikçe oksijen ve besin miktarı azalabilir.</span><span lang="en">Cells at the surface of a spheroid touch the culture medium directly. Deeper inside, less oxygen and fewer nutrients may reach the cells.</span></p>
+              <small><span lang="tr">Yapay zekâ ile hazırlanan temsili suluboya.</span><span lang="en">An illustrative watercolour made with AI.</span>
+                
+              </small>
+            </div>
+            <div class="print-tools">
+              <button type="button" class="view-print" aria-haspopup="dialog" aria-controls="detail-view"><span lang="tr">Büyüt</span><span lang="en">Enlarge</span> <b aria-hidden="true">+</b></button>
+              <button type="button" data-step="-1"><span class="arrow up" aria-hidden="true"></span><span class="sr"><span lang="tr">Önceki eser</span><span lang="en">Previous work</span></span></button>
+              <button type="button" data-step="1"><span class="arrow down" aria-hidden="true"></span><span class="sr"><span lang="tr">Sonraki eser</span><span lang="en">Next work</span></span></button>
+            </div>
+          </figcaption>
+        </figure>
+<figure class="impression" tabindex="-1" aria-labelledby="work-3">
+          <button class="print" type="button" aria-haspopup="dialog" aria-controls="detail-view">
+            <img src="public/art/prostate.webp" width="1448" height="1086" alt=""
+              style="object-position:49% 29%" loading="lazy"/>
+            <span class="sr"><span lang="tr">Büyüt</span><span lang="en">Enlarge</span> · <span class="print-description"><span lang="tr">Normal prostat kesitinden uyarlanan suluboyada pembe doku içinde kıvrımlı bezler ve mor çekirdekler.</span><span lang="en">Watercolour after a normal prostate section, with folded glands and violet nuclei in pink tissue.</span></span></span>
+          </button>
+          <figcaption>
+            <div class="print-title">
+              <span aria-hidden="true">04 / 04</span>
+              <h2 id="work-3"><span lang="tr">Prostat dokusu</span><span lang="en">Prostate tissue</span></h2>
+            </div>
+            <div class="print-note">
+              <p><span lang="tr">Açık renkli boşluklar, prostat bezlerinin salgılarının toplandığı lümenlerdir. Mor çekirdekler, bu boşlukları çevreleyen kıvrımları izliyor.</span><span lang="en">The pale spaces are lumina where prostatic secretions collect. Violet nuclei trace the folds around them.</span></p>
+              <small><span lang="tr">Yapay zekâ ile hazırlanan temsili suluboya.</span><span lang="en">An illustrative watercolour made with AI.</span>
+                <a href="https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg" target="_blank" rel="noopener"><span lang="tr">Kaynak kesit · M. Häggström, CC0</span><span lang="en">Source section · M. Häggström, CC0</span></a>
+              </small>
+            </div>
+            <div class="print-tools">
+              <button type="button" class="view-print" aria-haspopup="dialog" aria-controls="detail-view"><span lang="tr">Büyüt</span><span lang="en">Enlarge</span> <b aria-hidden="true">+</b></button>
+              <button type="button" data-step="-1"><span class="arrow up" aria-hidden="true"></span><span class="sr"><span lang="tr">Önceki eser</span><span lang="en">Previous work</span></span></button>
+              <button type="button" data-step="1"><span class="arrow up" aria-hidden="true"></span><span class="sr"><span lang="tr">İlk esere dön</span><span lang="en">Back to the first work</span></span></button>
+            </div>
+          </figcaption>
+        </figure>
+    </div>
+    <dialog id="detail-view" aria-labelledby="detail-title" aria-describedby="detail-hint">
+      <div class="detail-bar">
+        <h2 id="detail-title"></h2>
+        <button type="button" data-scale="out"><span aria-hidden="true">−</span><span class="sr"><span lang="tr">Uzaklaş</span><span lang="en">Zoom out</span></span></button>
+        <output aria-live="polite">100%</output>
+        <button type="button" data-scale="in"><span aria-hidden="true">+</span><span class="sr"><span lang="tr">Yakınlaş</span><span lang="en">Zoom in</span></span></button>
+        <button type="button" data-scale="fit"><span lang="tr">Sığdır</span><span lang="en">Fit</span></button>
+        <button type="button" class="detail-close"><span lang="tr">Kapat</span><span lang="en">Close</span> <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="detail-pan" tabindex="0" role="region" aria-labelledby="detail-title"></div>
+      <p id="detail-hint"><span lang="tr">Ayrıntılar için dokunun veya + tuşuna basın. Büyüttükten sonra sürükleyin ya da yön tuşlarını kullanın.</span><span lang="en">Tap or press + for detail. Once enlarged, drag or use the arrow keys to pan.</span></p>
+    </dialog>
+  </main>
+  <script>window.pairs={"lead":["Hücre ve dokulara dört suluboyayla yakından bakın.","Look closely at cells and tissues through four watercolours."],"pageTitle":["Gözlem Sanatı","The Art of Observation"]};</script>
+  <script src="src/lib/navigation.js"></script>
+  <script src="src/lib/gallery.js"></script>
+</body>
+</html>

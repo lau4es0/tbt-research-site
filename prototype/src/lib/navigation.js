@@ -5,8 +5,9 @@
   function setLanguage(lang) {
     root.lang = lang;
     const i = lang === "en" ? 1 : 0;
-    if (window.pairs.methods)
-      document.title = window.pairs.methods[i] + " · TBT Research Group";
+    const pageTitle = window.pairs.pageTitle || window.pairs.methods;
+    if (pageTitle)
+      document.title = pageTitle[i] + " · TBT Research Group";
     all("[data-lang]").forEach((el) =>
       el.setAttribute("aria-pressed", String(el.dataset.lang === lang)),
     );
@@ -29,6 +30,7 @@
     (el) => (el.onclick = () => setLanguage(el.dataset.lang)),
   );
   const menu = $(".menubtn");
+  if (!menu) return;
   function toggle(active) {
     menu.setAttribute("aria-expanded", String(active));
     $(".topline").classList.toggle("expanded", active);

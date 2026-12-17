@@ -16,4 +16,4 @@ Bu kez göz önce hücre kümesinin sınırını izliyor. Kavis boyunca uzanan k
 
 ---
 
-Bu iki illüstrasyon yapay zekâ ile üretildi. Belirli bir mikrografa, hücre hattına veya TBT deneyine dayanmıyor. Renkler ve ölçek sanatsal yorum içeriyor. Bilimsel inceleme ve tasarım değerlendirmesi bekliyor. Eski TBT.html sürümünün görselleri korunacak. Bu taslaklar siteye eklenmedi.
+Bu iki illüstrasyon yapay zekâ ile üretildi. Belirli bir mikrografa, hücre hattına veya TBT deneyine dayanmıyor. Renkler ve ölçek sanatsal yorum içeriyor. Bilimsel inceleme ve tasarım değerlendirmesi bekliyor. Eski TBT.html sürümünün görselleri korunacak. Bu iki suluboya özel prototipte `/gallery/` seçkisine eklendi. Canlı siteye aktarılmadı.

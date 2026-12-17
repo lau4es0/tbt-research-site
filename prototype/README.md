@@ -2,7 +2,17 @@
 
 ## İki dilli araştırma prototipi
 
-Ana sayfa ve ayrı `/methods/` sayfası bu paketin içindedir. TR ve EN metinleri Astro tarafından oluşturulur. Depo kopyasında [ana devir notu](../handoff.md) ve ekran görüntüleri de bulunur.
+Ana sayfa, `/methods/` ve `/gallery/` bu paketin içindedir. TR ve EN metinleri Astro tarafından oluşturulur. Depo kopyasında [ana devir notu](../handoff.md) ve ekran görüntüleri de bulunur.
+
+## Gözlem Sanatı
+
+ZIP’in tamamını çıkarın ve `prototype/Galeri.html` dosyasını bir tarayıcıda açın. Kurulum gerekmez. Bu önizleme aynı klasördeki `public/` ve `src/` dosyalarını kullanır. `npm run build` ve ardından `npm run portable` ile yenilenir.
+
+Dört temsili suluboya sırasıyla mikroglia, hücre göçü, sferoidin kenarı ve normal prostat dokusunu gösterir. [Mikroglia ve sferoid](../docs/sanat/gozlem/README.md) yapay zekâ ile üretilen çizimlerdir. Belirli bir deneye ait değiller. Hücre ve prostat görselleri için aşağıdaki kaynak notlarına bakın. Sıra ve kadrajlar `src/data/gallery.ts`, iki dilde metinler `src/i18n/dict.ts` içindedir.
+
+Bir eseri seçince tamamını görebilirsiniz. Tıklayarak ya da + ve − ile büyütün, sürükleyerek veya ok tuşlarıyla ayrıntıları izleyin. 0 ile sığdırın, Esc ile kapatın. Galeride sağ ve sol oklar eser değiştirir. Büyütme özgün piksel sayısını artırmaz.
+
+## Araştırma sayfası
 
 Öncelik *in vitro*, ardından *in silico* ve *in vivo*. İlk tasarımdaki %50, %40 ve %10 ağırlıkları anlatımdaki önceliği gösteriyor. Son düzenlemede histoloji büyütüldü. Bölüm yükseklikleri bu yüzdelere sabitlenmiyor. Hücre göçü suluboyası ve koyu zemindeki moleküler yüzey arasına normal prostat kesitinden uyarlanan suluboya yerleştirildi. Ölçüler `src/styles/main.css` içinde `#findings`, `--measure` ve `#in-vivo` üzerinden ayarlanır.
 
@@ -12,7 +22,7 @@ Arama motoru indekslemesi kapalı bir prototiptir. Canlı sitedeki eski sayfalar
 
 ## Geliştirme
 
-Node.js 24 ve npm 11 ile doğrulandı.
+Prototipin önceki sürümünde Node.js 24 ve npm 11 kullanıldı.
 
 ```sh
 npm ci
@@ -27,7 +37,7 @@ npm run portable
 ```
 
 - İlk komut Astro denetimini ve statik derlemeyi çalıştırır. `dist/` içeriği bir web sunucusunun kökünde çalışır. Yerel sunucuda görmek için `npm run preview` kullanılabilir.
-- İkinci komut son derlemeyi `portable/TBT.html` dosyasında toplar. Bu dosyanın yazı tipleri, 3B modelleri, animasyonu ve yayın şekilleri gömülüdür. Taşınabilir sürümde yöntemler aynı dosyanın `#methods` görünümünde açılır. Makale ve site bağlantıları internet erişimi gerektirir.
+- İkinci komut son derlemeyi `portable/TBT.html` dosyasında toplar. Bu dosyanın yazı tipleri, 3B modelleri, animasyonu ve yayın şekilleri gömülüdür. Taşınabilir sürümde yöntemler `#methods`, galeri `#gallery` ile aynı dosyada açılır. Makale ve site bağlantıları internet erişimi gerektirir.
 - Kaynak kod paketine `node_modules`, `dist`, `.astro` ve `portable` dahil edilmedi.
 
 Sayfa yapıları `src/pages/index.astro` ve `src/pages/methods.astro`, çeviriler `src/i18n/dict.ts`, ekip ve yayın bilgileri `src/data/` altındadır. Sayfa Türkçe açılır ve ziyaretçinin son seçtiği dili tarayıcıda saklar.

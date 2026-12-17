@@ -41,6 +41,18 @@ page = page
       '<main id="main" class="portable">' +
       article.replaceAll('href="/#', 'href="#'),
   );
+// Reuse the rendered captions. Insert the language controls before navigation.js runs.
+const galleryPage = readFileSync("dist/gallery/index.html", "utf8");
+const exhibition = galleryPage
+  .match(/<main id="gallery"[^>]*>[\s\S]*?<\/main>/)?.[0];
+if (!exhibition) throw Error("Gallery is missing");
+const css = readFileSync("src/styles/gallery.css", "utf8");
+const viewer = readFileSync("src/lib/gallery.js", "utf8");
+page = page
+  .replaceAll('href="/gallery/"', 'href="#gallery"')
+  .replace("</head>", () => "<style>" + css + "</style></head>")
+  .replace("</main>", () => "</main>" + exhibition.replaceAll('href="/#', 'href="#'))
+  .replace("</body>", () => "<script>" + viewer + "</script></body>");
 page = page.replace(
   /(url\(["']?|(?:src|component-url|renderer-url)=["'])(\/(?:art|fonts|img|assets)\/[a-z0-9_.-]+)/gi,
   (_, start, path) => start + embed(path),
@@ -61,3 +73,10 @@ page = page
   .replace("</html>", "<!--\n" + lic + "\n--></html>");
 mkdirSync("portable", { recursive: true });
 writeFileSync("portable/TBT.html", page);
+
+// Refresh the lightweight gallery preview shipped with the source archive.
+const preview = galleryPage
+  .replaceAll('src="/art/', 'src="public/art/')
+  .replace(/url\((["']?)\/fonts\//g, 'url($1public/fonts/')
+  .replace(/<a class="gallery-back"[^>]*>[\s\S]*?<\/a>/, '<div class="gallery-back"><b>TBT</b></div>');
+writeFileSync("Galeri.html", preview);

@@ -1,5 +1,23 @@
 // Both versions are rendered by Astro. Title and author strings keep their published spelling.
 export const copy = {
+  gallery: ["Galeri","Gallery"],
+  galleryName: ["Gözlem Sanatı","The Art of Observation"],
+  galleryIntro: ["Hücre ve dokulara dört suluboyayla yakından bakın.","Look closely at cells and tissues through four watercolours."],
+  galleryOpen: ["Koleksiyonu incele","Explore the collection"],
+  galleryNotice: ["Yapay zekâ ile hazırlanan temsili suluboya.","An illustrative watercolour made with AI."],
+  galleryPrevious: ["Önceki eser","Previous work"],
+  galleryNext: ["Sonraki eser","Next work"],
+  galleryFirst: ["İlk esere dön","Back to the first work"],
+  galleryPan: ["Ayrıntılar için dokunun veya + tuşuna basın. Büyüttükten sonra sürükleyin ya da yön tuşlarını kullanın.","Tap or press + for detail. Once enlarged, drag or use the arrow keys to pan."],
+  microTitle: ["Mikroglia","Microglia"],
+  microAlt: ["Koyu mavi, uzun bir çekirdeğin çevresinden çıkan ince uzantılar sağ üst köşeye doğru dallanıyor.","Fine processes branch towards the upper right from around an elongated deep blue nucleus."],
+  microNote: ["Beyindeki mikroglia hücreleri, ince uzantılarını sürekli hareket ettirerek çevrelerindeki değişimleri algılar.","In the brain, microglia continually move their fine branches to sense changes around them."],
+  migrationNote: ["Boşluğa bakan hücrelerin kenarları ince bir yelpaze gibi açılıyor. Göç eden hücreler bu uzantılarla önlerindeki yüzeye tutunur.","The cells facing the gap spread out like fans. As they migrate, these thin extensions grip the surface ahead."],
+  sphereTitle: ["Sferoidin kenarı","The edge of a spheroid"],
+  sphereAlt: ["Bir hücre kümesinin yay biçimindeki sınırı boyunca pembe dokuda mor çekirdekler görülüyor.","Violet nuclei sit in pale pink tissue along the curved edge of a cell cluster."],
+  sphereNote: ["Sferoidin yüzeyindeki hücreler besi ortamıyla doğrudan temas eder. İçlere doğru ilerledikçe oksijen ve besin miktarı azalabilir.","Cells at the surface of a spheroid touch the culture medium directly. Deeper inside, less oxygen and fewer nutrients may reach the cells."],
+  glandNote: ["Açık renkli boşluklar, prostat bezlerinin salgılarının toplandığı lümenlerdir. Mor çekirdekler, bu boşlukları çevreleyen kıvrımları izliyor.","The pale spaces are lumina where prostatic secretions collect. Violet nuclei trace the folds around them."],
+  galleryCredit: ["Kaynak kesit · M. Häggström, CC0","Source section · M. Häggström, CC0"],
   skip: ["İçeriğe atla", "Skip to content"],
   university: [
     "Çanakkale Onsekiz Mart Üniversitesi",

@@ -2,6 +2,14 @@
 
 **Yeni sohbette işe buradan başlayın.** Bu repo kopyasındaki güncel site `prototype/` klasöründedir. Önce [üç araştırma bölümüne birlikte bakın](docs/gorunumler/hesaplama.jpg), [açılışı](docs/gorunumler/acilis.jpg) ve [mobil dokuyu](docs/gorunumler/doku-mobil.jpg) inceleyin. Ardından [prototip notlarını ve görsel kaynaklarını](prototype/README.md) okuyun. Kullanıcıyla Türkçe konuşun. Çalışma bir sanat yönetimi prototipidir. Canlı tbtresearch.org değiştirilmedi.
 
+## Gözlem Sanatı · kurtarma-ekip
+
+Kaynak arşivini bütünüyle çıkardıktan sonra `prototype/Galeri.html` dosyasını açın. Bu çevrimdışı önizleme yalnızca galeriyi gösterir. Prototipteki `/gallery/` sayfasına menüden veya ekip bölümünün altından ulaşılır. Taşınabilir TBT.html içinde bağlantı `#gallery` olur.
+
+[Mikroglia ve sferoidin kenarı](docs/sanat/gozlem/README.md), hücre göçü ve mevcut genel prostat çizimiyle birlikte gösterilir. Eski TBT.html içindeki üç özgün yakın plan hâlâ eksik. Kullanıcının tercih etmediği yeni yorumları bunların yerine koymayın. Seçki yapay zekâ ile üretilmiş temsili suluboyalardan oluşur. Yayınlanmamış konfokal görüntüler kullanılmadı.
+
+İçerik ve kadrajlar için `prototype/src/data/gallery.ts` ve `prototype/src/i18n/dict.ts` dosyalarına bakın. Galeri eklenirken çalışma ortamı çevrimdışıydı. Bir sonraki çalışır ortamda `prototype/` içinde `npm ci`, `npm run build` ve `npm run portable` çalıştırın. Özellikle mobil yatay/dikey kadrajı, dokunarak büyütmeyi ve tek dosyada geri dönüşü kontrol edin. Canlı siteyi değiştirmeyin.
+
 ## Özgün görseller
 
 Kullanıcı, kendi paylaştığı çevrimdışı `TBT.html` sürümünün görsellerini tercih etti. Sonradan üretilen üç JPEG yalnızca taslak. Görselleri yeniden üretmeyin. Önceki HTML içindeki özgün dosyaları ve kadrajları kullanın. Güncel ekip bölümünü ve hücre göçü karşılaştırmasını koruyun.

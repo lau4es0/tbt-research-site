@@ -1,0 +1,84 @@
+---
+import '../styles/main.css';
+import '../styles/gallery.css';
+import {copy} from '../i18n/dict';
+import {works} from '../data/gallery';
+import Text from '../components/Text.astro';
+import navigation from '../lib/navigation.js?raw';
+import gallery from '../lib/gallery.js?raw';
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="description" content={copy.galleryIntro[0]}/>
+  <link rel="icon" href="data:,"/>
+  <title>{copy.galleryName[0]} · TBT Research Group</title>
+  <script is:inline>
+    try {
+      const lang = localStorage.getItem('tbt-concept-lang');
+      if (lang === 'en' || lang === 'tr') document.documentElement.lang = lang;
+    } catch {}
+  </script>
+</head>
+<body>
+  <main id="gallery">
+    <header class="gallery-bar">
+      <a class="gallery-back" href="/#collection">
+        <span class="arrow" aria-hidden="true"></span><b>TBT</b>
+        <span class="sr"><Text id="home"/></span>
+      </a>
+      <h1 id="gallery-name"><Text id="galleryName"/></h1>
+      <div class="language">
+        <button type="button" aria-label="Türkçe" data-lang="tr" aria-pressed="true">TR</button><i></i>
+        <button type="button" aria-label="English" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+    <div class="gallery-roll" role="region" aria-labelledby="gallery-name" tabindex="0">
+      {works.map((work, i) => (
+        <figure class="impression" tabindex="-1" aria-labelledby={'work-'+i}>
+          <button class="print" type="button" aria-haspopup="dialog" aria-controls="detail-view">
+            <img src={'/art/'+work.file} width={work.width} height={work.height} alt=""
+              style={'object-position:'+work.x+'% '+work.y+'%'} loading={i === 0 ? 'eager' : 'lazy'}/>
+            <span class="sr"><Text id="magnify"/> · <span class="print-description"><Text id={work.alt}/></span></span>
+          </button>
+          <figcaption>
+            <div class="print-title">
+              <span aria-hidden="true">{String(i+1).padStart(2,'0')} / {String(works.length).padStart(2,'0')}</span>
+              <h2 id={'work-'+i}><Text id={work.title}/></h2>
+            </div>
+            <div class="print-note">
+              <p><Text id={work.note}/></p>
+              <small><Text id="galleryNotice"/>
+                {work.file === 'prostate.webp' && <a href="https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg" target="_blank" rel="noopener"><Text id="galleryCredit"/></a>}
+              </small>
+            </div>
+            <div class="print-tools">
+              <button type="button" class="view-print" aria-haspopup="dialog" aria-controls="detail-view"><Text id="magnify"/> <b aria-hidden="true">+</b></button>
+              <button type="button" data-step="-1" disabled={i === 0}><span class="arrow up" aria-hidden="true"></span><span class="sr"><Text id="galleryPrevious"/></span></button>
+              <button type="button" data-step="1"><span class:list={['arrow', i === works.length-1 ? 'up' : 'down']} aria-hidden="true"></span><span class="sr"><Text id={i === works.length-1 ? 'galleryFirst' : 'galleryNext'}/></span></button>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <dialog id="detail-view" aria-labelledby="detail-title" aria-describedby="detail-hint">
+      <div class="detail-bar">
+        <h2 id="detail-title"></h2>
+        <button type="button" data-scale="out"><span aria-hidden="true">−</span><span class="sr"><Text id="smaller"/></span></button>
+        <output aria-live="polite">100%</output>
+        <button type="button" data-scale="in"><span aria-hidden="true">+</span><span class="sr"><Text id="larger"/></span></button>
+        <button type="button" data-scale="fit"><Text id="fit"/></button>
+        <button type="button" class="detail-close"><Text id="close"/> <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="detail-pan" tabindex="0" role="region" aria-labelledby="detail-title"></div>
+      <p id="detail-hint"><Text id="galleryPan"/></p>
+    </dialog>
+  </main>
+  <script is:inline define:vars={{labels:{lead:copy.galleryIntro,pageTitle:copy.galleryName}}}>window.pairs = labels;</script>
+  <script is:inline set:html={navigation}></script>
+  <script is:inline set:html={gallery}></script>
+</body>
+</html>
