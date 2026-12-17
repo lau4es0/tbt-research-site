@@ -50,6 +50,11 @@ import gallery from '../lib/gallery.js?raw';
               <h2 id={'work-'+i}><Text id={work.title}/></h2>
             </div>
             <div class="print-note">
+              <details class="reading">
+                <summary><Text id={work.question}/></summary>
+                <p><Text id={work.answer}/></p>
+                {work.study && <a href={work.study.href} target="_blank" rel="noopener"><Text id={work.study.label}/><span class="arrow up-right" aria-hidden="true"></span></a>}
+              </details>
               <p><Text id={work.note}/></p>
               <small><Text id="galleryNotice"/>
                 {work.file === 'prostate.webp' && <a href="https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg" target="_blank" rel="noopener"><Text id="galleryCredit"/></a>}

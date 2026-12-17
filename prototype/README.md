@@ -10,6 +10,8 @@ ZIP’in tamamını çıkarın ve `prototype/Galeri.html` dosyasını bir taray�
 
 Dört temsili suluboya sırasıyla mikroglia, hücre göçü, sferoidin kenarı ve normal prostat dokusunu gösterir. [Mikroglia ve sferoid](../docs/sanat/gozlem/README.md) yapay zekâ ile üretilen çizimlerdir. Belirli bir deneye ait değiller. Hücre ve prostat görselleri için aşağıdaki kaynak notlarına bakın. Sıra ve kadrajlar `src/data/gallery.ts`, iki dilde metinler `src/i18n/dict.ts` içindedir.
 
+Her eserin altında bir soru var. Soruyu açmak kısa gözlem notunun yerinde bilimsel yanıtı gösterir. İlk iki yanıt ilgili yayınlara gider. Şekil numaraları makalede bakılacak yeri gösterir. Çizimler bu makalelerdeki deney görüntüleri değildir. Makale adresleri `src/data/publications.ts` kayıtlarından okunur.
+
 Bir eseri seçince tamamını görebilirsiniz. Tıklayarak ya da + ve − ile büyütün, sürükleyerek veya ok tuşlarıyla ayrıntıları izleyin. 0 ile sığdırın, Esc ile kapatın. Galeride sağ ve sol oklar eser değiştirir. Büyütme özgün piksel sayısını artırmaz.
 
 ## Araştırma sayfası

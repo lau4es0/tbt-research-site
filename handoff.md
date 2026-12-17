@@ -8,6 +8,8 @@ Kaynak arşivini bütünüyle çıkardıktan sonra `prototype/Galeri.html` dosya
 
 [Mikroglia ve sferoidin kenarı](docs/sanat/gozlem/README.md), hücre göçü ve mevcut genel prostat çizimiyle birlikte gösterilir. Eski TBT.html içindeki üç özgün yakın plan hâlâ eksik. Kullanıcının tercih etmediği yeni yorumları bunların yerine koymayın. Seçki yapay zekâ ile üretilmiş temsili suluboyalardan oluşur. Yayınlanmamış konfokal görüntüler kullanılmadı.
 
+Her eserin altında Türkçe ve İngilizce açılır bir soru bulunuyor. İlk iki soru ilgili makalelere yönlendiriyor. Mikroglia yanıtı için Şekil 2B, hücre göçü için Şekil 3A ve makalenin sonuç metni kullanıldı. %58 değeri kapanan alanın kontrol grubuna göre göreli farkıdır. Sferoid ve H&E notları genel bilgi verir. Bu iki notu grup bulgusu olarak sunmayın.
+
 İçerik ve kadrajlar için `prototype/src/data/gallery.ts` ve `prototype/src/i18n/dict.ts` dosyalarına bakın. Galeri eklenirken çalışma ortamı çevrimdışıydı. Bir sonraki çalışır ortamda `prototype/` içinde `npm ci`, `npm run build` ve `npm run portable` çalıştırın. Özellikle mobil yatay/dikey kadrajı, dokunarak büyütmeyi ve tek dosyada geri dönüşü kontrol edin. Canlı siteyi değiştirmeyin.
 
 ## Özgün görseller
@@ -55,14 +57,14 @@ npm ci
 npm run dev
 ```
 
-Ana sayfa `/`, yöntemler `/methods/`. Değişikliklerden sonra aynı klasörde çalıştırın.
+Ana sayfa `/`, yöntemler `/methods/`, galeri `/gallery/`. Değişikliklerden sonra aynı klasörde çalıştırın.
 
 ```sh
 npm run build
 npm run portable
 ```
 
-İlk komut Astro denetimini ve iki statik sayfanın derlemesini yapar. İkincisi çevrimdışı açılabilen `portable/TBT.html` dosyasını üretir. Bu sürümde yöntemler `#methods` ile açılır. ZIP’te `node_modules`, `dist`, `.astro` ve `portable` yoktur. Geliştirme ve derleme `prototype/` içinde yapılır.
+İlk komut Astro denetimini ve üç statik sayfanın derlemesini yapar. İkincisi çevrimdışı açılabilen `portable/TBT.html` dosyasını üretir. Bu sürümde yöntemler `#methods` ile açılır. ZIP’te `node_modules`, `dist`, `.astro` ve `portable` yoktur. Geliştirme ve derleme `prototype/` içinde yapılır.
 
 ## Repo haritası
 

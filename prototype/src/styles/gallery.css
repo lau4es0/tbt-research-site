@@ -225,3 +225,36 @@
 body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #contact) {
   display: none;
 }
+
+/* Keep the question still while switching from observation to interpretation. */
+.reading summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+  list-style: none;
+  font: 440 clamp(19px, 1.45vw, 25px)/1.17 var(--serif);
+  letter-spacing: -.02em;
+  padding-block: 5px;
+  text-wrap: balance;
+}
+.reading summary::-webkit-details-marker { display: none; }
+.reading summary::after {
+  content: "+";
+  content: "+" / "";
+  color: var(--metal);
+  font: 400 22px/1 Albert, sans-serif;
+}
+.reading[open] summary::after { content: "−"; content: "−" / ""; }
+.reading[open] + p { display: none; }
+.reading > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .6em;
+  color: var(--metal);
+  font-size: 14px;
+  font-weight: 580;
+}
+.reading > a:hover { text-decoration: underline; text-underline-offset: 4px; }
