@@ -2,6 +2,12 @@
 
 **Yeni sohbette işe buradan başlayın.** Bu repo kopyasındaki güncel site `prototype/` klasöründedir. Önce [üç araştırma bölümüne birlikte bakın](docs/gorunumler/hesaplama.jpg), [açılışı](docs/gorunumler/acilis.jpg) ve [mobil dokuyu](docs/gorunumler/doku-mobil.jpg) inceleyin. Ardından [prototip notlarını ve görsel kaynaklarını](prototype/README.md) okuyun. Kullanıcıyla Türkçe konuşun. Çalışma bir sanat yönetimi prototipidir. Canlı tbtresearch.org değiştirilmedi.
 
+## Tek dosyada tam önizleme
+
+Depo kökündeki `TBT.html`, `7981bfec` sürümünün Türkçe ve İngilizce çevrimdışı önizlemesidir. Tek başına indirip tarayıcıda açabilirsiniz. Model verileri, videolar, çizimler, portreler ve yazı tipleri gömülüdür. Makaleler ve dış bağlantılar için internet gerekir. Galeri ve okuma sayfaları aynı dosya içinde açılır.
+
+Bulut bilgisayarı çevrimdışıyken şablonlardan hazırlanmıştır. Astro derlemesi yapılmadı. 3B görüntüleyici bu kopyada doğrudan başlatılır. Yeni çalışmalar için `prototype/src/` kaynaklarını kullanın. Çalışır ortamda `prototype/` içinde `npm ci`, `npm run build`, `npm run portable` ile üretin ve `portable/TBT.html` çıktısını kontrol edin. Kaynak değişince kökteki kopya otomatik güncellenmez.
+
 ## Uzun sayfa düzeni · kurtarma-ekip
 
 Yön, aşağı doğru kesintisiz okunan uzun bir sayfa. Açılıştaki üç bağlantı ilgili bölümlere kaydırır. Ana sayfada hücre göçünden sonra sferoid ve mikroglia çalışmaları, ardından H&E ve moleküler model gelir. Sferoid bir araştırma sorusunu, mikroglia yayımlanmış bir bulguyu temsil eder. Her iki suluboya da temsili olarak işaretlendi. Yeni deney verisi eklenmedi.
