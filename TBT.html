@@ -1191,11 +1191,11 @@ h2 {
   z-index: 2;
 }
 .atlas .image-space {
-  opacity: 0.36;
-  transform: translate(15%, 16%) scale(1.6);
+  opacity: .76;
+  transform: translate(24%, 6%) scale(1.74);
 }
 .atlas .fold .image-space {
-  transform: translate(13%, 1%) scale(1.38);
+  transform: translate(22%, 3%) scale(1.56);
 }
 .atlas .plate-caption,
 .atlas-controls {
@@ -1301,7 +1301,7 @@ h2 {
 }
 @media (min-width: 701px) and (max-width: 960px) {
   .atlas .keap .image-space {
-    transform: translate(15%, 6%) scale(1.52);
+    transform: translate(24%, 5%) scale(1.55);
   }
 }
 @media (max-width: 700px) {
@@ -1336,11 +1336,11 @@ h2 {
     max-width: min(100%, 450px);
   }
   .atlas .image-space {
-    opacity: 0.31;
-    transform: translate(22%, -2%) scale(1.23);
+    opacity: .61;
+    transform: translate(24%, 3%) scale(1.34);
   }
   .atlas .fold .image-space {
-    transform: translate(24%, -2%) scale(1.19);
+    transform: translate(24%, 2%) scale(1.26);
   }
   .atlas-controls,
   .atlas .plate-caption {
@@ -2302,10 +2302,10 @@ h2 {
 #print-frame.enlarged:active { cursor: grabbing; }
 #figprint .credit { text-align: center; padding-bottom: 12px; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .atlas .image-space, .watercolour img {
+  .watercolour img {
     transition: translate .85s cubic-bezier(.2,.65,.25,1), scale .85s cubic-bezier(.2,.65,.25,1);
   }
-  .atlas.in-motion .image-space, .watercolour:hover img {
+  .watercolour:hover img {
     translate: var(--drift-x, 0px) var(--drift-y, 0px);
   }
   .watercolour:hover img { scale: 1.045; }
@@ -2318,7 +2318,7 @@ h2 {
       animation-timeline: --departure;
       animation-range: exit 0% exit 100%;
     }
-    @keyframes departure { from { scale: 1; } to { scale: 1.12; } }
+    @keyframes departure { from { scale: 1; } to { scale: 1.16; } }
     :is(#gap-heading, .spheroid-field header, .works-head, .portrait-intro, .chapter-copy) {
       animation: settle linear both;
       animation-timeline: view();
@@ -2330,6 +2330,24 @@ h2 {
     }
   }
   #figprint[open] { animation: reveal-paper .28s ease-out; }
+}
+
+/* Keep the title in clear paper while the right edge cuts through the fold. */
+.atlas .image-space > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.atlas .image-space:has(> canvas) :is(img,video) { visibility: hidden; }
+.atlas .plate.tangible .image-space { cursor: pointer; }
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .hero .intro { animation: title-entry 900ms cubic-bezier(.2,.64,.32,1) both; }
+  @keyframes title-entry {
+    from { translate: 0 16px; opacity: .25; }
+    to { translate: 0 0; opacity: 1; }
+  }
 }
 
 .portrait-team {
@@ -3989,15 +4007,16 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
       !document.querySelector("dialog[open]");
     atlas.classList.toggle("in-motion", ready);
     pause.classList.toggle("running", playing);
+    if (atlas.dataset.orbit !== "fallback") atlas.dispatchEvent(new Event("orbit"));
     clips.forEach((v, i) => {
-      if (!ready || i !== current) {
+      if (!ready || i !== current || atlas.dataset.orbit !== "fallback") {
         v.pause();
         return;
       }
       if (!v.hasAttribute("src") && v.canPlayType("video/mp4"))
         v.src = v.dataset.src;
       v.muted = true;
-      v.playbackRate = 0.72;
+      v.playbackRate = 1;
       if (v.hasAttribute("src"))
         v.play().catch(() => {
           /* keep the still art */
@@ -4008,7 +4027,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
         if (!atlas.querySelector(".atlas-stage :focus") && !switching)
           select(1 - current, false);
         else reconcile();
-      }, 18000);
+      }, 22000);
   }
   function select(i, user) {
     if (user) playing = false;
@@ -4054,7 +4073,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
     if (!playing && active())
       document
         .querySelector(
-          ".protein [aria-pressed=true], .protein [aria-busy=true]",
+          ".protein .toggle3d[aria-pressed=true], .protein .toggle3d[aria-busy=true]",
         )
         ?.click();
     playing = !playing;
@@ -4064,6 +4083,14 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
     v.onplaying = () => v.classList.add("ready");
     v.onerror = () => v.classList.remove("ready");
   }
+  atlas.addEventListener("orbitfallback", reconcile);
+  // Keep the poster if the bundle is still loading. Give unsupported devices a native clip.
+  setTimeout(() => {
+    if (!atlas.dataset.orbit) {
+      atlas.dataset.orbit = "fallback";
+      reconcile();
+    }
+  }, 3200);
   const watch = new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting && entry.intersectionRatio >= 0.12;
@@ -4102,8 +4129,8 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
 // Pointer response is composited. No idle animation loop or scroll listener.
 (() => {
   const fine = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-  for (const el of document.querySelectorAll(".atlas, .watercolour")) {
-    const hero = el.classList.contains("atlas");
+  for (const el of document.querySelectorAll(".watercolour")) {
+
     let pending = 0, x, y;
     function paint() {
       pending = 0;
@@ -4111,8 +4138,8 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
       if (!box.width || !box.height) return;
       const u = Math.min(1, Math.max(0, (x - box.left) / box.width)) - .5;
       const v = Math.min(1, Math.max(0, (y - box.top) / box.height)) - .5;
-      el.style.setProperty("--drift-x", u * (hero ? 24 : -4) + (hero ? "px" : "%"));
-      el.style.setProperty("--drift-y", v * (hero ? 16 : -4) + (hero ? "px" : "%"));
+      el.style.setProperty("--drift-x", u * -4 + "%");
+      el.style.setProperty("--drift-y", v * -4 + "%");
     }
     function clear() {
       cancelAnimationFrame(pending);
@@ -4121,7 +4148,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
       el.style.removeProperty("--drift-y");
     }
     el.addEventListener("pointermove", e => {
-      if (!fine.matches || e.pointerType !== "mouse" || (hero && !el.classList.contains("in-motion"))) return;
+      if (!fine.matches || e.pointerType !== "mouse") return;
       x = e.clientX;
       y = e.clientY;
       if (!pending) pending = requestAnimationFrame(paint);
@@ -4257,6 +4284,7 @@ function mount() {
   const controller = new AbortController();
   const opts = { signal: controller.signal };
   const models = [...document.querySelectorAll("[data-model]")];
+  const uniforms = {};
   const gpu = {},
     loaded = {};
   let gl,
@@ -4395,6 +4423,8 @@ function mount() {
       throw Error(gl.getProgramInfoLog(prog));
     program = prog;
     gl.useProgram(program);
+    for (const name of ["surface", "highlight", "rotation", "scale"])
+      uniforms[name] = gl.getUniformLocation(program, name);
     gl.enable(gl.DEPTH_TEST);
   }
 
@@ -4440,6 +4470,7 @@ function mount() {
       leave();
       return;
     }
+    release(false);
     leave();
     active = host;
     stage = host.querySelector(".canvas-holder");
@@ -4472,11 +4503,12 @@ function mount() {
       if (token === req) failed(host);
     }
   }
-  function render() {
-    if (!live || !gl) return;
-    const w = Math.max(1, stage.clientWidth),
-      h = Math.max(1, stage.clientHeight);
-    const px = Math.min(2, window.devicePixelRatio || 1, 1900 / w);
+  function render(ambient = false) {
+    if ((!ambient && !live) || !gl) return;
+    const w = ambient ? width : Math.max(1, stage.clientWidth),
+      h = ambient ? height : Math.max(1, stage.clientHeight);
+    const px = ambient ? quality * Math.min(fine.matches ? 1.65 : 1.45, 1250 / w)
+      : Math.min(2, window.devicePixelRatio || 1, 1900 / w);
     if (
       canvas.width !== Math.round(w * px) ||
       canvas.height !== Math.round(h * px)
@@ -4484,14 +4516,14 @@ function mount() {
       canvas.width = Math.round(w * px);
       canvas.height = Math.round(h * px);
     }
-    const dark = active.dataset.model === "contact";
+    const dark = !ambient && active.dataset.model === "contact";
     gl.viewport(0, 0, canvas.width, canvas.height);
     if (dark) gl.clearColor(19 / 255, 25 / 255, 29 / 255, 1);
     else gl.clearColor(241 / 255, 240 / 255, 239 / 255, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const at = (s) => gl.getUniformLocation(program, s);
+    const at = (s) => uniforms[s];
     gl.uniform1f(at("surface"), +dark);
-    const contacts = active.querySelector('[data-view="contact"][aria-pressed="true"]');
+    const contacts = dark && active.querySelector('[data-view="contact"][aria-pressed="true"]');
     gl.uniform1f(at("highlight"), !dark || contacts ? 1 : 0);
     gl.uniform4f(
       at("rotation"),
@@ -4508,6 +4540,112 @@ function mount() {
   function scale(s) {
     zoom = Math.max(0.58, Math.min(2.6, zoom * s));
     schedule();
+  }
+  // The atlas borrows the same GL context as inspection. A paused view stays still.
+  const atlas = document.querySelector(".atlas");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  let owner, raf = 0, epoch = 0, elapsed = 0, previous = 0;
+  let dx = 0, dy = 0, yaw = 0, pitch = 0, quality = 1, slow = 0;
+  let width = 1, height = 1;
+  function measure() {
+    if (!owner) return;
+    width = Math.max(1, owner.clientWidth);
+    height = Math.max(1, owner.clientHeight);
+  }
+  const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+  function hold() {
+    epoch++;
+    cancelAnimationFrame(raf);
+    previous = raf = 0;
+  }
+  function release(copy) {
+    hold();
+    if (!owner) return;
+    resize?.disconnect();
+    if (copy && gl && !gl.isContextLost()) {
+      const still = document.createElement("canvas");
+      still.width = canvas.width;
+      still.height = canvas.height;
+      still.className = "last-pose";
+      still.getContext("2d")?.drawImage(canvas, 0, 0);
+      owner.append(still);
+      setTimeout(() => still.remove(), 2200);
+    }
+    canvas.remove();
+    canvas.removeAttribute("aria-hidden");
+    canvas.tabIndex = 0;
+    owner = null;
+  }
+  function orbit(now) {
+    if (!owner || active || document.hidden || !atlas.classList.contains("in-motion")) {
+      hold();
+      return;
+    }
+    const delta = previous ? Math.min(50, now - previous) : 0;
+    previous = now;
+    if (delta > 24) slow++;
+    else slow = Math.max(0, slow - 1);
+    if (slow >= 20 && quality > .68) {
+      quality *= .8;
+      slow = 0;
+    }
+    elapsed += delta * .001;
+    const ease = 1 - Math.exp(-delta / 340);
+    yaw += (dx - yaw) * ease;
+    pitch += (dy - pitch) * ease;
+    angle = .60 * Math.sin(elapsed * .175 - .56) + yaw;
+    tilt = .16 * Math.sin(elapsed * .24 + .4) + pitch;
+    zoom = 1 + .035 * Math.sin(elapsed * .28);
+    render(true);
+    raf = requestAnimationFrame(orbit);
+  }
+  async function follow() {
+    hold();
+    if (!atlas?.classList.contains("in-motion") || active || document.hidden) return;
+    const host = atlas.querySelector(".sheet-model:not([inert]):not([hidden]) .protein");
+    if (!host) return;
+    const target = host.querySelector(".image-space");
+    const id = host.dataset.model;
+    if (owner && owner !== target) release(true);
+    const job = epoch;
+    try {
+      init();
+      if (!loaded[id]) loaded[id] = await readGeometry(id);
+      if (job !== epoch || active) return;
+      if (!owner) {
+        install(id);
+        owner = target;
+        owner.querySelector(".last-pose")?.remove();
+        canvas.tabIndex = -1;
+        canvas.setAttribute("aria-hidden", "true");
+        owner.append(canvas);
+        measure();
+        resize?.observe(owner);
+      }
+      atlas.setAttribute("data-orbit", "ready");
+      atlas.querySelectorAll("video").forEach(video => video.pause());
+      raf = requestAnimationFrame(orbit);
+    } catch {
+      if (job === epoch) fallback();
+    }
+  }
+  function fallback() {
+    release(false);
+    atlas.setAttribute("data-orbit", "fallback");
+    atlas.dispatchEvent(new Event("orbitfallback"));
+  }
+  if (atlas) {
+    atlas.dataset.orbit = "available";
+    atlas.addEventListener("orbit", follow, opts);
+    atlas.addEventListener("pointermove", e => {
+      if (!owner || !fine.matches || e.pointerType !== "mouse") return;
+      const box = atlas.getBoundingClientRect();
+      dx = Math.max(-.16, Math.min(.16, ((e.clientX - box.left) / box.width - .5) * .32));
+      dy = Math.max(-.11, Math.min(.11, ((e.clientY - box.top) / box.height - .5) * .22));
+    }, opts);
+    atlas.addEventListener("pointerleave", () => { dx = dy = 0; }, opts);
+    window.addEventListener("resize", measure, opts);
+    follow();
   }
   for (const model of models) {
     io?.observe(model);
@@ -4612,6 +4750,7 @@ function mount() {
     "webglcontextlost",
     (e) => {
       e.preventDefault();
+      if (owner) fallback();
       if (active) failed(active);
       gl = null;
       program = null;
@@ -4621,6 +4760,7 @@ function mount() {
   );
   window.addEventListener("resize", schedule, opts);
   return () => {
+    release(false);
     leave();
     controller.abort();
     io?.disconnect();

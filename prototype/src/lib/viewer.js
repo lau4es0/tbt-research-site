@@ -1,4 +1,4 @@
-// One canvas travels between views. Draw only when the user changes the camera.
+// Share a single context between the opening camera and interactive inspection.
 export function mount() {
   const canvas = document.createElement("canvas");
   canvas.tabIndex = 0;
@@ -6,6 +6,7 @@ export function mount() {
   const controller = new AbortController();
   const opts = { signal: controller.signal };
   const models = [...document.querySelectorAll("[data-model]")];
+  const uniforms = {};
   const gpu = {},
     loaded = {};
   let gl,
@@ -147,6 +148,8 @@ export function mount() {
       throw Error(gl.getProgramInfoLog(prog));
     program = prog;
     gl.useProgram(program);
+    for (const name of ["surface", "highlight", "rotation", "scale"])
+      uniforms[name] = gl.getUniformLocation(program, name);
     gl.enable(gl.DEPTH_TEST);
   }
 
@@ -192,6 +195,7 @@ export function mount() {
       leave();
       return;
     }
+    release(false);
     leave();
     active = host;
     stage = host.querySelector(".canvas-holder");
@@ -224,11 +228,12 @@ export function mount() {
       if (token === req) failed(host);
     }
   }
-  function render() {
-    if (!live || !gl) return;
-    const w = Math.max(1, stage.clientWidth),
-      h = Math.max(1, stage.clientHeight);
-    const px = Math.min(2, window.devicePixelRatio || 1, 1900 / w);
+  function render(ambient = false) {
+    if ((!ambient && !live) || !gl) return;
+    const w = ambient ? width : Math.max(1, stage.clientWidth),
+      h = ambient ? height : Math.max(1, stage.clientHeight);
+    const px = ambient ? quality * Math.min(fine.matches ? 1.65 : 1.45, 1250 / w)
+      : Math.min(2, window.devicePixelRatio || 1, 1900 / w);
     if (
       canvas.width !== Math.round(w * px) ||
       canvas.height !== Math.round(h * px)
@@ -236,14 +241,14 @@ export function mount() {
       canvas.width = Math.round(w * px);
       canvas.height = Math.round(h * px);
     }
-    const dark = active.dataset.model === "contact";
+    const dark = !ambient && active.dataset.model === "contact";
     gl.viewport(0, 0, canvas.width, canvas.height);
     if (dark) gl.clearColor(19 / 255, 25 / 255, 29 / 255, 1);
     else gl.clearColor(241 / 255, 240 / 255, 239 / 255, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const at = (s) => gl.getUniformLocation(program, s);
+    const at = (s) => uniforms[s];
     gl.uniform1f(at("surface"), +dark);
-    const contacts = active.querySelector('[data-view="contact"][aria-pressed="true"]');
+    const contacts = dark && active.querySelector('[data-view="contact"][aria-pressed="true"]');
     gl.uniform1f(at("highlight"), !dark || contacts ? 1 : 0);
     gl.uniform4f(
       at("rotation"),
@@ -260,6 +265,112 @@ export function mount() {
   function scale(s) {
     zoom = Math.max(0.58, Math.min(2.6, zoom * s));
     schedule();
+  }
+  // The atlas borrows the same GL context as inspection. A paused view stays still.
+  const atlas = document.querySelector(".atlas");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  let owner, raf = 0, epoch = 0, elapsed = 0, previous = 0;
+  let dx = 0, dy = 0, yaw = 0, pitch = 0, quality = 1, slow = 0;
+  let width = 1, height = 1;
+  function measure() {
+    if (!owner) return;
+    width = Math.max(1, owner.clientWidth);
+    height = Math.max(1, owner.clientHeight);
+  }
+  const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+  function hold() {
+    epoch++;
+    cancelAnimationFrame(raf);
+    previous = raf = 0;
+  }
+  function release(copy) {
+    hold();
+    if (!owner) return;
+    resize?.disconnect();
+    if (copy && gl && !gl.isContextLost()) {
+      const still = document.createElement("canvas");
+      still.width = canvas.width;
+      still.height = canvas.height;
+      still.className = "last-pose";
+      still.getContext("2d")?.drawImage(canvas, 0, 0);
+      owner.append(still);
+      setTimeout(() => still.remove(), 2200);
+    }
+    canvas.remove();
+    canvas.removeAttribute("aria-hidden");
+    canvas.tabIndex = 0;
+    owner = null;
+  }
+  function orbit(now) {
+    if (!owner || active || document.hidden || !atlas.classList.contains("in-motion")) {
+      hold();
+      return;
+    }
+    const delta = previous ? Math.min(50, now - previous) : 0;
+    previous = now;
+    if (delta > 24) slow++;
+    else slow = Math.max(0, slow - 1);
+    if (slow >= 20 && quality > .68) {
+      quality *= .8;
+      slow = 0;
+    }
+    elapsed += delta * .001;
+    const ease = 1 - Math.exp(-delta / 340);
+    yaw += (dx - yaw) * ease;
+    pitch += (dy - pitch) * ease;
+    angle = .60 * Math.sin(elapsed * .175 - .56) + yaw;
+    tilt = .16 * Math.sin(elapsed * .24 + .4) + pitch;
+    zoom = 1 + .035 * Math.sin(elapsed * .28);
+    render(true);
+    raf = requestAnimationFrame(orbit);
+  }
+  async function follow() {
+    hold();
+    if (!atlas?.classList.contains("in-motion") || active || document.hidden) return;
+    const host = atlas.querySelector(".sheet-model:not([inert]):not([hidden]) .protein");
+    if (!host) return;
+    const target = host.querySelector(".image-space");
+    const id = host.dataset.model;
+    if (owner && owner !== target) release(true);
+    const job = epoch;
+    try {
+      init();
+      if (!loaded[id]) loaded[id] = await readGeometry(id);
+      if (job !== epoch || active) return;
+      if (!owner) {
+        install(id);
+        owner = target;
+        owner.querySelector(".last-pose")?.remove();
+        canvas.tabIndex = -1;
+        canvas.setAttribute("aria-hidden", "true");
+        owner.append(canvas);
+        measure();
+        resize?.observe(owner);
+      }
+      atlas.setAttribute("data-orbit", "ready");
+      atlas.querySelectorAll("video").forEach(video => video.pause());
+      raf = requestAnimationFrame(orbit);
+    } catch {
+      if (job === epoch) fallback();
+    }
+  }
+  function fallback() {
+    release(false);
+    atlas.setAttribute("data-orbit", "fallback");
+    atlas.dispatchEvent(new Event("orbitfallback"));
+  }
+  if (atlas) {
+    atlas.dataset.orbit = "available";
+    atlas.addEventListener("orbit", follow, opts);
+    atlas.addEventListener("pointermove", e => {
+      if (!owner || !fine.matches || e.pointerType !== "mouse") return;
+      const box = atlas.getBoundingClientRect();
+      dx = Math.max(-.16, Math.min(.16, ((e.clientX - box.left) / box.width - .5) * .32));
+      dy = Math.max(-.11, Math.min(.11, ((e.clientY - box.top) / box.height - .5) * .22));
+    }, opts);
+    atlas.addEventListener("pointerleave", () => { dx = dy = 0; }, opts);
+    window.addEventListener("resize", measure, opts);
+    follow();
   }
   for (const model of models) {
     io?.observe(model);
@@ -364,6 +475,7 @@ export function mount() {
     "webglcontextlost",
     (e) => {
       e.preventDefault();
+      if (owner) fallback();
       if (active) failed(active);
       gl = null;
       program = null;
@@ -373,6 +485,7 @@ export function mount() {
   );
   window.addEventListener("resize", schedule, opts);
   return () => {
+    release(false);
     leave();
     controller.abort();
     io?.disconnect();

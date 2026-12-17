@@ -10,7 +10,7 @@ Bulut bilgisayarı çevrimdışıyken şablonlardan hazırlanmıştır. Astro de
 
 ## Hareket ve inceleme
 
-Açılışta mevcut videolar 0,72 hızda oynar. Otomatik geçiş 18 saniyede bir gerçekleşir. Hareketi azaltma tercihi otomatik oynatmayı ve kaydırma animasyonlarını kapatır. Hücre göçünde imlece bağlı kadraj, sferoid ve mikrogliada ise tıklayıp büyütülebilen ortak bir pencere kullanılır. PIN1 için 3B görünümü açtıktan sonra Yüzey, Şerit ve Temaslar arasında geçiş yapılabilir. Yüzey ve temaslar aynı contact.buf dosyasını kullanır. Şerit fold.buf dosyasından gelir. Farklı temsillerin konumlarının birebir örtüştüğü varsayılmamalıdır.
+Açılışta viewer.js, keap.buf ve fold.buf yapılarını etkileşimli incelemeyle ortak bir WebGL2 tuvalinde döndürür. Kamera açısı geçen zamandan hesaplanır. Otomatik geçiş 22 saniyede bir gerçekleşir. Donanım zorlandığında piksel sayısı azalır. İki eski video 24 kare/sn, yalnızca yedek olarak 1× hızda oynar. Önceki 0,72× ayarı saniyede yaklaşık 17 farklı kare gösteriyordu. Simüle edilmiş 30, 60 ve 120 Hz zaman damgalarında aynı açı ve duraklatma doğrulandı. Bu bir gerçek cihaz performans ölçümü değildir. Hareketi azaltma tercihi otomatik oynatmayı ve kaydırma animasyonlarını kapatır. Hücre göçünde imlece bağlı kadraj, sferoid ve mikrogliada ise tıklayıp büyütülebilen ortak bir pencere kullanılır. PIN1 için 3B görünümü açtıktan sonra Yüzey, Şerit ve Temaslar arasında geçiş yapılabilir. Yüzey ve temaslar aynı contact.buf dosyasını kullanır. Şerit fold.buf dosyasından gelir. Farklı temsillerin konumlarının birebir örtüştüğü varsayılmamalıdır.
 
 Bu turda da bulut ortamı başlamadı. Derleme, gerçek cihazda WebGL ve klavye, dokunma, azaltılmış hareket kontrolleri hâlâ bekliyor. Çevrimdışı TBT.html dosyası güncellendi.
 

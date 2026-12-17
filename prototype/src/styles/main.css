@@ -1178,11 +1178,11 @@ h2 {
   z-index: 2;
 }
 .atlas .image-space {
-  opacity: 0.36;
-  transform: translate(15%, 16%) scale(1.6);
+  opacity: .76;
+  transform: translate(24%, 6%) scale(1.74);
 }
 .atlas .fold .image-space {
-  transform: translate(13%, 1%) scale(1.38);
+  transform: translate(22%, 3%) scale(1.56);
 }
 .atlas .plate-caption,
 .atlas-controls {
@@ -1288,7 +1288,7 @@ h2 {
 }
 @media (min-width: 701px) and (max-width: 960px) {
   .atlas .keap .image-space {
-    transform: translate(15%, 6%) scale(1.52);
+    transform: translate(24%, 5%) scale(1.55);
   }
 }
 @media (max-width: 700px) {
@@ -1323,11 +1323,11 @@ h2 {
     max-width: min(100%, 450px);
   }
   .atlas .image-space {
-    opacity: 0.31;
-    transform: translate(22%, -2%) scale(1.23);
+    opacity: .61;
+    transform: translate(24%, 3%) scale(1.34);
   }
   .atlas .fold .image-space {
-    transform: translate(24%, -2%) scale(1.19);
+    transform: translate(24%, 2%) scale(1.26);
   }
   .atlas-controls,
   .atlas .plate-caption {
@@ -2289,10 +2289,10 @@ h2 {
 #print-frame.enlarged:active { cursor: grabbing; }
 #figprint .credit { text-align: center; padding-bottom: 12px; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .atlas .image-space, .watercolour img {
+  .watercolour img {
     transition: translate .85s cubic-bezier(.2,.65,.25,1), scale .85s cubic-bezier(.2,.65,.25,1);
   }
-  .atlas.in-motion .image-space, .watercolour:hover img {
+  .watercolour:hover img {
     translate: var(--drift-x, 0px) var(--drift-y, 0px);
   }
   .watercolour:hover img { scale: 1.045; }
@@ -2305,7 +2305,7 @@ h2 {
       animation-timeline: --departure;
       animation-range: exit 0% exit 100%;
     }
-    @keyframes departure { from { scale: 1; } to { scale: 1.12; } }
+    @keyframes departure { from { scale: 1; } to { scale: 1.16; } }
     :is(#gap-heading, .spheroid-field header, .works-head, .portrait-intro, .chapter-copy) {
       animation: settle linear both;
       animation-timeline: view();
@@ -2317,4 +2317,22 @@ h2 {
     }
   }
   #figprint[open] { animation: reveal-paper .28s ease-out; }
+}
+
+/* Keep the title in clear paper while the right edge cuts through the fold. */
+.atlas .image-space > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.atlas .image-space:has(> canvas) :is(img,video) { visibility: hidden; }
+.atlas .plate.tangible .image-space { cursor: pointer; }
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .hero .intro { animation: title-entry 900ms cubic-bezier(.2,.64,.32,1) both; }
+  @keyframes title-entry {
+    from { translate: 0 16px; opacity: .25; }
+    to { translate: 0 0; opacity: 1; }
+  }
 }

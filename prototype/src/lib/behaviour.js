@@ -187,15 +187,16 @@
       !document.querySelector("dialog[open]");
     atlas.classList.toggle("in-motion", ready);
     pause.classList.toggle("running", playing);
+    if (atlas.dataset.orbit !== "fallback") atlas.dispatchEvent(new Event("orbit"));
     clips.forEach((v, i) => {
-      if (!ready || i !== current) {
+      if (!ready || i !== current || atlas.dataset.orbit !== "fallback") {
         v.pause();
         return;
       }
       if (!v.hasAttribute("src") && v.canPlayType("video/mp4"))
         v.src = v.dataset.src;
       v.muted = true;
-      v.playbackRate = 0.72;
+      v.playbackRate = 1;
       if (v.hasAttribute("src"))
         v.play().catch(() => {
           /* keep the still art */
@@ -206,7 +207,7 @@
         if (!atlas.querySelector(".atlas-stage :focus") && !switching)
           select(1 - current, false);
         else reconcile();
-      }, 18000);
+      }, 22000);
   }
   function select(i, user) {
     if (user) playing = false;
@@ -252,7 +253,7 @@
     if (!playing && active())
       document
         .querySelector(
-          ".protein [aria-pressed=true], .protein [aria-busy=true]",
+          ".protein .toggle3d[aria-pressed=true], .protein .toggle3d[aria-busy=true]",
         )
         ?.click();
     playing = !playing;
@@ -262,6 +263,14 @@
     v.onplaying = () => v.classList.add("ready");
     v.onerror = () => v.classList.remove("ready");
   }
+  atlas.addEventListener("orbitfallback", reconcile);
+  // Keep the poster if the bundle is still loading. Give unsupported devices a native clip.
+  setTimeout(() => {
+    if (!atlas.dataset.orbit) {
+      atlas.dataset.orbit = "fallback";
+      reconcile();
+    }
+  }, 3200);
   const watch = new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting && entry.intersectionRatio >= 0.12;
@@ -300,8 +309,8 @@
 // Pointer response is composited. No idle animation loop or scroll listener.
 (() => {
   const fine = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-  for (const el of document.querySelectorAll(".atlas, .watercolour")) {
-    const hero = el.classList.contains("atlas");
+  for (const el of document.querySelectorAll(".watercolour")) {
+
     let pending = 0, x, y;
     function paint() {
       pending = 0;
@@ -309,8 +318,8 @@
       if (!box.width || !box.height) return;
       const u = Math.min(1, Math.max(0, (x - box.left) / box.width)) - .5;
       const v = Math.min(1, Math.max(0, (y - box.top) / box.height)) - .5;
-      el.style.setProperty("--drift-x", u * (hero ? 24 : -4) + (hero ? "px" : "%"));
-      el.style.setProperty("--drift-y", v * (hero ? 16 : -4) + (hero ? "px" : "%"));
+      el.style.setProperty("--drift-x", u * -4 + "%");
+      el.style.setProperty("--drift-y", v * -4 + "%");
     }
     function clear() {
       cancelAnimationFrame(pending);
@@ -319,7 +328,7 @@
       el.style.removeProperty("--drift-y");
     }
     el.addEventListener("pointermove", e => {
-      if (!fine.matches || e.pointerType !== "mouse" || (hero && !el.classList.contains("in-motion"))) return;
+      if (!fine.matches || e.pointerType !== "mouse") return;
       x = e.clientX;
       y = e.clientY;
       if (!pending) pending = requestAnimationFrame(paint);
