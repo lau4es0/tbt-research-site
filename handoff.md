@@ -8,6 +8,12 @@ Depo kökündeki `TBT.html`, bu daldaki prototipin Türkçe ve İngilizce çevri
 
 Bulut bilgisayarı çevrimdışıyken şablonlardan hazırlanmıştır. Astro derlemesi yapılmadı. 3B görüntüleyici bu kopyada doğrudan başlatılır. Yeni çalışmalar için `prototype/src/` kaynaklarını kullanın. Çalışır ortamda `prototype/` içinde `npm ci`, `npm run build`, `npm run portable` ile üretin ve `portable/TBT.html` çıktısını kontrol edin. Kaynak değişince kökteki kopya otomatik güncellenmez.
 
+## Ziyaretçinin seçtiği yollar
+
+`prototype/src/components/Discovery.astro` açılışın ardından endotel, tek hücrede senesens ve T hücresiyle tümör hücresinin karşılaşması arasında seçim sunar. 01 ve 02 resim üzerinde aynı numaralı sorulara karşılık gelir. Şekilden senesens tanısı çıkarılmamalıdır. Üç yeni suluboya yapay zekâ ile hazırlandı. Bunlar araştırma verisi değildir. Kamuya açmadan önce grubun bilimsel incelemesini yapın. Hiçbir proje ayrıntısı eklemeyin.
+
+`prototype/public/art/` özgün PNG dosyalarını içerir. Kök TBT.html dosyasına aynı piksel boyutlarında JPEG kopyaları gömüldü. Bağlantılar, dosya yapısı ve seçim mantığı tarayıcı dışında denetlendi. Bulut ortamı henüz kullanılamıyor. Derleme ve gerçek tarayıcı testi bekliyor.
+
 ## Hareket ve inceleme
 
 Açılışta viewer.js, keap.buf ve fold.buf yapılarını etkileşimli incelemeyle ortak bir WebGL2 tuvalinde döndürür. Kamera açısı geçen zamandan hesaplanır. Otomatik geçiş 22 saniyede bir gerçekleşir. Donanım zorlandığında piksel sayısı azalır. İki eski video 24 kare/sn, yalnızca yedek olarak 1× hızda oynar. Önceki 0,72× ayarı saniyede yaklaşık 17 farklı kare gösteriyordu. Simüle edilmiş 30, 60 ve 120 Hz zaman damgalarında aynı açı ve duraklatma doğrulandı. Bu bir gerçek cihaz performans ölçümü değildir. Hareketi azaltma tercihi otomatik oynatmayı ve kaydırma animasyonlarını kapatır. Hücre göçünde imlece bağlı kadraj, sferoid ve mikrogliada ise tıklayıp büyütülebilen ortak bir pencere kullanılır. PIN1 için 3B görünümü açtıktan sonra Yüzey, Şerit ve Temaslar arasında geçiş yapılabilir. Yüzey ve temaslar aynı contact.buf dosyasını kullanır. Şerit fold.buf dosyasından gelir. Farklı temsillerin konumlarının birebir örtüştüğü varsayılmamalıdır.

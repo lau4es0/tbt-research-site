@@ -337,3 +337,69 @@
     fine.addEventListener("change", clear);
   }
 })();
+
+(() => {
+  const root = document.querySelector("#discover");
+  if (!root) return;
+  const views = [...root.querySelectorAll(".way")];
+  const tabs = [...root.querySelectorAll("nav a")];
+  const find = hash => views.find(view => "#" + view.id === hash);
+  let current;
+  function zoom(view, on, x = 50, y = 50) {
+    view.querySelector(".way-zoom").setAttribute("aria-pressed", String(on));
+    view.classList.toggle("close-up", on);
+    view.querySelectorAll(".way-point").forEach(a => a.hidden = on);
+    const image = view.querySelector("img");
+    image.style.setProperty("--u", x + "%");
+    image.style.setProperty("--v", y + "%");
+  }
+  function show(next, focus) {
+    if (!next) return;
+    current = next;
+    views.forEach(view => view.hidden = view !== next);
+    tabs.forEach(a => {
+      if (a.hash === "#" + next.id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    zoom(next, false);
+    if (focus) {
+      next.querySelector("h2").focus({preventScroll:true});
+      root.scrollIntoView({block:"start",behavior:"instant"});
+    }
+  }
+  show(find(location.hash) || views[0], false);
+  root.addEventListener("click", event => {
+    const a = event.target.closest("a");
+    if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const next = find(a.hash);
+    if (!next) return;
+    event.preventDefault();
+    if (location.hash !== a.hash) {
+      try { history.pushState(null, "", a.hash); }
+      catch { location.hash = a.hash; }
+    }
+    show(next, true);
+  });
+  function restore() {
+    const target = find(location.hash);
+    if (target && target !== current) show(target, true);
+    if (!location.hash) show(views[0], false);
+  }
+  window.addEventListener("popstate", restore);
+  window.addEventListener("hashchange", restore);
+  for (const view of views) {
+    const box = view.querySelector(".way-image");
+    const button = view.querySelector(".way-zoom");
+    button.hidden = false;
+    const enlarged = () => view.classList.contains("close-up");
+    button.onclick = () => zoom(view, !enlarged());
+    box.addEventListener("click", event => {
+      if (event.target.closest("a")) return;
+      const rect = box.getBoundingClientRect();
+      zoom(view, !enlarged(), 100*(event.clientX-rect.left)/rect.width, 100*(event.clientY-rect.top)/rect.height);
+    });
+    view.addEventListener("keydown", e => {
+      if (e.key === "Escape") zoom(view, false);
+    });
+  }
+})();

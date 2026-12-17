@@ -2336,3 +2336,62 @@ h2 {
     to { translate: 0 0; opacity: 1; }
   }
 }
+
+/* Linked questions, with the same choices on the painting and in text. */
+.ways { background: var(--pale); border-block: 1px solid var(--line); }
+.way-tabs, .way-tabs nav, .way figcaption, .way-copy a { display: flex; align-items: center; }
+.way-tabs, .way figcaption { justify-content: space-between; gap: 8px 22px; }
+.way-tabs { font-size: 15px; padding-block: 20px; color: var(--soft); flex-wrap: wrap; }
+.way-tabs nav { gap: 0 24px; flex-wrap: wrap; }
+.way-tabs a, .way-zoom { padding-block: 11px; }
+.way-tabs a[aria-current] { color: var(--metal); border-bottom: 1px solid currentColor; }
+.way {
+  display: grid;
+  grid-template-columns: minmax(0, 61fr) minmax(0, 39fr);
+  align-items: center;
+  padding-bottom: clamp(30px, 4vw, 74px);
+}
+.way-image { position: relative; overflow: hidden; cursor: zoom-in; }
+.way-image img { width: 100%; transform-origin: var(--u,50%) var(--v,50%); }
+.close-up .way-image { cursor: zoom-out; }
+.close-up .way-image img { transform: scale(2.25); }
+.way figcaption { font-size: 12px; color: var(--soft); flex-wrap: wrap; margin-inline: var(--gutter) 0; }
+.way-zoom { color: var(--ink); font-size: 14px; min-height: 44px; }
+.way-zoom[aria-pressed=true] > span:first-child, .way-zoom[aria-pressed=false] > span:last-child { display: none; }
+.way-point {
+  position: absolute; transform: translate(-50%,-50%);
+  display: grid; place-items: center; width: 48px; height: 48px;
+  color: var(--ink); font-size: 21px;
+}
+.way-point i { background: var(--pale); padding: 6px 9px 3px; line-height: 1.15; }
+.way-copy { padding: 20px var(--gutter) 32px 4vw; }
+.way-copy h2 { font-size: clamp(39px,4.65vw,92px); margin-bottom: .38em; text-wrap: balance; }
+.way-copy h2:focus { outline: none; }
+.way-copy .prose { margin-bottom: 1.6em; text-wrap: pretty; }
+.way-copy a { gap: 14px; min-height: 52px; padding-block: 12px; border-top: 1px solid var(--line); line-height: 1.3; font-weight: 540; }
+.way-copy i { color: var(--metal); font-size: 22px; }
+.way-copy .arrow { margin-left: auto; }
+.way-copy .way-pin { color: var(--soft); font-size: 14px; }
+.way-back { margin-inline-start: 1em; }
+.source-row .way-back, #gap-result .way-back, .micro-note .way-back { margin-inline-start: 0; }
+.micro-note .way-back { margin-top: 10px; }
+.way:has([data-point="0"]:is(:hover,:focus-visible)) [data-point="0"] i,
+.way:has([data-point="1"]:is(:hover,:focus-visible)) [data-point="1"] i { color: var(--pale); background: var(--metal); }
+@media (prefers-reduced-motion: no-preference) {
+  .way-image img { transition: transform .58s cubic-bezier(.19,.8,.22,1); }
+  .way:not([hidden]) { animation: way-in .46s ease-out both; }
+  @keyframes way-in { from { opacity: .38; } to { opacity: 1; } }
+}
+@media (max-width: 1000px) {
+  .way { display:block; }
+  .way-tabs { font-size: 14px; padding-block: 12px; }
+  .way-tabs nav { gap: 0 15px; }
+  .way-copy { padding: 24px var(--gutter) 0; }
+  .way-copy h2 { font-size: clamp(35px,7vw,60px); }
+  .way-copy .prose { max-width: 53ch; }
+  .way figcaption { margin-inline: var(--gutter); gap: 0 8px; }
+  .way figcaption > span { max-width: 47%; }
+  .way-point { font-size: 18px; }
+  .intro .explore { display: inline-flex; order: 3; }
+  .spheroid-field .way-back { margin-left: 0; display: flex; width: fit-content; }
+}

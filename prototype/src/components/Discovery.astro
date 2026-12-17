@@ -1,0 +1,65 @@
+<section class="ways" id="discover" aria-labelledby="way-help">
+ <div class="way-tabs span">
+  <p id="way-help"><Text id="wayChoices"/></p>
+  <nav><a href="#endothelium"><Text id="wayVessel"/></a>
+   <a href="#senescence"><Text id="wayAge"/></a>
+   <a href="#encounter"><Text id="wayImmune"/></a></nav>
+ </div>
+ <article class="way" id="endothelium" aria-labelledby="endothelium-title">
+  <figure>
+   <div class="way-image">
+    <img width="1536" height="1024" src="/art/endothelium.png" alt="" loading="lazy" decoding="async"/>
+    <a href="#senescence" style="left:46%;top:49%" class="way-point" data-point="0"><i aria-hidden="true">01</i><span class="sr"><Text id="toAge"/></span></a>
+    <a href="#encounter" style="left:79%;top:61%" class="way-point" data-point="1"><i aria-hidden="true">02</i><span class="sr"><Text id="toMeet"/></span></a>
+   </div>
+   <figcaption><span class="sr"><Text id="wayAlt"/></span><span><Text id="artNote"/></span>
+    <button type="button" class="way-zoom" aria-pressed="false" hidden><span><Text id="seeDetail"/> ＋</span><span><Text id="seeWhole"/> −</span></button>
+   </figcaption>
+  </figure>
+  <div class="way-copy">
+   <h2 tabindex="-1" id="endothelium-title"><Text id="wayTitle"/></h2>
+   <p class="prose"><Text id="wayBody"/></p>
+   <a href="#senescence" data-point="0"><i aria-hidden="true">01</i><Text id="toAge"/><span class="arrow" aria-hidden="true"></span></a>
+   <a href="#encounter" data-point="1"><i aria-hidden="true">02</i><Text id="toMeet"/><span class="arrow" aria-hidden="true"></span></a>
+   <a class="way-pin" href="#in-silico"><Text id="toPin"/><span class="arrow down" aria-hidden="true"></span></a>
+  </div>
+ </article>
+ <article class="way" id="senescence" aria-labelledby="senescence-title">
+  <figure>
+   <div class="way-image">
+    <img width="1536" height="1024" src="/art/senescence.png" alt="" loading="lazy" decoding="async"/>
+    <a href="#in-vitro" style="left:26%;top:47%" class="way-point" data-point="0"><i aria-hidden="true">01</i><span class="sr"><Text id="toGap"/></span></a>
+    <a href="#endothelium" style="left:77%;top:39%" class="way-point" data-point="1"><i aria-hidden="true">02</i><span class="sr"><Text id="toEndo"/></span></a>
+   </div>
+   <figcaption><span class="sr"><Text id="ageAlt"/></span><span><Text id="artNote"/></span>
+    <button type="button" class="way-zoom" aria-pressed="false" hidden><span><Text id="seeDetail"/> ＋</span><span><Text id="seeWhole"/> −</span></button>
+   </figcaption>
+  </figure>
+  <div class="way-copy">
+   <h2 tabindex="-1" id="senescence-title"><Text id="ageTitle"/></h2>
+   <p class="prose"><Text id="ageBody"/></p>
+   <a href="#in-vitro" data-point="0"><i aria-hidden="true">01</i><Text id="toGap"/><span class="arrow" aria-hidden="true"></span></a>
+   <a href="#endothelium" data-point="1"><i aria-hidden="true">02</i><Text id="toEndo"/><span class="arrow" aria-hidden="true"></span></a>
+   <a class="way-pin" href="#in-silico"><Text id="toPin"/><span class="arrow down" aria-hidden="true"></span></a>
+  </div>
+ </article>
+ <article class="way" id="encounter" aria-labelledby="encounter-title">
+  <figure>
+   <div class="way-image">
+    <img width="1536" height="1024" src="/art/encounter.png" alt="" loading="lazy" decoding="async"/>
+    <a href="#microglia" style="left:24%;top:49%" class="way-point" data-point="0"><i aria-hidden="true">01</i><span class="sr"><Text id="toBrain"/></span></a>
+    <a href="#tumour-models" style="left:78%;top:42%" class="way-point" data-point="1"><i aria-hidden="true">02</i><span class="sr"><Text id="toMass"/></span></a>
+   </div>
+   <figcaption><span class="sr"><Text id="meetAlt"/></span><span><Text id="artNote"/></span>
+    <button type="button" class="way-zoom" aria-pressed="false" hidden><span><Text id="seeDetail"/> ＋</span><span><Text id="seeWhole"/> −</span></button>
+   </figcaption>
+  </figure>
+  <div class="way-copy">
+   <h2 tabindex="-1" id="encounter-title"><Text id="meetTitle"/></h2>
+   <p class="prose"><Text id="meetBody"/></p>
+   <a href="#microglia" data-point="0"><i aria-hidden="true">01</i><Text id="toBrain"/><span class="arrow" aria-hidden="true"></span></a>
+   <a href="#tumour-models" data-point="1"><i aria-hidden="true">02</i><Text id="toMass"/><span class="arrow" aria-hidden="true"></span></a>
+   <a class="way-pin" href="#in-silico"><Text id="toPin"/><span class="arrow down" aria-hidden="true"></span></a>
+  </div>
+ </article>
+</section>
