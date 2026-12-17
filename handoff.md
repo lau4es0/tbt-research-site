@@ -2,6 +2,12 @@
 
 **Yeni sohbette işe buradan başlayın.** Bu repo kopyasındaki güncel site `prototype/` klasöründedir. Önce [üç araştırma bölümüne birlikte bakın](docs/gorunumler/hesaplama.jpg), [açılışı](docs/gorunumler/acilis.jpg) ve [mobil dokuyu](docs/gorunumler/doku-mobil.jpg) inceleyin. Ardından [prototip notlarını ve görsel kaynaklarını](prototype/README.md) okuyun. Kullanıcıyla Türkçe konuşun. Çalışma bir sanat yönetimi prototipidir. Canlı tbtresearch.org değiştirilmedi.
 
+## Uzun sayfa düzeni · kurtarma-ekip
+
+Yön, aşağı doğru kesintisiz okunan uzun bir sayfa. Açılıştaki üç bağlantı ilgili bölümlere kaydırır. Ana sayfada hücre göçünden sonra sferoid ve mikroglia çalışmaları, ardından H&E ve moleküler model gelir. Sferoid bir araştırma sorusunu, mikroglia yayımlanmış bir bulguyu temsil eder. Her iki suluboya da temsili olarak işaretlendi. Yeni deney verisi eklenmedi.
+
+Kaynak ZIP’ini tamamen çıkarıp `prototype/Akis.html` ile araştırma ve yöntemler akışını okuyabilirsiniz. Sitede bu iki metin ayrı sayfalardır. Bu önizleme dizin, görseller, sayfa içi bağlantılar ve dil seçimini içerir. İlk kopya kaynak şablondan hazırlandı. Bir sonraki çalışır ortamda `npm run build` ve `npm run portable` ile yenileyin. Özellikle küçük ekranları, masaüstünde mikroglianın sağındaki yazı alanını ve tek dosya sürümündeki bölüm bağlantılarını kontrol edin. Bu düzenleme sırasında derleme ve tarayıcı testi yapılamadı. Önceki ekran görüntüleri bu değişiklikleri içermiyor.
+
 ## Gözlem Sanatı · kurtarma-ekip
 
 Kaynak arşivini bütünüyle çıkardıktan sonra `prototype/Galeri.html` dosyasını açın. Bu çevrimdışı önizleme yalnızca galeriyi gösterir. Prototipteki `/gallery/` sayfasına menüden veya ekip bölümünün altından ulaşılır. Taşınabilir TBT.html içinde bağlantı `#gallery` olur.
@@ -57,21 +63,21 @@ npm ci
 npm run dev
 ```
 
-Ana sayfa `/`, yöntemler `/methods/`, galeri `/gallery/`. Değişikliklerden sonra aynı klasörde çalıştırın.
+Ana sayfa `/`, çalışma alanları `/research/`, yöntemler `/methods/`, galeri `/gallery/`. Değişikliklerden sonra aynı klasörde çalıştırın.
 
 ```sh
 npm run build
 npm run portable
 ```
 
-İlk komut Astro denetimini ve üç statik sayfanın derlemesini yapar. İkincisi çevrimdışı açılabilen `portable/TBT.html` dosyasını üretir. Bu sürümde yöntemler `#methods` ile açılır. ZIP’te `node_modules`, `dist`, `.astro` ve `portable` yoktur. Geliştirme ve derleme `prototype/` içinde yapılır.
+İlk komut Astro denetimini ve dört statik sayfanın derlemesini yapar. İkincisi çevrimdışı açılabilen `portable/TBT.html` dosyasını üretir. Bu sürümde `#research`, `#methods` ve `#gallery` ayrı görünümleri açar. ZIP’te `node_modules`, `dist`, `.astro` ve `portable` yoktur. Geliştirme ve derleme `prototype/` içinde yapılır.
 
 ## Repo haritası
 
 | Yol | İşlev |
 |---|---|
 | `prototype/src/pages/index.astro` | Açılış, araştırma bölümleri, yayın seçkisi, ekip ve iletişim. |
-| `prototype/src/pages/methods.astro` | [Ayrı yöntemler sayfası](docs/gorunumler/yontemler.jpg). Dört soru ve kısa yanıtlar. |
+| `prototype/src/components/ReadingPage.astro` | Araştırma ve yöntemler sayfalarının ortak düzeni. Bölüm sıraları ve bağlantılar `prototype/src/data/chapters.ts` içinde. |
 | `prototype/src/components/Tissue.astro` | H&E metni, görseli, kaynak ve karşılaştırma penceresi. |
 | `prototype/src/components/Team.astro` | Portreler, eğitim geçmişi ve akademik profiller. |
 | `prototype/src/components/CellStudy.astro` | Hücre göçü suluboyası, Şekil 3A karşılaştırması ve özgün Şekil 3. |

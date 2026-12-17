@@ -29,6 +29,36 @@
   all("[data-lang]").forEach(
     (el) => (el.onclick = () => setLanguage(el.dataset.lang)),
   );
+  // Preserve native anchors and scrolling, including the single-file preview.
+  const readers = Array.from(all(".reading-page"), (page) => {
+    const links = Array.from(page.querySelectorAll(".chapter-index a"));
+    const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
+    if (!("IntersectionObserver" in window)) return null;
+    let observer;
+    return () => {
+      observer?.disconnect();
+      const line = Math.round(innerHeight * .43);
+      observer = new IntersectionObserver((changes) => {
+        const entry = changes.find(change => change.isIntersecting);
+        if (!entry) return;
+        links.forEach((link, index) => {
+          if (entry.target === chapters[index]) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }, {rootMargin: "-" + line + "px 0px -" + Math.max(0,innerHeight-line-2) + "px 0px"});
+      chapters.forEach(chapter => observer.observe(chapter));
+    };
+  }).filter(Boolean);
+  if (readers.length) {
+    let height = 0;
+    const refresh = () => {
+      if (innerHeight === height) return;
+      height = innerHeight;
+      readers.forEach(start => start());
+    };
+    refresh();
+    window.addEventListener("resize", refresh);
+  }
   const menu = $(".menubtn");
   if (!menu) return;
   function toggle(active) {

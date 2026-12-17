@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TBT Research Group"><meta name="robots" content="noindex">
+<title>TBT Research Group</title>
+<link rel="stylesheet" href="src/styles/main.css">
+<style>@font-face {
+  font-family: Albert;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("public/fonts/albert-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+1F00-1FFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Albert;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("public/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: News;
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("public/fonts/newsreader-latin-ext-standard-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+1F00-1FFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: News;
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("public/fonts/newsreader-latin-standard-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: News;
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  src: url("public/fonts/newsreader-latin-ext-standard-italic.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+1F00-1FFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: News;
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  src: url("public/fonts/newsreader-latin-standard-italic.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+.reading-end { justify-content: flex-end; }
+.reading-end a:first-child .arrow { transform: none; }
+.topline .language { margin-left: auto; }
+</style></head>
+<body id="top">
+<header class="topline span"><a class="brand" href="#top"><b>TBT</b><span>Research<br>Group</span></a>
+<div class="language"><button data-lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button><i></i><button data-lang="en" aria-label="English" aria-pressed="false">EN</button></div></header>
+<main><section id="research" class="reading-page span" aria-labelledby="research-title">
+    <header class="reading-head">
+     <h1 id="research-title"><span lang="tr">Çalışma alanları</span><span lang="en">Research areas</span></h1>
+     <p class="prose"><span lang="tr">Kanser ve kronik inflamasyonu hücrelerde, dokularda ve proteinler arasındaki etkileşimlerde inceliyoruz.</span><span lang="en">We study cancer and chronic inflammation in cells, tissues and the interactions between proteins.</span></p>
+    </header>
+    <div class="reading-columns">
+     <nav class="chapter-index" aria-labelledby="research-title">
+      
+       <a href="#research-cancer">
+        <span aria-hidden="true">01</span>
+        <span><span lang="tr">Kanser ve ferroptoz</span><span lang="en">Cancer and ferroptosis</span></span>
+       </a>
+       <a href="#research-immune">
+        <span aria-hidden="true">02</span>
+        <span><span lang="tr">İmmüno-onkoloji ve 3B modeller</span><span lang="en">Immuno-oncology and 3D models</span></span>
+       </a>
+       <a href="#research-neuro">
+        <span aria-hidden="true">03</span>
+        <span><span lang="tr">Nöroinflamasyon ve NLRP3</span><span lang="en">Neuroinflammation and NLRP3</span></span>
+       </a>
+       <a href="#research-vascular">
+        <span aria-hidden="true">04</span>
+        <span><span lang="tr">Damar yaşlanması ve protein etkileşimleri</span><span lang="en">Vascular ageing and protein interactions</span></span>
+       </a>
+     </nav>
+     <div class="chapter-list">
+      
+       <article id="research-cancer" aria-labelledby="research-cancer-title">
+        <figure class="chapter-art cancer">
+          <img src="public/art/cells.webp" alt="" loading="eager" decoding="async"/>
+          <figcaption><span class="sr"><span lang="tr">İki yandan boşluğa doğru uzanan mavi hücrelerin yapay zekâ ile hazırlanmış suluboya illüstrasyonu.</span><span lang="en">An AI-generated watercolour illustration of blue cells extending into a gap from both sides.</span></span><small><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></small></figcaption>
+         </figure>
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">01</span> <span lang="tr">Kanser ve ferroptoz</span><span lang="en">Cancer and ferroptosis</span></p>
+         <h2 id="research-cancer-title"><span lang="tr">Bir kanser hücresi oksidatif hasara ne kadar dayanabilir?</span><span lang="en">How much oxidative damage can a cancer cell withstand?</span></h2>
+         <p class="prose"><span lang="tr">Hücre zarındaki yağların oksitlenmesi, demire bağlı bir hücre ölümü biçimi olan ferroptoza yol açabilir. Kanser hücrelerinin bu hasara karşı kendilerini nasıl koruduğunu araştırıyoruz.</span><span lang="en">Oxidation of lipids in cell membranes can lead to ferroptosis, a form of cell death that depends on iron. We study how cancer cells defend themselves against this damage.</span></p>
+         <p class="prose"><span lang="tr">Hücrelerin hareketini de ayrı bir soruyla inceliyoruz. Prostat kanseri hücreleri arasındaki boşluğun zamanla nasıl kapandığını mikroskop görüntülerinde izleyebilirsiniz.</span><span lang="en">We also study cell movement. In the microscopy images you can follow how a gap between prostate cancer cells closes over time.</span></p>
+         <div class="chapter-links">
+          
+          <a class="text-button" href="#methods-cytometry"><span lang="tr">Akış sitometrisi</span><span lang="en">Flow cytometry</span><span class="arrow" aria-hidden="true"></span></a>
+         </div>
+        </div>
+       </article>
+       <article id="research-immune" aria-labelledby="research-immune-title">
+        <figure class="chapter-art immune">
+          <img src="public/art/spheroid.jpg" alt="" loading="lazy" decoding="async"/>
+          <figcaption><span class="sr"><span lang="tr">Bir hücre kümesinin yay biçimindeki sınırı boyunca pembe dokuda mor çekirdekler görülüyor.</span><span lang="en">Violet nuclei sit in pale pink tissue along the curved edge of a cell cluster.</span></span><small><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></small></figcaption>
+         </figure>
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">02</span> <span lang="tr">İmmüno-onkoloji ve 3B modeller</span><span lang="en">Immuno-oncology and 3D models</span></p>
+         <h2 id="research-immune-title"><span lang="tr">Bağışıklık hücreleri tümörün neresine ulaşabilir?</span><span lang="en">How far into a tumour can immune cells reach?</span></h2>
+         <p class="prose"><span lang="tr">Üç boyutlu hücre kümelerinde yüzeyle merkez arasında farklı koşullar oluşur. Meme ve prostat kanseri modellerinde hücrelerin konumuyla verdikleri yanıt arasındaki ilişkiyi araştırıyoruz.</span><span lang="en">The centre of a three-dimensional cluster differs from its surface. In breast and prostate cancer models, we study how a cell’s position relates to its response.</span></p>
+         <p class="prose"><span lang="tr">Bu sorunun bir parçası da bağışıklık hücrelerinin tümör hücreleriyle nerede karşılaştığı. Sferoidler bu karşılaşmayı üç boyutta incelememizi sağlıyor.</span><span lang="en">One part of that question is where immune cells meet tumour cells. Spheroids let us study those encounters in three dimensions.</span></p>
+         <div class="chapter-links">
+          <a class="text-button" href="#methods-spheroid"><span lang="tr">Sferoidleri incele</span><span lang="en">Explore spheroids</span><span class="arrow" aria-hidden="true"></span></a>
+          
+         </div>
+        </div>
+       </article>
+       <article id="research-neuro" aria-labelledby="research-neuro-title">
+        <figure class="chapter-art neuro">
+          <img src="public/art/microglia.jpg" alt="" loading="lazy" decoding="async"/>
+          <figcaption><span class="sr"><span lang="tr">Koyu mavi, uzun bir çekirdeğin çevresinden çıkan ince uzantılar sağ üst köşeye doğru dallanıyor.</span><span lang="en">Fine processes branch towards the upper right from around an elongated deep blue nucleus.</span></span><small><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></small></figcaption>
+         </figure>
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">03</span> <span lang="tr">Nöroinflamasyon ve NLRP3</span><span lang="en">Neuroinflammation and NLRP3</span></p>
+         <h2 id="research-neuro-title"><span lang="tr">Beyindeki bağışıklık hücreleri hangi sinyalleri gönderiyor?</span><span lang="en">What signals do immune cells in the brain send?</span></h2>
+         <p class="prose"><span lang="tr">Mikroglia hücreleri çevrelerindeki değişimleri algılar. Bu hücrelerde NLRP3 adı verilen bir protein kompleksinin etkinleşmesi, IL‑1β adlı iltihap sinyalinin salınmasına yol açabilir.</span><span lang="en">Microglia sense changes in their surroundings. Activation of a protein complex called the NLRP3 inflammasome can trigger the release of IL‑1β, an inflammatory signal.</span></p>
+         <p class="prose"><span lang="tr">Strigolakton analogları fare mikroglia hücrelerinde IL‑1β salımını azalttı.</span><span lang="en">Strigolactone analogues reduced IL‑1β release in mouse microglia.</span></p>
+         <div class="chapter-links">
+          
+          <a class="text-button" href="#methods-blot"><span lang="tr">Western blot</span><span lang="en">Western blot</span><span class="arrow" aria-hidden="true"></span></a>
+         </div>
+        </div>
+       </article>
+       <article id="research-vascular" aria-labelledby="research-vascular-title">
+        <figure class="chapter-art vascular">
+          <img src="public/art/contact.webp" alt="" loading="lazy" decoding="async"/>
+          <figcaption><span class="sr"><span lang="tr">PIN1 yüzeyinde üç NRF2 peptidiyle ortak temas kuran yedi amino asit bakır rengiyle vurgulanıyor.</span><span lang="en">Copper marks the seven amino acid residues shared by all three NRF2 peptide interactions on PIN1.</span></span></figcaption>
+         </figure>
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">04</span> <span lang="tr">Damar yaşlanması ve protein etkileşimleri</span><span lang="en">Vascular ageing and protein interactions</span></p>
+         <h2 id="research-vascular-title"><span lang="tr">Damarların iç yüzeyini kaplayan hücreler yaşlandıkça ne değişiyor?</span><span lang="en">What changes as the cells lining our blood vessels age?</span></h2>
+         <p class="prose"><span lang="tr">Endotel hücrelerinin oksidatif strese nasıl yanıt verdiğini araştırıyoruz. Bu yanıtı düzenleyen NRF2 proteininin başka proteinlerle nasıl etkileştiğini moleküler modeller ve laboratuvar ölçümleriyle inceliyoruz.</span><span lang="en">We study how endothelial cells respond to oxidative stress. We use molecular models and laboratory measurements to examine how NRF2, a protein that helps regulate this response, interacts with other proteins.</span></p>
+         <p class="prose"><span lang="tr">Bu etkileşimlerden biri PIN1 ile NRF2 arasında. Yayımladığımız çalışmada NRF2’nin farklı parçalarının PIN1 üzerinde hangi bölgelere bağlanabileceğini karşılaştırdık.</span><span lang="en">One such interaction is between PIN1 and NRF2. In a published study, we compared where different fragments of NRF2 might bind to PIN1.</span></p>
+         <div class="chapter-links">
+          
+          <a class="text-button" href="#methods-docking"><span lang="tr">Moleküler kenetlenme</span><span lang="en">Molecular docking</span><span class="arrow" aria-hidden="true"></span></a>
+         </div>
+        </div>
+       </article>
+     </div>
+    </div>
+    <div class="reading-end">
+     
+     <a class="text-button" href="#methods"><span lang="tr">Yöntemleri keşfet</span><span lang="en">Explore the methods</span><span class="arrow" aria-hidden="true"></span></a>
+    </div>
+   </section><section id="methods" class="reading-page span" aria-labelledby="methods-title">
+    <header class="reading-head">
+     <h1 id="methods-title"><span lang="tr">Yöntemler</span><span lang="en">Methods</span></h1>
+     <p class="prose"><span lang="tr">Bir hücredeki değişimden bir proteinin yüzeyine uzanan dört araştırma sorusu.</span><span lang="en">Four questions, from changes in a cell to the surface of a protein.</span></p>
+    </header>
+    <div class="reading-columns">
+     <nav class="chapter-index" aria-labelledby="methods-title">
+      
+       <a href="#methods-cytometry">
+        <span aria-hidden="true">01</span>
+        <span><span lang="tr">Akış sitometrisi</span><span lang="en">Flow cytometry</span></span>
+       </a>
+       <a href="#methods-blot">
+        <span aria-hidden="true">02</span>
+        <span><span lang="tr">Western blot</span><span lang="en">Western blot</span></span>
+       </a>
+       <a href="#methods-spheroid">
+        <span aria-hidden="true">03</span>
+        <span><span lang="tr">Üç boyutlu sferoidler</span><span lang="en">3D spheroids</span></span>
+       </a>
+       <a href="#methods-docking">
+        <span aria-hidden="true">04</span>
+        <span><span lang="tr">Moleküler kenetlenme</span><span lang="en">Molecular docking</span></span>
+       </a>
+     </nav>
+     <div class="chapter-list">
+      
+       <article id="methods-cytometry" aria-labelledby="methods-cytometry-title">
+        
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">01</span> <span lang="tr">Akış sitometrisi</span><span lang="en">Flow cytometry</span></p>
+         <h2 id="methods-cytometry-title"><span lang="tr">Kaç hücre etkileniyor?</span><span lang="en">How many cells respond?</span></h2>
+         <p class="prose"><span lang="tr">Hücreleri tek tek inceleyerek aynı kültürde farklı yanıtlar veren grupların oranını ölçüyoruz.</span><span lang="en">By looking at cells individually, we can measure the proportion of cells that respond differently within a single culture.</span></p>
+         <p class="prose"><span lang="tr">Bir kültürdeki ortalama değer, güçlü yanıt veren küçük bir hücre grubunu gizleyebilir. Hücreleri tek tek saymak bu farkı görünür kılar.</span><span lang="en">A culture’s average can conceal a small group of cells that respond strongly. Counting cells individually brings that difference into view.</span></p>
+         <div class="chapter-links">
+          <a class="text-button" href="#research-cancer"><span lang="tr">Kanser ve ferroptoz</span><span lang="en">Cancer and ferroptosis</span><span class="arrow" aria-hidden="true"></span></a>
+          
+         </div>
+        </div>
+       </article>
+       <article id="methods-blot" aria-labelledby="methods-blot-title">
+        
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">02</span> <span lang="tr">Western blot</span><span lang="en">Western blot</span></p>
+         <h2 id="methods-blot-title"><span lang="tr">Bir proteinin miktarı değişti mi?</span><span lang="en">Has the amount of a protein changed?</span></h2>
+         <p class="prose"><span lang="tr">İlgilendiğimiz proteine ait bantları bir referansla karşılaştırarak farklı örneklerdeki göreli miktarını değerlendiriyoruz.</span><span lang="en">We compare bands for the protein of interest with a reference to estimate its relative abundance across samples.</span></p>
+         <p class="prose"><span lang="tr">Bir bant koyulaştığında önce örneklerdeki toplam protein miktarını dikkate alırız. Böylece iki bant arasındaki farkı yorumlayabiliriz.</span><span lang="en">When a band looks darker, we first account for the amount of protein in each sample. That comparison helps us interpret the difference between bands.</span></p>
+         <div class="chapter-links">
+          <a class="text-button" href="#research-neuro"><span lang="tr">Nöroinflamasyon ve NLRP3</span><span lang="en">Neuroinflammation and NLRP3</span><span class="arrow" aria-hidden="true"></span></a>
+          
+         </div>
+        </div>
+       </article>
+       <article id="methods-spheroid" aria-labelledby="methods-spheroid-title">
+        <figure class="chapter-art spheroid">
+          <img src="public/art/spheroid.jpg" alt="" loading="lazy" decoding="async"/>
+          <figcaption><span class="sr"><span lang="tr">Bir hücre kümesinin yay biçimindeki sınırı boyunca pembe dokuda mor çekirdekler görülüyor.</span><span lang="en">Violet nuclei sit in pale pink tissue along the curved edge of a cell cluster.</span></span><small><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></small></figcaption>
+         </figure>
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">03</span> <span lang="tr">Üç boyutlu sferoidler</span><span lang="en">3D spheroids</span></p>
+         <h2 id="methods-spheroid-title"><span lang="tr">İçteki ve dıştaki hücreler aynı yanıtı mı veriyor?</span><span lang="en">Do cells at the centre and the surface respond alike?</span></h2>
+         <p class="prose"><span lang="tr">Üç boyutlu hücre kümeleri, bir hücrenin bulunduğu yer ile verdiği yanıt arasındaki ilişkiyi incelememizi sağlıyor.</span><span lang="en">Three-dimensional clusters let us study how a cell’s position relates to its response.</span></p>
+         <p class="prose"><span lang="tr">Oksijen dışarıdan içeriye doğru yayılır. Yol boyunca hücreler de oksijen tüketir. Bu yüzden büyük bir sferoidin merkezinde oksijen, yüzeydekinden daha az olabilir.</span><span lang="en">Oxygen diffuses in from the surface. Cells along the way consume some of it, so less oxygen may reach the centre of a large spheroid.</span></p>
+         <div class="chapter-links">
+          <a class="text-button" href="#research-immune"><span lang="tr">İmmüno-onkoloji ve 3B modeller</span><span lang="en">Immuno-oncology and 3D models</span><span class="arrow" aria-hidden="true"></span></a>
+          
+         </div>
+        </div>
+       </article>
+       <article id="methods-docking" aria-labelledby="methods-docking-title">
+        <figure class="chapter-art docking ribbon">
+          <img src="public/art/fold.webp" alt="" loading="lazy" decoding="async"/>
+          <figcaption><span class="sr"><span lang="tr">PIN1’in üç boyutlu şerit gösterimi</span><span lang="en">Three-dimensional ribbon view of PIN1</span></span></figcaption>
+         </figure>
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">04</span> <span lang="tr">Moleküler kenetlenme</span><span lang="en">Molecular docking</span></p>
+         <h2 id="methods-docking-title"><span lang="tr">Bir molekül proteinin neresine bağlanabilir?</span><span lang="en">Where might a molecule bind to a protein?</span></h2>
+         <p class="prose"><span lang="tr">Bilgisayarda olası bağlanma konumlarını karşılaştırıyoruz. Bu tahminler laboratuvarda sınayabileceğimiz sorulara dönüşüyor.</span><span lang="en">We compare possible binding positions using a computer model. These predictions give us questions to test in the lab.</span></p>
+         <p class="prose"><span lang="tr">Birden çok olası konum aynı yüzeyde birleşiyorsa o bölgeyi daha yakından inceleriz. Bağlanmanın gerçekleşip gerçekleşmediğini anlamak için deneysel ölçümler gerekir.</span><span lang="en">When several predicted poses converge on the same surface, we examine that region more closely. Experimental measurements are needed to establish whether binding occurs.</span></p>
+         <div class="chapter-links">
+          
+          
+         </div>
+        </div>
+       </article>
+     </div>
+    </div>
+    <div class="reading-end">
+     
+     <a class="text-button" href="#research"><span lang="tr">Çalışma alanlarımız</span><span lang="en">Our research areas</span><span class="arrow" aria-hidden="true"></span></a>
+    </div>
+   </section></main>
+<script>window.pairs={lead:["TBT Research Group","TBT Research Group"]}</script>
+<script src="src/lib/navigation.js"></script></body></html>

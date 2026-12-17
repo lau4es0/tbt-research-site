@@ -2,7 +2,13 @@
 
 ## İki dilli araştırma prototipi
 
-Ana sayfa, `/methods/` ve `/gallery/` bu paketin içindedir. TR ve EN metinleri Astro tarafından oluşturulur. Depo kopyasında [ana devir notu](../handoff.md) ve ekran görüntüleri de bulunur.
+Ana sayfa, `/research/`, `/methods/` ve `/gallery/` bu paketin içindedir. TR ve EN metinleri Astro tarafından oluşturulur. Depo kopyasında [ana devir notu](../handoff.md) ve ekran görüntüleri de bulunur.
+
+## Çalışma alanları ve yöntemler
+
+ZIP’i bütünüyle çıkardıktan sonra `prototype/Akis.html` dosyasını açın. Bu kurulum gerektirmeyen önizleme iki metni art arda gösterir. Ana sayfaya giden bağlantılar bu kopyada yer almaz. Görseller, yazı tipleri ve dil seçimi için `public/` ve `src/` klasörlerini yanında tutun.
+
+Sitede Araştırma menüsü `/research/` sayfasına gider. Dört başlıktan ilgili yönteme ve ana sayfadaki örneklere geçilebilir. `/methods/` ayrı bir sayfadır. İki sayfa aynı bölüm dizinini ve yerleşimi kullanır. Metinler `src/i18n/dict.ts` içinde, sıralama ve bağlantılar `src/data/chapters.ts` içindedir. Yöntem bağlantıları genel okuma önerileridir. Belirli bir çalışmanın deney protokolünü tarif etmez.
 
 ## Gözlem Sanatı
 
@@ -14,9 +20,9 @@ Her eserin altında bir soru var. Soruyu açmak kısa gözlem notunun yerinde bi
 
 Bir eseri seçince tamamını görebilirsiniz. Tıklayarak ya da + ve − ile büyütün, sürükleyerek veya ok tuşlarıyla ayrıntıları izleyin. 0 ile sığdırın, Esc ile kapatın. Galeride sağ ve sol oklar eser değiştirir. Büyütme özgün piksel sayısını artırmaz.
 
-## Araştırma sayfası
+## Ana sayfa
 
-Öncelik *in vitro*, ardından *in silico* ve *in vivo*. İlk tasarımdaki %50, %40 ve %10 ağırlıkları anlatımdaki önceliği gösteriyor. Son düzenlemede histoloji büyütüldü. Bölüm yükseklikleri bu yüzdelere sabitlenmiyor. Hücre göçü suluboyası ve koyu zemindeki moleküler yüzey arasına normal prostat kesitinden uyarlanan suluboya yerleştirildi. Ölçüler `src/styles/main.css` içinde `#findings`, `--measure` ve `#in-vivo` üzerinden ayarlanır.
+Öncelik *in vitro*, ardından *in silico* ve *in vivo*. İlk tasarımdaki %50, %40 ve %10 ağırlıkları anlatımdaki önceliği gösteriyor. Son düzenlemede histoloji büyütüldü. Bölüm yükseklikleri bu yüzdelere sabitlenmiyor. Hücre göçünden sonra sferoidin kenarı, mikroglia ve normal prostat kesitinden uyarlanan suluboya gelir. Koyu zemindeki moleküler yüzey bu diziyi tamamlar. Ölçüler `src/styles/main.css` içinde `#findings`, `--measure` ve `#in-vivo` üzerinden ayarlanır.
 
 Açılıştaki molekül görselleri bir projeyle ilişkilendirilmez. Yöntemler dört genel soruyla özetlenir. Üç seçili yayının bulgusu ilk bakışta görünür. Başlıkları açınca kısa bir okuma ipucu, özgün makale adı ve DOI bağlantısı görünür. İlk iki yayından doğrudan Şekil 3A’daki hücre görüntülerine ve Şekil 5a’daki temas karşılaştırmasına geçilebilir. Mikroglia çalışmasının özetinde makalenin 2B paneline atıf yapılır. Diğer yayınları listeye eklemek için “Diğer yayınları göster” düğmesini kullanın. Yayın arşivi Google Scholar'a gider. Konfokal inceleme dosyaları pakete dahil edilmedi.
 
@@ -39,7 +45,7 @@ npm run portable
 ```
 
 - İlk komut Astro denetimini ve statik derlemeyi çalıştırır. `dist/` içeriği bir web sunucusunun kökünde çalışır. Yerel sunucuda görmek için `npm run preview` kullanılabilir.
-- İkinci komut son derlemeyi `portable/TBT.html` dosyasında toplar. Bu dosyanın yazı tipleri, 3B modelleri, animasyonu ve yayın şekilleri gömülüdür. Taşınabilir sürümde yöntemler `#methods`, galeri `#gallery` ile aynı dosyada açılır. Makale ve site bağlantıları internet erişimi gerektirir.
+- İkinci komut son derlemeyi `portable/TBT.html` dosyasında toplar. Bu dosyanın yazı tipleri, 3B modelleri, animasyonu ve yayın şekilleri gömülüdür. Taşınabilir sürümde çalışma alanları `#research`, yöntemler `#methods`, galeri `#gallery` ile aynı dosyada açılır. Makale ve site bağlantıları internet erişimi gerektirir.
 - Kaynak kod paketine `node_modules`, `dist`, `.astro` ve `portable` dahil edilmedi.
 
 Sayfa yapıları `src/pages/index.astro` ve `src/pages/methods.astro`, çeviriler `src/i18n/dict.ts`, ekip ve yayın bilgileri `src/data/` altındadır. Sayfa Türkçe açılır ve ziyaretçinin son seçtiği dili tarayıcıda saklar.

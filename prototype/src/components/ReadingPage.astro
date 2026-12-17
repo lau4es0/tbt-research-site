@@ -1,0 +1,80 @@
+---
+import '../styles/main.css';
+import Masthead from './Masthead.astro';
+import Text from './Text.astro';
+import {chapters} from '../data/chapters';
+import {copy} from '../i18n/dict';
+import {site} from '../data/site';
+import navigation from '../lib/navigation.js?raw';
+
+interface Props { kind: keyof typeof chapters }
+const {kind} = Astro.props;
+const research = kind === 'research';
+const title = research ? 'researchTitle' : 'methods';
+const intro = research ? 'researchLead' : 'methodsIntro';
+const items = chapters[kind];
+const anchor = (slug: string) => kind + '-' + slug;
+---
+<!doctype html>
+<html lang="tr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="description" content={copy[intro][0]}/>
+  <link rel="icon" href="data:,"/>
+  <title>{copy[title][0]} · {site.name}</title>
+  <script is:inline>
+   try { if(localStorage.getItem('tbt-concept-lang')==='en') document.documentElement.lang='en'; } catch {}
+  </script>
+ </head>
+ <body id="top">
+  <a href="#main" class="skip"><Text id="skip"/></a>
+  <Masthead prefix="/"/>
+  <main id="main">
+   <section id={kind} class="reading-page span" aria-labelledby={anchor('title')}>
+    <header class="reading-head">
+     <h1 id={anchor('title')}><Text id={title}/></h1>
+     <p class="prose"><Text id={intro}/></p>
+    </header>
+    <div class="reading-columns">
+     <nav class="chapter-index" aria-labelledby={anchor('title')}>
+      {items.map((item,i)=>
+       <a href={'#'+anchor(item.id)}>
+        <span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+        <span><Text id={item.name}/></span>
+       </a>
+      )}
+     </nav>
+     <div class="chapter-list">
+      {items.map((item,i)=>
+       <article id={anchor(item.id)} aria-labelledby={anchor(item.id+'-title')}>
+        {item.image && item.alt &&
+         <figure class:list={['chapter-art',item.id,{'ribbon':item.image==='fold.webp'}]}>
+          <img src={'/art/'+item.image} alt="" loading={i===0?'eager':'lazy'} decoding="async"/>
+          <figcaption><span class="sr"><Text id={item.alt}/></span>{item.image!=='fold.webp' && item.image!=='contact.webp' && <small><Text id="artNote"/></small>}</figcaption>
+         </figure>}
+        <div class="chapter-copy">
+         <p class="chapter"><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span> <Text id={item.name}/></p>
+         <h2 id={anchor(item.id+'-title')}><Text id={item.question}/></h2>
+         <p class="prose"><Text id={item.body}/></p>
+         <p class="prose"><Text id={item.reading}/></p>
+         <div class="chapter-links">
+          <a class="text-button" href={item.href}><Text id={item.link}/><span class="arrow" aria-hidden="true"></span></a>
+          {item.related && <a class="text-button" href={'/methods/#methods-'+item.related}><Text id={item.related}/><span class="arrow" aria-hidden="true"></span></a>}
+         </div>
+        </div>
+       </article>
+      )}
+     </div>
+    </div>
+    <div class="reading-end">
+     <a class="text-button" href="/#top"><span class="arrow" aria-hidden="true"></span><Text id="home"/></a>
+     <a class="text-button" href={research?'/methods/':'/research/'}><Text id={research?'methodsGo':'allFields'}/><span class="arrow" aria-hidden="true"></span></a>
+    </div>
+   </section>
+  </main>
+  <script is:inline define:vars={{lead:copy[intro],pageTitle:copy[title]}}>window.pairs={lead,pageTitle};</script>
+  <script is:inline set:html={navigation}></script>
+ </body>
+</html>
