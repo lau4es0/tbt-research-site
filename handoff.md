@@ -4,9 +4,15 @@
 
 ## Tek dosyada tam önizleme
 
-Depo kökündeki `TBT.html`, `7981bfec` sürümünün Türkçe ve İngilizce çevrimdışı önizlemesidir. Tek başına indirip tarayıcıda açabilirsiniz. Model verileri, videolar, çizimler, portreler ve yazı tipleri gömülüdür. Makaleler ve dış bağlantılar için internet gerekir. Galeri ve okuma sayfaları aynı dosya içinde açılır.
+Depo kökündeki `TBT.html`, bu daldaki prototipin Türkçe ve İngilizce çevrimdışı önizlemesidir. Tek başına indirip tarayıcıda açabilirsiniz. Model verileri, videolar, çizimler, portreler ve yazı tipleri gömülüdür. Makaleler ve dış bağlantılar için internet gerekir. Galeri ve okuma sayfaları aynı dosya içinde açılır.
 
 Bulut bilgisayarı çevrimdışıyken şablonlardan hazırlanmıştır. Astro derlemesi yapılmadı. 3B görüntüleyici bu kopyada doğrudan başlatılır. Yeni çalışmalar için `prototype/src/` kaynaklarını kullanın. Çalışır ortamda `prototype/` içinde `npm ci`, `npm run build`, `npm run portable` ile üretin ve `portable/TBT.html` çıktısını kontrol edin. Kaynak değişince kökteki kopya otomatik güncellenmez.
+
+## Ana sayfada yeni akış
+
+Açılış, renkler, yazı tipleri ve özgün suluboyalar korundu. Hücre göçü sorusunun ardından #gap-result bölümünde 48. saat bulgusu yer alıyor. %58, kontrol grubuna göre boşluğun kapanmasındaki azalmayı ifade ediyor. Başlangıç ve 48. saat seçimi, yayımlanmış Şekil 3A'dan eşit ölçekte kesitleri gösteriyor. Hem bu karşılaştırma hem de iletişim kutusu için koordinatlar `prototype/src/data/cellFields.ts` içinde. Sferoidin kenarı yatay kadrajda, mikroglianın tam resmi ise açılır bir bulguyla sunuluyor. Doku görselinin sağdaki alanına tıklamak özgün mikrografı da içeren görüntüleyiciyi açar.
+
+Bu turda tek dosya ve Astro kaynakları birlikte düzenlendi. Gömülü dosyaların aynı kaldığı, bağlantı hedefleri, HTML yapısı ve betiklerin sözdizimi denetlendi. Ortam açılmadığı için derleme ve tarayıcı testleri bekliyor. Özellikle iki dilde zaman seçimini, mikroglia açıklaması açıkken metnin resimle ilişkisini ve H&E tıklama alanını kontrol edin. Önceki ekran görüntüleri ve Akis.html yeni düzeni yansıtmıyor.
 
 ## Uzun sayfa düzeni · kurtarma-ekip
 

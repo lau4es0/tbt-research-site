@@ -1400,15 +1400,18 @@ h2 {
 }
 #in-vivo {
   position: relative;
-  --tissue-size: 46%;
+  --tissue-size: min(44%, 740px);
+  --tissue-inset: max(var(--gutter), calc(50vw - 750px));
+  --tissue-space: clamp(44px, 5vw, 96px);
   display: grid;
-  grid-template-columns: var(--tissue-size) minmax(0, 1fr);
-  min-height: clamp(336px, 28vw, 570px);
+  grid-template-columns: minmax(0, 1fr) var(--tissue-size) var(--tissue-inset);
+  padding-block: var(--tissue-space);
   align-items: center;
   background: var(--paper);
 }
 .tissue-art {
-  grid-column: 1;
+  grid-column: 2;
+  min-height: clamp(310px, 29vw, 565px);
   grid-row: 1;
   position: relative;
   align-self: stretch;
@@ -1423,8 +1426,7 @@ h2 {
   object-position: 50% 27%;
 }
 .tissue-story {
-  padding: clamp(30px, 2.75vw, 62px) max(var(--gutter), calc(50vw - 750px))
-    clamp(30px, 2.75vw, 62px) 5.5vw;
+  padding: 12px 4vw 12px var(--tissue-inset);
 }
 .tissue-story .chapter {
   margin-bottom: clamp(15px, 1.5vw, 26px);
@@ -1445,7 +1447,7 @@ h2 {
 .tissue-credit::after {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: var(--tissue-space) var(--tissue-inset) var(--tissue-space) auto;
   width: var(--tissue-size);
   z-index: 1;
   cursor: zoom-in;
@@ -1594,6 +1596,7 @@ h2 {
   }
   #in-vivo {
     --plate-height: min(62vw, 394px);
+    padding-block: 0;
     display: flex;
     flex-direction: column;
   }
@@ -1605,6 +1608,7 @@ h2 {
     font-size: clamp(28px, 8.4vw, 44px);
   }
   .tissue-art {
+    min-height: 0;
     height: var(--plate-height);
   }
   .tissue-credit::after {
@@ -1797,23 +1801,86 @@ h2 {
     padding: 2px;
   }
 }
-.cell-result {
-  display: flex;
-  align-items: center;
-  gap: clamp(18px, 1.9vw, 32px);
-  margin-top: clamp(22px, 2.7vw, 40px);
+/* A pause between the two paintings. The paper stays readable without opening the images. */
+.to-result { margin-top: clamp(24px, 2.6vw, 45px); }
+#gap-result {
+  text-align: center;
+  padding-block: clamp(76px, 9vw, 174px) clamp(48px, 6vw, 110px);
+  background: var(--pale);
+  border-top: 1px solid var(--line);
 }
-.cell-result strong {
-  font: 380 italic clamp(57px, 5.7vw, 95px)/1 var(--serif);
-  letter-spacing: -0.05em;
-  color: var(--metal);
+#gap-heading {
+  font-size: clamp(36px, 4.3vw, 76px);
+  line-height: 1.08;
 }
-.cell-result p {
+#gap-heading em {
+  display: block;
+  font-size: clamp(100px, min(23vw, 38svh), 370px);
+  font-weight: 330;
+  line-height: .92;
+  letter-spacing: -.065em;
+  padding-right: .06em;
+}
+.gap-context {
+  font-size: clamp(16px, 1.3vw, 21px);
   color: var(--soft);
-  font-size: clamp(16px, 1.16vw, 18px);
-  line-height: 1.47;
   text-wrap: pretty;
-  max-width: 21em;
+  max-width: 43ch;
+  margin: 1.1em auto 0;
+}
+.gap-view { max-width: 560px; margin: 1.5em auto 0; }
+:is(.gap-view, .micro-reading) summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding-block: 9px;
+  font-weight: 560;
+  line-height: 1.32;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+:is(.gap-view, .micro-reading) summary::-webkit-details-marker { display: none; }
+:is(.gap-view, .micro-reading)[open] .plus { transform: rotate(45deg); }
+.gap-view summary { width: fit-content; margin-inline: auto; }
+.gap-view fieldset {
+  min-width: 0;
+  padding: 20px 0 0;
+  margin: 0;
+  border: 0;
+}
+.gap-view label {
+  display: inline-block;
+  cursor: pointer;
+  padding: 9px 0 5px;
+  margin-inline: 12px;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  font-size: 18px;
+}
+.gap-view input:checked + label { border-color: currentColor; color: var(--metal); font-weight: 640; }
+.gap-view input:focus-visible + label { outline: 2px solid var(--metal); outline-offset: 4px; }
+.gap-pair {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 380px;
+  margin: 18px auto;
+}
+#gap-start:checked ~ .gap-pair:first-of-type,
+#gap-end:checked ~ .gap-pair:last-of-type { display: grid; }
+.gap-pair figcaption { margin-top: .5em; font-size: 14px; font-weight: 560; }
+.gap-view p { text-wrap: balance; }
+.gap-credit, .gap-paper { color: var(--soft); font-size: 14px; }
+.gap-credit { margin: .75em 0; }
+.gap-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.gap-paper { display: inline-block; margin-top: 1.8em; padding-block: 10px; }
+.gap-paper i { font-size: 1.12em; }
+.gap-paper .arrow { margin-left: 7px; }
+@media (max-width: 700px) {
+  #gap-heading em { font-size: min(44vw, 215px); }
+  .gap-view summary { font-size: 15px; gap: 8px; }
 }
 @media (max-width: 960px) {
   .approaches {
@@ -1825,13 +1892,6 @@ h2 {
   }
   .atlas {
     width: 100%;
-  }
-  .cell-result {
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
-  .cell-result p {
-    flex: 1 1 170px;
   }
 }
 @media (max-width: 700px) {
@@ -2084,64 +2144,94 @@ h2 {
   .chapter-index { position: static; }
 }
 
-/* The blank space to the right of the microglial cell carries the question. */
-.spheroid-field, .micro-field {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+/* Let each research chapter use the natural scale of its subject. */
+@media (min-width: 1100px) {
+  #research-immune, #methods-docking {
+    display: grid;
+    grid-template-columns: minmax(0, 57fr) minmax(0, 38fr);
+    column-gap: 5%;
+    align-items: center;
+    padding-block: clamp(48px, 5vw, 100px);
+  }
+  :is(#research-immune, #methods-docking) .chapter-art {
+    grid-area: 1 / 2;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  :is(#research-immune, #methods-docking) .chapter-copy { padding: 0; }
+  :is(#research-immune, #methods-docking) h2 { font-size: clamp(38px, 3.35vw, 58px); }
+  #research-neuro { display: flex; flex-direction: column; }
+  #research-neuro .chapter-art { order: 1; aspect-ratio: 3 / 2; height: auto; }
+  #research-neuro .chapter-copy { padding-bottom: 2.5vw; }
+  #methods-blot .chapter-copy { margin-left: 14%; }
+}
+
+/* A wide cut along the rim, followed by the uncropped microglia plate. */
+.spheroid-field { background: var(--paper); }
+.spheroid-field header {
   display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: end;
+  gap: 6vw;
+  padding-block: clamp(54px, 6.8vw, 126px) clamp(30px, 3.5vw, 76px);
+}
+.spheroid-field .chapter { margin-bottom: 1.12em; }
+.spheroid-field h2 { font-size: clamp(42px, 5.25vw, 90px); }
+.spheroid-field h2 em { display: block; }
+.spheroid-field .text-button { margin-top: 16px; }
+.rim { height: clamp(280px, 29vw, 620px); overflow: hidden; }
+.rim img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 32%; }
+.spheroid-field figcaption, .micro-note small {
+  display: block;
+  font-size: 12px;
+  color: var(--soft);
+}
+.spheroid-field figcaption { padding-block: 12px 18px; text-align: right; }
+.micro-field {
+  display: grid;
+  grid-template-columns: 60% 1fr;
   align-items: center;
+  position: relative;
   background: var(--pale);
 }
-.spheroid-field {
-  grid-template-columns: 51% 1fr;
-  min-height: clamp(495px, 42vw, 820px);
-  background: var(--paper);
-}
-.rim { position: relative; align-self: stretch; overflow: hidden; }
-.rim img, .micro-field > img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
+.micro-field > img {
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: start;
   width: 100%;
-  object-fit: cover;
-  object-position: 34% 45%;
 }
-.field-text {
+.micro-note {
   position: relative;
-  padding: clamp(46px, 5.4vw, 108px) max(var(--gutter), calc(50vw - 750px)) clamp(46px, 5.4vw, 108px) 5vw;
+  grid-area: 1 / 2;
+  max-width: 700px;
+  padding: 9vw var(--gutter) 0 0;
 }
-.field-text .chapter { font-size: clamp(21px, 1.8vw, 33px); margin-bottom: 1.25em; }
-.field-text h2 {
-  font-size: clamp(40px, 4.2vw, 79px);
-  margin-bottom: .46em;
-  text-wrap: pretty;
+.micro-note h2 { font-size: clamp(56px, 6.6vw, 124px); margin-bottom: .22em; }
+.micro-note .prose { max-width: 37ch; }
+.micro-note small { margin-top: 24px; }
+.micro-reading {
+  max-width: 31em;
+  margin-top: 1.25em;
+  font-size: clamp(16px, 1.12vw, 19px);
 }
-.field-text .text-button { margin-top: clamp(16px, 1.7vw, 35px); }
-.field-text small { display: block; color: var(--soft); font-size: 12px; margin-top: 16px; }
-.micro-field {
-  grid-template-columns: 58% 1fr;
-  min-height: clamp(610px, 55vw, 1030px);
+.micro-reading p { margin-top: 1em; text-wrap: pretty; }
+.micro-reading .text-button { margin-top: .5em; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.gap-view, .micro-reading) .plus { transition: transform .2s ease; }
+  :is(.gap-view, .micro-reading)[open] > p { animation: reveal-paper .24s ease-out; }
 }
-.micro-field > img { object-position: 51% 55%; }
-.micro-field .field-text {
-  grid-column: 2;
-  padding: 12vw var(--gutter) 3.6vw 2vw;
-  max-width: 840px;
+@media (max-width: 1050px) {
+  .micro-field { display: block; }
+  .micro-note { padding: 12px var(--gutter) 46px; margin-inline: auto; }
+  .micro-note .prose { max-width: 48ch; }
+  .micro-reading { max-width: none; }
 }
-.micro-field .field-text h2 { font-size: clamp(39px, 4.05vw, 77px); }
-@media (max-width: 1000px) {
-  .micro-field { display: block; min-height: 0; }
-  .micro-field > img { position: static; height: clamp(280px, 52vw, 470px); object-position: 34% 55%; }
-  .micro-field .field-text { padding: 36px var(--gutter) 50px; }
-  .micro-field .field-text h2 { font-size: clamp(38px, 6.5vw, 55px); }
-}
-@media (max-width: 760px) {
-  .spheroid-field { grid-template-columns: 1fr; min-height: 0; }
-  .rim { height: clamp(240px, 68vw, 440px); }
-  .field-text { padding: 36px var(--gutter) 50px; }
-  .field-text h2 { font-size: clamp(38px, 7.6vw, 53px); }
-  .field-text .chapter { margin-bottom: .8em; }
+@media (max-width: 840px) {
+  .spheroid-field header { display: block; }
+  .spheroid-field .chapter { margin-bottom: .7em; }
+  .spheroid-field h2 { font-size: clamp(33px, 8vw, 56px); margin-bottom: .5em; }
+  .spheroid-field h2 em { display: inline; }
+  .rim { height: clamp(225px, 62vw, 390px); }
+  .spheroid-field figcaption { text-align: left; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

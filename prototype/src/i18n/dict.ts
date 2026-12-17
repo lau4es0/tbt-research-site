@@ -43,7 +43,7 @@ export const copy = {
   stainAsk: ["Pembe ve mor hangi yapıları gösteriyor?","What do pink and violet reveal?"],
   stainReply: ["Özgün H&E kesitinde hematoksilen hücre çekirdeklerini mor, eozin ise bezler arasındaki kas ve bağ dokusunu pembe boyar. Suluboyada bu renkler bezlerin kıvrımlarını izlemeyi kolaylaştırıyor.","In the original H&E section, haematoxylin stains nuclei violet and eosin stains the muscle and connective tissue between glands pink. These colours help trace the glandular folds in the watercolour."],
   microSource: ["İlgili makale · Şekil 2B","Related paper · Figure 2B"],
-  cellSource: ["İlgili makale · Şekil 3A","Related paper · Figure 3A"],
+  cellPaper: ["İlgili makale · Şekil 3A","Related paper · Figure 3A"],
   gallery: ["Galeri","Gallery"],
   galleryName: ["Gözlem Sanatı","The Art of Observation"],
   galleryIntro: ["Hücre ve dokulara dört suluboyayla yakından bakın.","Look closely at cells and tissues through four watercolours."],
@@ -145,8 +145,17 @@ export const copy = {
   ],
   resultValue: ["%58", "58%"],
   cellMore: [
-    "daha az alan kapandı. Bu farkı 48. saatte SelB‑1 grubunda gözledik.",
-    "less gap closure with SelB‑1 than in the control group at 48 hours.",
+    "daha az alan kapandı.",
+    "less gap closure",
+  ],
+  gapContext: [
+    "48. saatte SelB‑1 verilen PC‑3 hücrelerini kontrol grubuyla karşılaştırdık.",
+    "PC‑3 cells treated with SelB‑1 compared with the control group at 48 hours.",
+  ],
+  gapMoment: ["Görüntüleme zamanı", "Imaging time"],
+  gapGuide: [
+    "İki sarı çizgi arasındaki boşluğun zamanla nasıl daraldığına bakın.",
+    "Follow the gap between the two yellow lines as it narrows over time.",
   ],
   cellAlt: [
     "İki yandan boşluğa doğru uzanan mavi hücrelerin yapay zekâ ile hazırlanmış suluboya illüstrasyonu.",

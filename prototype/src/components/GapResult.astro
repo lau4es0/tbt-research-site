@@ -1,0 +1,45 @@
+---
+import Text from './Text.astro';
+import { rows } from '../data/cellFields';
+interface Props { doi: string }
+const {doi} = Astro.props;
+---
+<section id="gap-result" aria-labelledby="gap-heading" tabindex="-1">
+ <div class="span">
+  <h2 id="gap-heading">
+   <span class="sr"><Text id="cellResultNote"/></span>
+   <em aria-hidden="true"><Text id="resultValue"/></em>
+   <span aria-hidden="true"><Text id="cellMore"/></span>
+  </h2>
+  <p class="gap-context" aria-hidden="true"><Text id="gapContext"/></p>
+  <details class="gap-view">
+   <summary><Text id="compareCells"/><span class="plus" aria-hidden="true">+</span></summary>
+   <fieldset>
+    <legend class="sr"><Text id="gapMoment"/></legend>
+    <input class="sr" type="radio" name="gap-time" id="gap-start" />
+    <label for="gap-start"><Text id="cellStart"/></label>
+    <input class="sr" type="radio" name="gap-time" id="gap-end" checked />
+    <label for="gap-end"><Text id="cellEnd"/></label>
+       {rows.map(({time, fields}) =>
+         <div class="gap-pair">
+          {fields.map(([x,y,description],i) =>
+           <figure>
+            <div class="cell-field" aria-hidden="true" style={`--x:${x};--y:${y}`}></div>
+            <figcaption>
+             <Text id={i === 0 ? 'cellControl' : 'cellGroup'}/>
+             <span class="sr"> · <Text id={time}/>. <Text id={description}/></span>
+            </figcaption>
+           </figure>
+          )}
+         </div>
+       )}
+   </fieldset>
+   <p><Text id="gapGuide"/></p>
+   <p class="gap-credit"><Text id="cellSource"/> · Dönmez et al. (2024) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+   <button class="text-button" type="button" data-figure="3" data-entry="source3" aria-controls="fig3" aria-haspopup="dialog">
+    <Text id="view3"/><span class="plus" aria-hidden="true">+</span>
+   </button>
+  </details>
+  <a class="gap-paper" href={'https://doi.org/'+doi} target="_blank" rel="noopener">Dönmez et al., <i>ACS Bio &amp; Med Chem Au</i> (2024)<span class="arrow up-right" aria-hidden="true"></span></a>
+ </div>
+</section>

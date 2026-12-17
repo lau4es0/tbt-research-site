@@ -1413,15 +1413,18 @@ h2 {
 }
 #in-vivo {
   position: relative;
-  --tissue-size: 46%;
+  --tissue-size: min(44%, 740px);
+  --tissue-inset: max(var(--gutter), calc(50vw - 750px));
+  --tissue-space: clamp(44px, 5vw, 96px);
   display: grid;
-  grid-template-columns: var(--tissue-size) minmax(0, 1fr);
-  min-height: clamp(336px, 28vw, 570px);
+  grid-template-columns: minmax(0, 1fr) var(--tissue-size) var(--tissue-inset);
+  padding-block: var(--tissue-space);
   align-items: center;
   background: var(--paper);
 }
 .tissue-art {
-  grid-column: 1;
+  grid-column: 2;
+  min-height: clamp(310px, 29vw, 565px);
   grid-row: 1;
   position: relative;
   align-self: stretch;
@@ -1436,8 +1439,7 @@ h2 {
   object-position: 50% 27%;
 }
 .tissue-story {
-  padding: clamp(30px, 2.75vw, 62px) max(var(--gutter), calc(50vw - 750px))
-    clamp(30px, 2.75vw, 62px) 5.5vw;
+  padding: 12px 4vw 12px var(--tissue-inset);
 }
 .tissue-story .chapter {
   margin-bottom: clamp(15px, 1.5vw, 26px);
@@ -1458,7 +1460,7 @@ h2 {
 .tissue-credit::after {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: var(--tissue-space) var(--tissue-inset) var(--tissue-space) auto;
   width: var(--tissue-size);
   z-index: 1;
   cursor: zoom-in;
@@ -1607,6 +1609,7 @@ h2 {
   }
   #in-vivo {
     --plate-height: min(62vw, 394px);
+    padding-block: 0;
     display: flex;
     flex-direction: column;
   }
@@ -1618,6 +1621,7 @@ h2 {
     font-size: clamp(28px, 8.4vw, 44px);
   }
   .tissue-art {
+    min-height: 0;
     height: var(--plate-height);
   }
   .tissue-credit::after {
@@ -1810,23 +1814,86 @@ h2 {
     padding: 2px;
   }
 }
-.cell-result {
-  display: flex;
-  align-items: center;
-  gap: clamp(18px, 1.9vw, 32px);
-  margin-top: clamp(22px, 2.7vw, 40px);
+/* A pause between the two paintings. The paper stays readable without opening the images. */
+.to-result { margin-top: clamp(24px, 2.6vw, 45px); }
+#gap-result {
+  text-align: center;
+  padding-block: clamp(76px, 9vw, 174px) clamp(48px, 6vw, 110px);
+  background: var(--pale);
+  border-top: 1px solid var(--line);
 }
-.cell-result strong {
-  font: 380 italic clamp(57px, 5.7vw, 95px)/1 var(--serif);
-  letter-spacing: -0.05em;
-  color: var(--metal);
+#gap-heading {
+  font-size: clamp(36px, 4.3vw, 76px);
+  line-height: 1.08;
 }
-.cell-result p {
+#gap-heading em {
+  display: block;
+  font-size: clamp(100px, min(23vw, 38svh), 370px);
+  font-weight: 330;
+  line-height: .92;
+  letter-spacing: -.065em;
+  padding-right: .06em;
+}
+.gap-context {
+  font-size: clamp(16px, 1.3vw, 21px);
   color: var(--soft);
-  font-size: clamp(16px, 1.16vw, 18px);
-  line-height: 1.47;
   text-wrap: pretty;
-  max-width: 21em;
+  max-width: 43ch;
+  margin: 1.1em auto 0;
+}
+.gap-view { max-width: 560px; margin: 1.5em auto 0; }
+:is(.gap-view, .micro-reading) summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding-block: 9px;
+  font-weight: 560;
+  line-height: 1.32;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+:is(.gap-view, .micro-reading) summary::-webkit-details-marker { display: none; }
+:is(.gap-view, .micro-reading)[open] .plus { transform: rotate(45deg); }
+.gap-view summary { width: fit-content; margin-inline: auto; }
+.gap-view fieldset {
+  min-width: 0;
+  padding: 20px 0 0;
+  margin: 0;
+  border: 0;
+}
+.gap-view label {
+  display: inline-block;
+  cursor: pointer;
+  padding: 9px 0 5px;
+  margin-inline: 12px;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  font-size: 18px;
+}
+.gap-view input:checked + label { border-color: currentColor; color: var(--metal); font-weight: 640; }
+.gap-view input:focus-visible + label { outline: 2px solid var(--metal); outline-offset: 4px; }
+.gap-pair {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 380px;
+  margin: 18px auto;
+}
+#gap-start:checked ~ .gap-pair:first-of-type,
+#gap-end:checked ~ .gap-pair:last-of-type { display: grid; }
+.gap-pair figcaption { margin-top: .5em; font-size: 14px; font-weight: 560; }
+.gap-view p { text-wrap: balance; }
+.gap-credit, .gap-paper { color: var(--soft); font-size: 14px; }
+.gap-credit { margin: .75em 0; }
+.gap-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.gap-paper { display: inline-block; margin-top: 1.8em; padding-block: 10px; }
+.gap-paper i { font-size: 1.12em; }
+.gap-paper .arrow { margin-left: 7px; }
+@media (max-width: 700px) {
+  #gap-heading em { font-size: min(44vw, 215px); }
+  .gap-view summary { font-size: 15px; gap: 8px; }
 }
 @media (max-width: 960px) {
   .approaches {
@@ -1838,13 +1905,6 @@ h2 {
   }
   .atlas {
     width: 100%;
-  }
-  .cell-result {
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
-  .cell-result p {
-    flex: 1 1 170px;
   }
 }
 @media (max-width: 700px) {
@@ -2097,64 +2157,94 @@ h2 {
   .chapter-index { position: static; }
 }
 
-/* The blank space to the right of the microglial cell carries the question. */
-.spheroid-field, .micro-field {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+/* Let each research chapter use the natural scale of its subject. */
+@media (min-width: 1100px) {
+  #research-immune, #methods-docking {
+    display: grid;
+    grid-template-columns: minmax(0, 57fr) minmax(0, 38fr);
+    column-gap: 5%;
+    align-items: center;
+    padding-block: clamp(48px, 5vw, 100px);
+  }
+  :is(#research-immune, #methods-docking) .chapter-art {
+    grid-area: 1 / 2;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  :is(#research-immune, #methods-docking) .chapter-copy { padding: 0; }
+  :is(#research-immune, #methods-docking) h2 { font-size: clamp(38px, 3.35vw, 58px); }
+  #research-neuro { display: flex; flex-direction: column; }
+  #research-neuro .chapter-art { order: 1; aspect-ratio: 3 / 2; height: auto; }
+  #research-neuro .chapter-copy { padding-bottom: 2.5vw; }
+  #methods-blot .chapter-copy { margin-left: 14%; }
+}
+
+/* A wide cut along the rim, followed by the uncropped microglia plate. */
+.spheroid-field { background: var(--paper); }
+.spheroid-field header {
   display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: end;
+  gap: 6vw;
+  padding-block: clamp(54px, 6.8vw, 126px) clamp(30px, 3.5vw, 76px);
+}
+.spheroid-field .chapter { margin-bottom: 1.12em; }
+.spheroid-field h2 { font-size: clamp(42px, 5.25vw, 90px); }
+.spheroid-field h2 em { display: block; }
+.spheroid-field .text-button { margin-top: 16px; }
+.rim { height: clamp(280px, 29vw, 620px); overflow: hidden; }
+.rim img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 32%; }
+.spheroid-field figcaption, .micro-note small {
+  display: block;
+  font-size: 12px;
+  color: var(--soft);
+}
+.spheroid-field figcaption { padding-block: 12px 18px; text-align: right; }
+.micro-field {
+  display: grid;
+  grid-template-columns: 60% 1fr;
   align-items: center;
+  position: relative;
   background: var(--pale);
 }
-.spheroid-field {
-  grid-template-columns: 51% 1fr;
-  min-height: clamp(495px, 42vw, 820px);
-  background: var(--paper);
-}
-.rim { position: relative; align-self: stretch; overflow: hidden; }
-.rim img, .micro-field > img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
+.micro-field > img {
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: start;
   width: 100%;
-  object-fit: cover;
-  object-position: 34% 45%;
 }
-.field-text {
+.micro-note {
   position: relative;
-  padding: clamp(46px, 5.4vw, 108px) max(var(--gutter), calc(50vw - 750px)) clamp(46px, 5.4vw, 108px) 5vw;
+  grid-area: 1 / 2;
+  max-width: 700px;
+  padding: 9vw var(--gutter) 0 0;
 }
-.field-text .chapter { font-size: clamp(21px, 1.8vw, 33px); margin-bottom: 1.25em; }
-.field-text h2 {
-  font-size: clamp(40px, 4.2vw, 79px);
-  margin-bottom: .46em;
-  text-wrap: pretty;
+.micro-note h2 { font-size: clamp(56px, 6.6vw, 124px); margin-bottom: .22em; }
+.micro-note .prose { max-width: 37ch; }
+.micro-note small { margin-top: 24px; }
+.micro-reading {
+  max-width: 31em;
+  margin-top: 1.25em;
+  font-size: clamp(16px, 1.12vw, 19px);
 }
-.field-text .text-button { margin-top: clamp(16px, 1.7vw, 35px); }
-.field-text small { display: block; color: var(--soft); font-size: 12px; margin-top: 16px; }
-.micro-field {
-  grid-template-columns: 58% 1fr;
-  min-height: clamp(610px, 55vw, 1030px);
+.micro-reading p { margin-top: 1em; text-wrap: pretty; }
+.micro-reading .text-button { margin-top: .5em; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.gap-view, .micro-reading) .plus { transition: transform .2s ease; }
+  :is(.gap-view, .micro-reading)[open] > p { animation: reveal-paper .24s ease-out; }
 }
-.micro-field > img { object-position: 51% 55%; }
-.micro-field .field-text {
-  grid-column: 2;
-  padding: 12vw var(--gutter) 3.6vw 2vw;
-  max-width: 840px;
+@media (max-width: 1050px) {
+  .micro-field { display: block; }
+  .micro-note { padding: 12px var(--gutter) 46px; margin-inline: auto; }
+  .micro-note .prose { max-width: 48ch; }
+  .micro-reading { max-width: none; }
 }
-.micro-field .field-text h2 { font-size: clamp(39px, 4.05vw, 77px); }
-@media (max-width: 1000px) {
-  .micro-field { display: block; min-height: 0; }
-  .micro-field > img { position: static; height: clamp(280px, 52vw, 470px); object-position: 34% 55%; }
-  .micro-field .field-text { padding: 36px var(--gutter) 50px; }
-  .micro-field .field-text h2 { font-size: clamp(38px, 6.5vw, 55px); }
-}
-@media (max-width: 760px) {
-  .spheroid-field { grid-template-columns: 1fr; min-height: 0; }
-  .rim { height: clamp(240px, 68vw, 440px); }
-  .field-text { padding: 36px var(--gutter) 50px; }
-  .field-text h2 { font-size: clamp(38px, 7.6vw, 53px); }
-  .field-text .chapter { margin-bottom: .8em; }
+@media (max-width: 840px) {
+  .spheroid-field header { display: block; }
+  .spheroid-field .chapter { margin-bottom: .7em; }
+  .spheroid-field h2 { font-size: clamp(33px, 8vw, 56px); margin-bottom: .5em; }
+  .spheroid-field h2 em { display: inline; }
+  .rim { height: clamp(225px, 62vw, 390px); }
+  .spheroid-field figcaption { text-align: left; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -2902,13 +2992,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
        <p class="chapter"><span lang="la">In vitro</span> · <span lang="tr">Hücre göçü</span><span lang="en">Cell migration</span></p>
        <h2 id="finding-topo"><span lang="tr">Hücreler boşluğu</span><span lang="en">How quickly do cells</span><br/><em><span lang="tr">ne hızla kapatıyor?</span><span lang="en">close a gap?</span></em></h2>
        <p class="prose"><span lang="tr">Prostat kanseri hücrelerinin boşluğa doğru ilerleyişini izledik. SelB‑1 verilen grubu kontrol grubuyla karşılaştırdık.</span><span lang="en">We compared how prostate cancer cells moved into a gap with and without SelB‑1.</span></p>
-       <div class="cell-result"><strong><span lang="tr">%58</span><span lang="en">58%</span></strong><p><span lang="tr">daha az alan kapandı. Bu farkı 48. saatte SelB‑1 grubunda gözledik.</span><span lang="en">less gap closure with SelB‑1 than in the control group at 48 hours.</span></p></div>
-       <div class="source-row">
-        <a class="text-button" href="https://doi.org/10.1021/acsbiomedchemau.4c00027" target="_blank" rel="noopener">ACS Bio &amp; Med Chem Au, 2024<span class="arrow up-right" aria-hidden="true"></span></a>
-        <button class="text-button" type="button" data-figure="3" data-entry="source3" aria-controls="fig3" aria-haspopup="dialog">
-         <span lang="tr">Şekil 3’ü aç</span><span lang="en">Open Figure 3</span><span class="plus" aria-hidden="true">+</span>
-        </button>
-       </div>
+       <a class="text-button to-result" href="#gap-result"><span lang="tr">48 saat sonra boşluk ne kadar kapandı?</span><span lang="en">How much of the gap closed in 48 hours?</span><span class="arrow down" aria-hidden="true"></span></a>
       </div>
       <button type="button" class="watercolour" data-figure="3" data-entry="cell-art" aria-haspopup="dialog" aria-controls="fig3">
   <span class="sr"><span lang="tr">Suluboyayı incele ve mikroskop görüntülerini karşılaştır.</span><span lang="en">Explore the watercolour and compare the micrographs.</span></span>
@@ -2993,24 +3077,61 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
 </dialog>
 
     </section>
+<section id="gap-result" aria-labelledby="gap-heading" tabindex="-1">
+ <div class="span">
+  <h2 id="gap-heading">
+   <span class="sr"><span lang="tr">48. saatte SelB‑1 grubunda boşluk kontrol grubuna göre %58 daha az kapandı.</span><span lang="en">At 48 hours, gap closure was 58% lower with SelB‑1 than in the control group.</span></span>
+   <em aria-hidden="true"><span lang="tr">%58</span><span lang="en">58%</span></em>
+   <span aria-hidden="true"><span lang="tr">daha az alan kapandı.</span><span lang="en">less gap closure</span></span>
+  </h2>
+  <p class="gap-context" aria-hidden="true"><span lang="tr">48. saatte SelB‑1 verilen PC‑3 hücrelerini kontrol grubuyla karşılaştırdık.</span><span lang="en">PC‑3 cells treated with SelB‑1 compared with the control group at 48 hours.</span></p>
+  <details class="gap-view">
+   <summary><span lang="tr">Başlangıç ile 48. saati karşılaştır</span><span lang="en">Compare 0 and 48 hours</span><span class="plus" aria-hidden="true">+</span></summary>
+   <fieldset>
+    <legend class="sr"><span lang="tr">Görüntüleme zamanı</span><span lang="en">Imaging time</span></legend>
+    <input class="sr" type="radio" name="gap-time" id="gap-start" />
+    <label for="gap-start"><span lang="tr">Başlangıç</span><span lang="en">Start</span></label>
+    <input class="sr" type="radio" name="gap-time" id="gap-end" checked />
+    <label for="gap-end"><span lang="tr">48. saat</span><span lang="en">48 hours</span></label>
+<div class="gap-pair"><figure><div class="cell-field" aria-hidden="true" style="--x:114;--y:84"></div><figcaption><span lang="tr">Kontrol</span><span lang="en">Control</span><span class="sr"> · <span lang="tr">Başlangıç</span><span lang="en">Start</span>. <span lang="tr">İki sarı çizgi arasında geniş bir açıklık var.</span><span lang="en">A wide gap separates the two yellow lines.</span></span></figcaption></figure><figure><div class="cell-field" aria-hidden="true" style="--x:114;--y:228"></div><figcaption><span lang="tr">5,9 µM SelB‑1</span><span lang="en">5.9 µM SelB‑1</span><span class="sr"> · <span lang="tr">Başlangıç</span><span lang="en">Start</span>. <span lang="tr">İki sarı çizgi arasında geniş bir açıklık var.</span><span lang="en">A wide gap separates the two yellow lines.</span></span></figcaption></figure></div>
+<div class="gap-pair"><figure><div class="cell-field" aria-hidden="true" style="--x:296;--y:82"></div><figcaption><span lang="tr">Kontrol</span><span lang="en">Control</span><span class="sr"> · <span lang="tr">48. saat</span><span lang="en">48 hours</span>. <span lang="tr">Çizgiler birbirine yaklaşmış, açıklık daralmış.</span><span lang="en">The lines are close together and the gap has narrowed.</span></span></figcaption></figure><figure><div class="cell-field" aria-hidden="true" style="--x:296;--y:228"></div><figcaption><span lang="tr">5,9 µM SelB‑1</span><span lang="en">5.9 µM SelB‑1</span><span class="sr"> · <span lang="tr">48. saat</span><span lang="en">48 hours</span>. <span lang="tr">Açıklık kontrol grubundakinden daha geniş.</span><span lang="en">The gap is wider than in the control group.</span></span></figcaption></figure></div>
+   </fieldset>
+   <p><span lang="tr">İki sarı çizgi arasındaki boşluğun zamanla nasıl daraldığına bakın.</span><span lang="en">Follow the gap between the two yellow lines as it narrows over time.</span></p>
+   <p class="gap-credit"><span lang="tr">Şekil 3A’dan dört kesit</span><span lang="en">Four details from Figure 3A</span> · Dönmez et al. (2024) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+   <button class="text-button" type="button" data-figure="3" data-entry="source3" aria-controls="fig3" aria-haspopup="dialog">
+    <span lang="tr">Şekil 3’ü aç</span><span lang="en">Open Figure 3</span><span class="plus" aria-hidden="true">+</span>
+   </button>
+  </details>
+  <a class="gap-paper" href="https://doi.org/10.1021/acsbiomedchemau.4c00027" target="_blank" rel="noopener">Dönmez et al., <i>ACS Bio &amp; Med Chem Au</i> (2024)<span class="arrow up-right" aria-hidden="true"></span></a>
+ </div>
+</section>
     <section id="tumour-models" class="spheroid-field" aria-labelledby="spheroid-heading">
-     <div class="rim"><img data-reuse="art/spheroid.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/><span class="sr"><span lang="tr">Bir hücre kümesinin yay biçimindeki sınırı boyunca pembe dokuda mor çekirdekler görülüyor.</span><span lang="en">Violet nuclei sit in pale pink tissue along the curved edge of a cell cluster.</span></span></div>
-     <div class="field-text">
-      <p class="chapter"><span lang="tr">İmmüno-onkoloji ve 3B modeller</span><span lang="en">Immuno-oncology and 3D models</span></p>
-      <h2 id="spheroid-heading"><span lang="tr">Bir hücrenin konumu</span><span lang="en">Does a cell’s position</span> <em><span lang="tr">yanıtını değiştirir mi?</span><span lang="en">change its response?</span></em></h2>
-      <p class="prose"><span lang="tr">Sferoidin dışındaki hücrelerle merkezindekiler aynı koşullarda yaşamaz. Üç boyutlu tümör modellerinde bu farkın hücrelerin yanıtına nasıl yansıdığını araştırıyoruz.</span><span lang="en">Cells at the rim of a spheroid live under different conditions from those at its centre. We use three-dimensional tumour models to study how those differences affect cell behaviour.</span></p>
-      <a class="text-button" href="#methods-spheroid"><span lang="tr">Sferoidleri incele</span><span lang="en">Explore spheroids</span><span class="arrow" aria-hidden="true"></span></a>
-      <small><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></small>
-     </div>
+     <header class="span">
+      <div>
+       <p class="chapter"><span lang="tr">İmmüno-onkoloji ve 3B modeller</span><span lang="en">Immuno-oncology and 3D models</span></p>
+       <h2 id="spheroid-heading"><span lang="tr">Bir hücrenin konumu</span><span lang="en">Does a cell’s position</span> <em><span lang="tr">yanıtını değiştirir mi?</span><span lang="en">change its response?</span></em></h2>
+      </div>
+      <div>
+       <p class="prose"><span lang="tr">Sferoidin dışındaki hücrelerle merkezindekiler aynı koşullarda yaşamaz. Üç boyutlu tümör modellerinde bu farkın hücrelerin yanıtına nasıl yansıdığını araştırıyoruz.</span><span lang="en">Cells at the rim of a spheroid live under different conditions from those at its centre. We use three-dimensional tumour models to study how those differences affect cell behaviour.</span></p>
+       <a class="text-button" href="#methods-spheroid"><span lang="tr">Sferoidleri incele</span><span lang="en">Explore spheroids</span><span class="arrow" aria-hidden="true"></span></a>
+      </div>
+     </header>
+     <figure>
+      <div class="rim"><img data-reuse="art/spheroid.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/></div>
+      <figcaption class="span"><span class="sr"><span lang="tr">Bir hücre kümesinin yay biçimindeki sınırı boyunca pembe dokuda mor çekirdekler görülüyor.</span><span lang="en">Violet nuclei sit in pale pink tissue along the curved edge of a cell cluster.</span></span><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></figcaption>
+     </figure>
     </section>
     <section id="microglia" class="micro-field" aria-labelledby="micro-heading">
      <img data-reuse="art/microglia.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/>
      <span class="sr"><span lang="tr">Koyu mavi, uzun bir çekirdeğin çevresinden çıkan ince uzantılar sağ üst köşeye doğru dallanıyor.</span><span lang="en">Fine processes branch towards the upper right from around an elongated deep blue nucleus.</span></span>
-     <div class="field-text">
-      <p class="chapter"><span lang="tr">Nöroinflamasyon ve NLRP3</span><span lang="en">Neuroinflammation and NLRP3</span></p>
-      <h2 id="micro-heading"><span lang="tr">Mikroglia hangi</span><span lang="en">Which signals do</span> <em><span lang="tr">sinyalleri gönderiyor?</span><span lang="en">microglia send?</span></em></h2>
-      <p class="prose"><span lang="tr">Fare mikroglia hücrelerinin salgıladığı IL‑1β miktarını ölçtük. Bu iltihap sinyalinin salımı, denediğimiz üç strigolakton analoğuyla da azaldı.</span><span lang="en">We measured how much IL‑1β, an inflammatory signal, mouse microglia released. Each of the three strigolactone analogues we tested reduced its release.</span></p>
-      <a class="text-button" href="https://doi.org/10.1021/acsbiomedchemau.3c00063" rel="noopener" target="_blank"><span lang="tr">İlgili makale · Şekil 2B</span><span lang="en">Related paper · Figure 2B</span><span class="arrow up-right" aria-hidden="true"></span></a>
+     <div class="micro-note">
+      <h2 id="micro-heading"><em><span lang="tr">Mikroglia</span><span lang="en">Microglia</span></em></h2>
+      <p class="prose"><span lang="tr">Beyindeki mikroglia hücreleri, ince uzantılarını sürekli hareket ettirerek çevrelerindeki değişimleri algılar.</span><span lang="en">In the brain, microglia continually move their fine branches to sense changes around them.</span></p>
+      <details class="micro-reading">
+       <summary><span lang="tr">Mikroglianın iltihap yanıtını nasıl izledik?</span><span lang="en">How did we track inflammation in microglia?</span><span class="plus" aria-hidden="true">+</span></summary>
+       <p><span lang="tr">Fare mikroglia hücrelerinin salgıladığı IL‑1β miktarını ölçtük. Bu iltihap sinyalinin salımı, denediğimiz üç strigolakton analoğuyla da azaldı.</span><span lang="en">We measured how much IL‑1β, an inflammatory signal, mouse microglia released. Each of the three strigolactone analogues we tested reduced its release.</span></p>
+       <a class="text-button" href="https://doi.org/10.1021/acsbiomedchemau.3c00063" rel="noopener" target="_blank"><span lang="tr">İlgili makale · Şekil 2B</span><span lang="en">Related paper · Figure 2B</span><span class="arrow up-right" aria-hidden="true"></span></a>
+      </details>
       <small><span lang="tr">Temsili suluboya · Yapay zekâ ile hazırlandı</span><span lang="en">Illustrative watercolour made with AI</span></small>
      </div>
     </section>
@@ -3450,7 +3571,7 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
               <details class="reading">
                 <summary><span lang="tr">48 saat sonra boşluk ne kadar kapandı?</span><span lang="en">How much of the gap closed in 48 hours?</span></summary>
                 <p><span lang="tr">Prostat kanseri hücrelerini karşılaştırdık. SelB‑1 verilen grupta boşluk kontrol grubuna göre %58 daha az kapandı. Makaledeki sarı çizgiler, boşluğun iki kenarını gösteriyor.</span><span lang="en">In prostate cancer cell cultures, gap closure was 58% lower with SelB‑1 than in the control group. The yellow lines in the paper mark the two edges of the gap.</span></p>
-                <a href="https://doi.org/10.1021/acsbiomedchemau.4c00027" target="_blank" rel="noopener"><span lang="tr">Şekil 3A’dan dört kesit</span><span lang="en">Four details from Figure 3A</span><span class="arrow up-right" aria-hidden="true"></span></a>
+                <a href="https://doi.org/10.1021/acsbiomedchemau.4c00027" target="_blank" rel="noopener"><span lang="tr">İlgili makale · Şekil 3A</span><span lang="en">Related paper · Figure 3A</span><span class="arrow up-right" aria-hidden="true"></span></a>
               </details>
               <p><span lang="tr">Boşluğa bakan hücrelerin kenarları ince bir yelpaze gibi açılıyor. Göç eden hücreler bu uzantılarla önlerindeki yüzeye tutunur.</span><span lang="en">The cells facing the gap spread out like fans. As they migrate, these thin extensions grip the surface ahead.</span></p>
               <small><span lang="tr">Yapay zekâ ile hazırlanan temsili suluboya.</span><span lang="en">An illustrative watercolour made with AI.</span>
@@ -3678,15 +3799,23 @@ body:has(.portable):has(#gallery:target) > :is(.topline, .skip, .portable, #cont
     if (id !== "cell-art" && !source.hasAttribute("src")) {
       source.src = source.dataset.src;
     }
-    if (comparing) {
-      all(".cell-field:empty").forEach((field) => {
-        const crop = source.cloneNode();
-        crop.removeAttribute("data-alt");
-        crop.alt = "";
-        field.append(crop);
-      });
-    }
+    if (comparing) populateFields(cells);
   }
+  function populateFields(container) {
+    container.querySelectorAll(".cell-field:empty").forEach((field) => {
+      const crop = source.cloneNode();
+      crop.removeAttribute("data-alt");
+      crop.alt = "";
+      if (!crop.hasAttribute("src")) crop.src = source.dataset.src;
+      crop.removeAttribute("data-src");
+      field.append(crop);
+    });
+  }
+  const comparison = $(".gap-view");
+  comparison.addEventListener("toggle", () => {
+    if (comparison.open) populateFields(comparison);
+  });
+  if (comparison.open) populateFields(comparison);
   // Touchscreens scroll natively. Mouse dragging pans a magnified sheet.
   function inspect(sheet, enlarge) {
     let drag;

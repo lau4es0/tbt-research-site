@@ -19,7 +19,7 @@ export const works = [
     file: "cells.webp", width: 1536, height: 1024, x: 47, y: 49,
     title: "cellStudy", note: "migrationNote", alt: "cellAlt",
     question: "cellAsk", answer: "cellReply",
-    study: {href: article("tumer2024selb1"), label: "cellSource"},
+    study: {href: article("tumer2024selb1"), label: "cellPaper"},
   },
   {
     file: "spheroid.jpg", width: 1536, height: 1024, x: 42, y: 42,

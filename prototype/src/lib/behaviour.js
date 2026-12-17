@@ -47,15 +47,23 @@
     if (id !== "cell-art" && !source.hasAttribute("src")) {
       source.src = source.dataset.src;
     }
-    if (comparing) {
-      all(".cell-field:empty").forEach((field) => {
-        const crop = source.cloneNode();
-        crop.removeAttribute("data-alt");
-        crop.alt = "";
-        field.append(crop);
-      });
-    }
+    if (comparing) populateFields(cells);
   }
+  function populateFields(container) {
+    container.querySelectorAll(".cell-field:empty").forEach((field) => {
+      const crop = source.cloneNode();
+      crop.removeAttribute("data-alt");
+      crop.alt = "";
+      if (!crop.hasAttribute("src")) crop.src = source.dataset.src;
+      crop.removeAttribute("data-src");
+      field.append(crop);
+    });
+  }
+  const comparison = $(".gap-view");
+  comparison.addEventListener("toggle", () => {
+    if (comparison.open) populateFields(comparison);
+  });
+  if (comparison.open) populateFields(comparison);
   // Touchscreens scroll natively. Mouse dragging pans a magnified sheet.
   function inspect(sheet, enlarge) {
     let drag;

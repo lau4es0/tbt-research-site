@@ -2,6 +2,7 @@
 import '../styles/main.css';
 import Masthead from '../components/Masthead.astro';
 import navigation from '../lib/navigation.js?raw';
+import GapResult from '../components/GapResult.astro';
 import CellStudy from '../components/CellStudy.astro';
 import Tissue from '../components/Tissue.astro';
 import Spatial from '../components/Spatial';
@@ -81,34 +82,38 @@ const archive = publications.filter(p => !features.some(({paper}) => paper.key =
        <p class="chapter"><span lang="la">In vitro</span> · <Text id="closedGap"/></p>
        <h2 id="finding-topo"><Text id="cellQuestion"/><br/><em><Text id="cellQuestion2"/></em></h2>
        <p class="prose"><Text id="cellResult"/></p>
-       <div class="cell-result"><strong><Text id="resultValue"/></strong><p><Text id="cellMore"/></p></div>
-       <div class="source-row">
-        <a class="text-button" href={'https://doi.org/'+sel.doi} target="_blank" rel="noopener">{sel.journal}, {sel.year}<span class="arrow up-right" aria-hidden="true"></span></a>
-        <button class="text-button" type="button" data-figure="3" data-entry="source3" aria-controls="fig3" aria-haspopup="dialog">
-         <Text id="view3"/><span class="plus" aria-hidden="true">+</span>
-        </button>
-       </div>
+       <a class="text-button to-result" href="#gap-result"><Text id="cellAsk"/><span class="arrow down" aria-hidden="true"></span></a>
       </div>
       <CellStudy/>
     </section>
+    <GapResult doi={sel.doi}/>
     <section id="tumour-models" class="spheroid-field" aria-labelledby="spheroid-heading">
-     <div class="rim"><img src="/art/spheroid.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/><span class="sr"><Text id="sphereAlt"/></span></div>
-     <div class="field-text">
-      <p class="chapter"><Text id="immuneArea"/></p>
-      <h2 id="spheroid-heading"><Text id="clusterLead"/> <em><Text id="clusterEm"/></em></h2>
-      <p class="prose"><Text id="clusterText"/></p>
-      <a class="text-button" href="/methods/#methods-spheroid"><Text id="toSpheroid"/><span class="arrow" aria-hidden="true"></span></a>
-      <small><Text id="artNote"/></small>
-     </div>
+     <header class="span">
+      <div>
+       <p class="chapter"><Text id="immuneArea"/></p>
+       <h2 id="spheroid-heading"><Text id="clusterLead"/> <em><Text id="clusterEm"/></em></h2>
+      </div>
+      <div>
+       <p class="prose"><Text id="clusterText"/></p>
+       <a class="text-button" href="/methods/#methods-spheroid"><Text id="toSpheroid"/><span class="arrow" aria-hidden="true"></span></a>
+      </div>
+     </header>
+     <figure>
+      <div class="rim"><img src="/art/spheroid.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/></div>
+      <figcaption class="span"><span class="sr"><Text id="sphereAlt"/></span><Text id="artNote"/></figcaption>
+     </figure>
     </section>
     <section id="microglia" class="micro-field" aria-labelledby="micro-heading">
      <img src="/art/microglia.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""/>
      <span class="sr"><Text id="microAlt"/></span>
-     <div class="field-text">
-      <p class="chapter"><Text id="neuroArea"/></p>
-      <h2 id="micro-heading"><Text id="microLead"/> <em><Text id="microEm"/></em></h2>
-      <p class="prose"><Text id="microReply"/></p>
-      <a class="text-button" href={'https://doi.org/'+microglia.doi} rel="noopener" target="_blank"><Text id="microSource"/><span class="arrow up-right" aria-hidden="true"></span></a>
+     <div class="micro-note">
+      <h2 id="micro-heading"><em><Text id="microTitle"/></em></h2>
+      <p class="prose"><Text id="microNote"/></p>
+      <details class="micro-reading">
+       <summary><Text id="microAsk"/><span class="plus" aria-hidden="true">+</span></summary>
+       <p><Text id="microReply"/></p>
+       <a class="text-button" href={'https://doi.org/'+microglia.doi} rel="noopener" target="_blank"><Text id="microSource"/><span class="arrow up-right" aria-hidden="true"></span></a>
+      </details>
       <small><Text id="artNote"/></small>
      </div>
     </section>
